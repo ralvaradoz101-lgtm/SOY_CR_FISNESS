@@ -3,6 +3,10 @@ using SoyCrFisness.Repositories;
 
 namespace SoyCrFisness.Controllers
 {
+    /// <summary>
+    /// Gestiona las rutinas, asistencias, mediciones,
+    /// insignias y notificaciones del gimnasio.
+    /// </summary>
     public class GimnasioController
     {
         private readonly IRepository<Rutina> _repoRutinas;
@@ -18,7 +22,15 @@ namespace SoyCrFisness.Controllers
         private readonly IRepository<Usuario> _repoUsuarios;
 
 
-
+        /// <summary>
+        /// Inicializa el controlador con los repositorios del gimnasio.
+        /// </summary>
+        /// <param name="repoRutinas">Repositorio de rutinas.</param>
+        /// <param name="repoAsistencias">Repositorio de asistencias.</param>
+        /// <param name="repoInsignias">Repositorio de insignias.</param>
+        /// <param name="repoNotificaciones">Repositorio de notificaciones.</param>
+        /// <param name="repoMediciones">Repositorio de mediciones.</param>
+        /// <param name="repoUsuarios">Repositorio de usuarios.</param>
         public GimnasioController(
         IRepository<Rutina> repoRutinas,
         IRepository<Asistencia> repoAsistencias,
@@ -35,8 +47,13 @@ namespace SoyCrFisness.Controllers
                 _repoUsuarios = repoUsuarios;
         }
 
-
-    public void RegistrarMedicion(Medicion nuevaMedicion)
+        /// <summary>
+        /// Registra una nueva medición física de un usuario.
+        /// </summary>
+        /// <param name="nuevaMedicion">
+        /// Medición que se agregará al historial del usuario.
+        /// </param>
+        public void RegistrarMedicion(Medicion nuevaMedicion)
         {
             var mediciones = _repoMediciones.ObtenerTodos();
 
@@ -48,7 +65,12 @@ namespace SoyCrFisness.Controllers
             _repoMediciones.GuardarTodos(mediciones);
         }
 
-     public List<Medicion> ObtenerMedicionesPorUsuario(string usuarioId)
+        /// <summary>
+        /// Obtiene las mediciones de un usuario, ordenadas de la más reciente a la más antigua.
+        /// </summary>
+        /// <param name="usuarioId">Identificador del usuario.</param>
+        /// <returns>Lista de mediciones del usuario.</returns>
+        public List<Medicion> ObtenerMedicionesPorUsuario(string usuarioId)
     {
             return _repoMediciones.ObtenerTodos()
                 .Where(m => m.UsuarioId.Equals(usuarioId, StringComparison.OrdinalIgnoreCase))
@@ -57,13 +79,22 @@ namespace SoyCrFisness.Controllers
         }
 
 
-
+        /// <summary>
+        /// Obtiene las rutinas asignadas a un usuario.
+        /// </summary>
+        /// <param name="usuarioId">Identificador del usuario.</param>
+        /// <returns>Lista de rutinas del usuario.</returns>
         public List<Rutina> ObtenerRutinasPorUsuario(string usuarioId)
         {
             return _repoRutinas.ObtenerTodos()
                 .FindAll(r => r.UsuarioId.Equals(usuarioId, StringComparison.OrdinalIgnoreCase));
         }
 
+
+        /// <summary>
+        /// Asigna una rutina a un usuario y genera una notificación.
+        /// </summary>
+        /// <param name="nuevaRutina">Rutina que se asignará al usuario.</param>
         public void AsignarRutina(Rutina nuevaRutina)
         {
             var rutinas = _repoRutinas.ObtenerTodos();
@@ -77,7 +108,11 @@ namespace SoyCrFisness.Controllers
                 false);
         }
 
-
+        /// <summary>
+        /// Elimina una rutina según su identificador.
+        /// </summary>
+        /// <param name="rutinaId">Identificador de la rutina.</param>
+        /// <returns>True si se eliminó; false si no se encontró.</returns>
         public bool EliminarRutina(string rutinaId)
         {
             var rutinas = _repoRutinas.ObtenerTodos();
@@ -96,7 +131,11 @@ namespace SoyCrFisness.Controllers
         }
 
 
-
+        /// <summary>
+        /// Actualiza los datos de una rutina existente.
+        /// </summary>
+        /// <param name="rutinaActualizada">Rutina con los datos actualizados.</param>
+        /// <returns>True si se actualizó; false si no se encontró.</returns>
         public bool EditarRutina(Rutina rutinaActualizada)
         {
             var rutinas = _repoRutinas.ObtenerTodos();
@@ -119,9 +158,11 @@ namespace SoyCrFisness.Controllers
             return true;
         }
 
-
-
-
+        /// <summary>
+        /// Registra la asistencia de un usuario a una clase y evalúa si obtiene una insignia.
+        /// </summary>
+        /// <param name="usuarioId">Identificador del usuario.</param>
+        /// <param name="tipoClase">Tipo de clase a la que asistió.</param>
         public void RegistrarAsistencia(string usuarioId, string tipoClase)
         {
             var asistencias = _repoAsistencias.ObtenerTodos();
@@ -137,12 +178,28 @@ namespace SoyCrFisness.Controllers
             EvaluarInsigniaPorAsistencia(usuarioId, asistencias);
         }
 
+
+        /// <summary>
+        /// Obtiene las asistencias registradas de un usuario.
+        /// </summary>
+        /// <param name="usuarioId">Identificador del usuario.</param>
+        /// <returns>Lista de asistencias del usuario.</returns>
         public List<Asistencia> ObtenerAsistenciasPorUsuario(string usuarioId)
         {
             return _repoAsistencias.ObtenerTodos()
                 .FindAll(a => a.UsuarioId.Equals(usuarioId, StringComparison.OrdinalIgnoreCase));
         }
 
+
+
+
+
+
+        /// <summary>
+        /// Obtiene las insignias otorgadas a un usuario.
+        /// </summary>
+        /// <param name="usuarioId">Identificador del usuario.</param>
+        /// <returns>Lista de insignias del usuario.</returns>
         public List<Insignia> ObtenerInsigniasPorUsuario(string usuarioId)
         {
             return _repoInsignias.ObtenerTodos()
@@ -150,6 +207,16 @@ namespace SoyCrFisness.Controllers
         }
 
 
+
+
+
+
+        /// <summary>
+        /// Obtiene las asistencias registradas dentro de un rango de fechas.
+        /// </summary>
+        /// <param name="fechaInicio">Fecha inicial de la consulta.</param>
+        /// <param name="fechaFin">Fecha final de la consulta.</param>
+        /// <returns>Lista de asistencias ordenadas de la más reciente a la más antigua.</returns>
         public List<Asistencia> ObtenerAsistenciasPorFechas(
             DateTime fechaInicio,
             DateTime fechaFin)
@@ -162,7 +229,12 @@ namespace SoyCrFisness.Controllers
         }
 
 
-
+        /// <summary>
+        /// Genera un ranking de usuarios según sus asistencias en un rango de fechas.
+        /// </summary>
+        /// <param name="fechaInicio">Fecha inicial de la consulta.</param>
+        /// <param name="fechaFin">Fecha final de la consulta.</param>
+        /// <returns>Diccionario con el identificador de cada usuario y su cantidad de asistencias.</returns>
         public Dictionary<string, int> ObtenerRankingAsistencias(
             DateTime fechaInicio,
             DateTime fechaFin)
@@ -176,17 +248,22 @@ namespace SoyCrFisness.Controllers
                 );
         }
 
-
-
+        /// <summary>
+        /// Obtiene la lista de todos los usuarios registrados.
+        /// </summary>
+        /// <returns>Lista de usuarios del gimnasio.</returns>
         public List<Usuario> ObtenerUsuarios()
         {
             return _repoUsuarios.ObtenerTodos();
         }
 
-
-
-
-
+        /// <summary>
+        /// Otorga una insignia a un usuario y genera una notificación.
+        /// </summary>
+        /// <param name="usuarioId">Identificador del usuario.</param>
+        /// <param name="titulo">Título de la insignia.</param>
+        /// <param name="descripcion">Descripción de la insignia.</param>
+        /// <param name="esDeVerguenza">Indica si la insignia es negativa.</param>
         public void OtorgarInsignia(string usuarioId, string titulo, string descripcion, bool esDeVerguenza)
         {
             var insignias = _repoInsignias.ObtenerTodos();
@@ -205,6 +282,12 @@ namespace SoyCrFisness.Controllers
             AgregarNotificacion(usuarioId, $"{prefijo} {titulo} - {descripcion}", esDeVerguenza);
         }
 
+
+        /// <summary>
+        /// Obtiene las notificaciones de un usuario, ordenadas de la más reciente a la más antigua.
+        /// </summary>
+        /// <param name="destinatarioId">Identificador del destinatario.</param>
+        /// <returns>Lista de notificaciones del destinatario.</returns>
         public List<Notificacion> ObtenerNotificaciones(string destinatarioId)
         {
             return _repoNotificaciones.ObtenerTodos()
@@ -213,6 +296,18 @@ namespace SoyCrFisness.Controllers
                 .ToList();
         }
 
+
+
+
+
+
+
+        /// <summary>
+        /// Registra una notificación para un destinatario.
+        /// </summary>
+        /// <param name="destinatarioId">Identificador del destinatario.</param>
+        /// <param name="mensaje">Contenido de la notificación.</param>
+        /// <param name="esAlertaNegativa">Indica si la notificación es una alerta negativa.</param>
         public void AgregarNotificacion(string destinatarioId, string mensaje, bool esAlertaNegativa)
         {
             var notificaciones = _repoNotificaciones.ObtenerTodos();
