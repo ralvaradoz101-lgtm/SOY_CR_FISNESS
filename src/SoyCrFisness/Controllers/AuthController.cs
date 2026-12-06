@@ -1,40 +1,67 @@
-﻿using SoyCrFisness.Models;
+﻿
+using SoyCrFisness.Models;
 using SoyCrFisness.Repositories;
 
 namespace SoyCrFisness.Controllers
 {
+    /// <summary>
+    /// Controla el inicio de sesión y el registro de usuarios.
+    /// </summary>
     public class AuthController
     {
         private readonly IRepository<Usuario> _repoUsuarios;
         private readonly IRepository<Entrenador> _repoEntrenadores;
 
-        public AuthController(IRepository<Usuario> repoUsuarios, IRepository<Entrenador> repoEntrenadores)
+        /// <summary>
+        /// Inicializa los repositorios de usuarios y entrenadores.
+        /// </summary>
+        public AuthController(
+            IRepository<Usuario> repoUsuarios,
+            IRepository<Entrenador> repoEntrenadores)
         {
             _repoUsuarios = repoUsuarios;
             _repoEntrenadores = repoEntrenadores;
         }
 
-        public Usuario? IniciarSesionUsuario(string identificador)
-        {
-            string limpio = identificador.Trim().ToLowerInvariant();
-            return _repoUsuarios.ObtenerTodos()
-                .Find(u => u.NombreUsuario.Equals(limpio, StringComparison.OrdinalIgnoreCase)
-                        || u.Id.Equals(limpio, StringComparison.OrdinalIgnoreCase));
-        }
-
-        public Entrenador? IniciarSesionEntrenador(string identificador)
+        /// <summary>
+        /// Valida el usuario y su contraseña.
+        /// </summary>
+        public Usuario? IniciarSesionUsuario(string identificador, string password)
         {
             string limpio = identificador.Trim();
-            return _repoEntrenadores.ObtenerTodos()
-                .Find(e => e.Id.Equals(limpio, StringComparison.OrdinalIgnoreCase)
-                        || e.Correo.Equals(limpio, StringComparison.OrdinalIgnoreCase));
+
+            return _repoUsuarios.ObtenerTodos()
+                .Find(u =>
+                    (u.NombreUsuario.Equals(limpio, StringComparison.OrdinalIgnoreCase)
+                    || u.Id.Equals(limpio, StringComparison.OrdinalIgnoreCase))
+                    && u.Password == password);
         }
 
+        /// <summary>
+        /// Valida el entrenador y su contraseña.
+        /// </summary>
+        public Entrenador? IniciarSesionEntrenador(string identificador, string password)
+        {
+            string limpio = identificador.Trim();
+
+            return _repoEntrenadores.ObtenerTodos()
+                .Find(e =>
+                    (e.Id.Equals(limpio, StringComparison.OrdinalIgnoreCase)
+                    || e.Correo.Equals(limpio, StringComparison.OrdinalIgnoreCase))
+                    && e.Password == password);
+        }
+
+        /// <summary>
+        /// Registra un usuario si su nombre de usuario no existe.
+        /// </summary>
         public bool RegistrarUsuario(Usuario nuevoUsuario)
         {
             var usuarios = _repoUsuarios.ObtenerTodos();
+
             bool existe = usuarios.Exists(u =>
-                u.NombreUsuario.Equals(nuevoUsuario.NombreUsuario, StringComparison.OrdinalIgnoreCase));
+                u.NombreUsuario.Equals(
+                    nuevoUsuario.NombreUsuario,
+                    StringComparison.OrdinalIgnoreCase));
 
             if (existe)
             {
@@ -42,11 +69,16 @@ namespace SoyCrFisness.Controllers
             }
 
             nuevoUsuario.Id = $"USR-{usuarios.Count + 1:00}";
+
             usuarios.Add(nuevoUsuario);
             _repoUsuarios.GuardarTodos(usuarios);
+
             return true;
         }
 
+        /// <summary>
+        /// Obtiene todos los usuarios registrados.
+        /// </summary>
         public List<Usuario> ObtenerTodosLosUsuarios()
         {
             return _repoUsuarios.ObtenerTodos();
