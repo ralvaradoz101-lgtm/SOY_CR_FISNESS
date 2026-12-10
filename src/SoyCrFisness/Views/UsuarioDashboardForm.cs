@@ -7,6 +7,14 @@ namespace SoyCrFisness.Views
 {
     public class UsuarioDashboardForm : Form
     {
+        private readonly Button _btnCambiarPassword = new()
+        {
+            Left = 580,
+            Top = 75,
+            Width = 180,
+            Height = 30,
+            Text = "Cambiar contraseña"
+        };
         private readonly Usuario _usuario;
         private readonly GimnasioController _gimnasioController;
 
@@ -193,6 +201,7 @@ namespace SoyCrFisness.Views
             _cmbClase.SelectedIndex = 0;
 
             _btnRegistrarAsistencia.Click += AlHacerClicRegistrarAsistencia;
+            _btnCambiarPassword.Click += AlHacerClicCambiarPassword;
             _btnRegistrarMedicion.Click += AlHacerClicRegistrarMedicion;
 
             var lblRutinas = new Label
@@ -278,6 +287,8 @@ namespace SoyCrFisness.Views
 
 
             Controls.AddRange(
+               
+                _btnCambiarPassword,
                 lblTitulo,
                 lblMetricas,
 
@@ -569,5 +580,25 @@ namespace SoyCrFisness.Views
                 out resultado
             );
         }
+        private void AlHacerClicCambiarPassword(object? sender, EventArgs e)
+        {
+            string actual = Microsoft.VisualBasic.Interaction.InputBox(
+                "Contraseña actual:", "Cambiar contraseña");
+
+            string nueva = Microsoft.VisualBasic.Interaction.InputBox(
+                "Nueva contraseña:", "Cambiar contraseña");
+
+            if (_gimnasioController.CambiarPassword(_usuario.Id, actual, nueva))
+            {
+                MessageBox.Show("Contraseña cambiada correctamente.");
+            }
+            else
+            {
+                MessageBox.Show("Contraseña actual incorrecta o nueva contraseña vacía.");
+            }
+        }
+
+
+
     }
 }

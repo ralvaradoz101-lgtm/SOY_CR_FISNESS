@@ -245,6 +245,27 @@ namespace SoyCrFisness.Controllers
         }
 
         /// <summary>
+        /// Permite al usuario cambiar su contraseña.
+        /// </summary>
+        public bool CambiarPassword(string usuarioId, string actual, string nueva)
+        {
+            var usuarios = _repoUsuarios.ObtenerTodos();
+
+            var usuario = usuarios.Find(u => u.Id == usuarioId);
+
+            if (usuario == null || usuario.Password != actual ||
+                string.IsNullOrWhiteSpace(nueva))
+            {
+                return false;
+            }
+
+            usuario.Password = nueva;
+            _repoUsuarios.GuardarTodos(usuarios);
+
+            return true;
+        }
+
+        /// <summary>
         /// Otorga una insignia a un usuario y genera una notificación.
         /// </summary>
         /// <param name="usuarioId">Identificador del usuario.</param>
