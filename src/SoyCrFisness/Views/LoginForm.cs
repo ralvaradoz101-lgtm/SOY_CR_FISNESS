@@ -25,7 +25,7 @@ namespace SoyCrFisness.Views
             Left = 30,
             Top = 105,
             Width = 280,
-            PlaceholderText = "Ej: lda_m01, USR-01 o ENT-01"
+            PlaceholderText = "Ej: aalvarado"
         };
 
         private readonly TextBox _txtPassword = new()
@@ -92,7 +92,7 @@ namespace SoyCrFisness.Views
                 Left = 30,
                 Top = 82,
                 Width = 280,
-                Text = "Usuario, ID o Correo:"
+                Text = "Nombre de Usuario:"
             };
 
             var lblPassword = new Label
@@ -196,74 +196,9 @@ namespace SoyCrFisness.Views
 
         private void AlHacerClicRegistrar(object? sender, EventArgs e)
         {
-            string nombre = Microsoft.VisualBasic.Interaction.InputBox(
-                "Nombre completo del nuevo socio:",
-                "Registro SoyCrFisness");
-
-            if (string.IsNullOrWhiteSpace(nombre))
-            {
-                return;
-            }
-
-            string user = Microsoft.VisualBasic.Interaction.InputBox(
-                "Nombre de usuario (ej: lda_nuevo):",
-                "Registro SoyCrFisness");
-
-            string pesoTexto = Microsoft.VisualBasic.Interaction.InputBox(
-                "Peso en kg (ej: 70):",
-                "Registro SoyCrFisness");
-
-            string alturaTexto = Microsoft.VisualBasic.Interaction.InputBox(
-                "Altura en metros (ej: 1.75):",
-                "Registro SoyCrFisness");
-
-            string password = Microsoft.VisualBasic.Interaction.InputBox(
-                "Contraseña del nuevo usuario:",
-                "Registro SoyCrFisness");
-
-            if (!double.TryParse(pesoTexto, out double peso) ||
-                !double.TryParse(alturaTexto, out double altura) ||
-                string.IsNullOrWhiteSpace(user) ||
-                string.IsNullOrWhiteSpace(password))
-            {
-                MessageBox.Show(
-                    "Datos inválidos. Verifique usuario, peso, altura y contraseña.",
-                    "Error",
-                    MessageBoxButtons.OK,
-                    MessageBoxIcon.Warning);
-                return;
-            }
-
-            var nuevo = new Usuario
-            {
-                Nombre = nombre.Trim(),
-                NombreUsuario = user.Trim(),
-                Correo = $"{user.Trim()}@soycrfit.cr",
-                Edad = 25,
-                PesoKg = peso,
-                AlturaMetros = altura,
-                Meta = "Salud general",
-                VisitasSemanales = 1,
-                Password = password
-            };
-
-            bool creado = _authController.RegistrarUsuario(nuevo);
-
-            if (!creado)
-            {
-                MessageBox.Show(
-                    "Ese nombre de usuario ya existe.",
-                    "Aviso",
-                    MessageBoxButtons.OK,
-                    MessageBoxIcon.Warning);
-                return;
-            }
-
-            MessageBox.Show(
-                $"Usuario registrado con ID {nuevo.Id}. Ya puede iniciar sesión.",
-                "Registro Exitoso",
-                MessageBoxButtons.OK,
-                MessageBoxIcon.Information);
+            using var registro = new RegistroUsuarioForm(_authController);
+            registro.ShowDialog();
         }
+
     }
 }
