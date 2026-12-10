@@ -88,6 +88,29 @@ namespace SoyCrFisness.Controllers
             return true;
         }
 
+
+        /// <summary>
+        /// Restablece la contraseña de un usuario.
+        /// </summary>
+        public bool RestablecerPassword(string usuarioId, string nuevaPassword)
+        {
+            var usuarios = _repoUsuarios.ObtenerTodos();
+
+            var usuario = usuarios.Find(u => u.Id == usuarioId);
+
+            if (usuario == null || string.IsNullOrWhiteSpace(nuevaPassword))
+            {
+                return false;
+            }
+
+            usuario.Password = nuevaPassword;
+            _repoUsuarios.GuardarTodos(usuarios);
+
+            return true;
+        }
+
+
+
         /// <summary>
         /// Obtiene todos los usuarios registrados.
         /// </summary>

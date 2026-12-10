@@ -1,6 +1,8 @@
 ﻿
 using SoyCrFisness.Controllers;
 using SoyCrFisness.Models;
+using SoyCrFisness.Views;
+
 
 namespace SoyCrFisness.Views
 {
@@ -135,7 +137,7 @@ namespace SoyCrFisness.Views
                 {
                     Hide();
 
-                    using var panelAdmin = new AdministradorDashboardForm(_gimnasioController);
+                    using var panelAdmin = new AdministradorDashboardForm(_gimnasioController, _authController);
                     panelAdmin.ShowDialog();
 
                     Show();

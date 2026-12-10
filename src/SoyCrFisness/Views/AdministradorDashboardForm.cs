@@ -7,7 +7,9 @@ namespace SoyCrFisness.Views
     /// </summary>
     public class AdministradorDashboardForm : Form
     {
-        public AdministradorDashboardForm(GimnasioController gimnasioController)
+        public AdministradorDashboardForm(
+    GimnasioController gimnasioController,
+    AuthController authController)
         {
             Text = "SoyCrFisness - Administrador";
             Width = 600;
@@ -60,6 +62,44 @@ namespace SoyCrFisness.Views
 
             Controls.Add(btnActivar);
             Controls.Add(btnDesactivar);
+            var btnRestablecer = new Button
+            {
+                Left = 280,
+                Top = 320,
+                Width = 180,
+                Text = "Restablecer contraseña"
+            };
+
+            Controls.Add(btnRestablecer);
+            btnRestablecer.Click += (sender, e) =>
+            {
+                if (lstUsuarios.SelectedItem == null)
+                {
+                    MessageBox.Show("Seleccione un usuario.");
+                    return;
+                }
+
+                string id = lstUsuarios.SelectedItem.ToString()!.Split(" - ")[0];
+
+                string nuevaPassword = Microsoft.VisualBasic.Interaction.InputBox(
+                    "Ingrese la nueva contraseña:",
+                    "Restablecer contraseña");
+
+                if (string.IsNullOrWhiteSpace(nuevaPassword))
+                {
+                    MessageBox.Show("Debe ingresar una contraseña.");
+                    return;
+                }
+
+                if (authController.RestablecerPassword(id, nuevaPassword))
+                {
+                    MessageBox.Show("Contraseña restablecida correctamente.");
+                }
+                else
+                {
+                    MessageBox.Show("No se pudo restablecer la contraseña.");
+                }
+            };
             btnDesactivar.Click += (sender, e) =>
             {
                 if (lstUsuarios.SelectedItem == null)
