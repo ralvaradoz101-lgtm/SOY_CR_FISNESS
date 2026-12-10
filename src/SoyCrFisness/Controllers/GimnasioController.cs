@@ -245,6 +245,27 @@ namespace SoyCrFisness.Controllers
         }
 
         /// <summary>
+        /// Activa o desactiva un usuario.
+        /// </summary>
+        public bool CambiarEstadoUsuario(string usuarioId)
+        {
+            var usuarios = _repoUsuarios.ObtenerTodos();
+
+            var usuario = usuarios.Find(u => u.Id == usuarioId);
+
+            if (usuario == null)
+            {
+                return false;
+            }
+
+            usuario.Activo = !usuario.Activo;
+
+            _repoUsuarios.GuardarTodos(usuarios);
+
+            return true;
+        }
+
+        /// <summary>
         /// Permite al usuario cambiar su contraseña.
         /// </summary>
         public bool CambiarPassword(string usuarioId, string actual, string nueva)

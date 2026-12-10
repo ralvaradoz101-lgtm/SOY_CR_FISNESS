@@ -34,7 +34,8 @@ namespace SoyCrFisness.Controllers
                 .Find(u =>
                     (u.NombreUsuario.Equals(limpio, StringComparison.OrdinalIgnoreCase)
                     || u.Id.Equals(limpio, StringComparison.OrdinalIgnoreCase))
-                    && u.Password == password);
+                  && u.Password == password
+                  && u.Activo);
         }
 
         /// <summary>
@@ -54,6 +55,17 @@ namespace SoyCrFisness.Controllers
         /// <summary>
         /// Registra un usuario si su nombre de usuario no existe.
         /// </summary>
+        /// 
+
+
+
+        /// <summary>
+        /// Valida el acceso del administrador.
+        /// </summary>
+        public bool IniciarSesionAdministrador(string identificador, string password)
+        {
+            return identificador == "admin" && password == "Admin2026!";
+        }
         public bool RegistrarUsuario(Usuario nuevoUsuario)
         {
             var usuarios = _repoUsuarios.ObtenerTodos();

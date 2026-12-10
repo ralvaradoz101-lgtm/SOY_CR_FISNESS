@@ -84,7 +84,7 @@ namespace SoyCrFisness.Views
                 Text = "Seleccione su Rol:"
             };
 
-            _cmbRol.Items.AddRange("Usuario", "Entrenador");
+            _cmbRol.Items.AddRange("Usuario", "Entrenador", "Administrador");
             _cmbRol.SelectedIndex = 0;
 
             var lblId = new Label
@@ -115,6 +115,7 @@ namespace SoyCrFisness.Views
 
         private void AlHacerClicIngresar(object? sender, EventArgs e)
         {
+
             string entrada = _txtIdentificador.Text.Trim();
             string password = _txtPassword.Text;
 
@@ -128,7 +129,24 @@ namespace SoyCrFisness.Views
                     MessageBoxIcon.Warning);
                 return;
             }
+            if (_cmbRol.SelectedItem?.ToString() == "Administrador")
+            {
+                if (_authController.IniciarSesionAdministrador(entrada, password))
+                {
+                    Hide();
 
+                    using var panelAdmin = new AdministradorDashboardForm(_gimnasioController);
+                    panelAdmin.ShowDialog();
+
+                    Show();
+                }
+                else
+                {
+                    MessageBox.Show("Usuario o contraseña incorrectos.");
+                }
+
+                return;
+            }
             if (_cmbRol.SelectedItem?.ToString() == "Usuario")
             {
                 Usuario? usuario = _authController.IniciarSesionUsuario(

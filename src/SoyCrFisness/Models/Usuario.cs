@@ -7,6 +7,7 @@
         public double AlturaMetros { get; set; }
         public string Meta { get; set; } = string.Empty;
         public int VisitasSemanales { get; set; }
+        public bool Activo { get; set; } = true;
 
         public double CalcularImc()
         {
