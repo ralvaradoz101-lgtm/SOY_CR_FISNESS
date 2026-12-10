@@ -16,6 +16,8 @@ namespace SoyCrFisness.Controllers
         private readonly IRepository<Notificacion> _repoNotificaciones;
         private readonly IRepository<Medicion> _repoMediciones;
         private readonly IRepository<Usuario> _repoUsuarios;
+        private readonly IRepository<Factura> _repoFacturas;
+
 
         /// <summary>
         /// Inicializa el controlador con los repositorios del gimnasio.
@@ -32,7 +34,8 @@ namespace SoyCrFisness.Controllers
             IRepository<Insignia> repoInsignias,
             IRepository<Notificacion> repoNotificaciones,
             IRepository<Medicion> repoMediciones,
-            IRepository<Usuario> repoUsuarios)
+            IRepository<Usuario> repoUsuarios,
+            IRepository<Factura> repoFacturas)
         {
             _repoRutinas = repoRutinas;
             _repoAsistencias = repoAsistencias;
@@ -40,14 +43,116 @@ namespace SoyCrFisness.Controllers
             _repoNotificaciones = repoNotificaciones;
             _repoMediciones = repoMediciones;
             _repoUsuarios = repoUsuarios;
+            _repoFacturas = repoFacturas;
         }
+        /// <summary>
+        /// Genera las facturas mensuales de los usuarios activos.
+        /// </summary>
+        public void GenerarFacturas()
+        {
+            DateTime hoy = DateTime.Today;
 
+            if (hoy.Day < 1)
+                return;
+
+            var facturas = _repoFacturas.ObtenerTodos();
+
+            foreach (var usuario in _repoUsuarios.ObtenerTodos())
+            {
+                if (!usuario.Activo)
+                    continue;
+
+                bool existe = facturas.Exists(f =>
+                    f.UsuarioId == usuario.Id &&
+                    f.FechaVencimiento.Year == hoy.Year &&
+                    f.FechaVencimiento.Month == hoy.Month);
+
+                if (existe)
+                    continue;
+
+                facturas.Add(new Factura
+                {
+                    Id = $"FAC-{facturas.Count + 1:0000}",
+                    UsuarioId = usuario.Id,
+                    FechaEmision = hoy,
+                    FechaVencimiento = new DateTime(hoy.Year, hoy.Month, 28),
+                    Monto = 20000,
+                    Pagada = false
+                });
+            }
+
+            _repoFacturas.GuardarTodos(facturas);
+        }
+        /// <summary>
+        /// Obtiene las facturas de un usuario.
+        /// </summary>
+        public List<Factura> ObtenerFacturas(string usuarioId)
+        {
+            var facturas = _repoFacturas.ObtenerTodos();
+
+            return facturas.FindAll(f => f.UsuarioId == usuarioId);
+        }
         /// <summary>
         /// Registra una nueva medición física de un usuario.
         /// </summary>
         /// <param name="nuevaMedicion">
         /// Medición que se agregará al historial del usuario.
         /// </param>
+        /// 
+
+        /// <summary>
+        /// Registra el pago de una factura.
+        /// </summary>
+        public bool RegistrarPago(string facturaId)
+        {
+            var facturas = _repoFacturas.ObtenerTodos();
+            var factura = facturas.Find(f => f.Id == facturaId);
+
+            if (factura == null || factura.Pagada)
+                return false;
+
+            factura.Pagada = true;
+            _repoFacturas.GuardarTodos(facturas);
+
+            return true;
+        }
+
+        /// <summary>
+        /// Notifica las mensualidades pendientes a partir del día 23.
+        /// </summary>
+        public void NotificarPagosPendientes()
+        {
+            DateTime hoy = DateTime.Today;
+
+            if (hoy.Day < 10 || hoy.Day > 28)
+                return;
+
+            var notificaciones = _repoNotificaciones.ObtenerTodos();
+
+            foreach (var factura in _repoFacturas.ObtenerTodos())
+            {
+                if (factura.Pagada || factura.FechaVencimiento.Year != hoy.Year ||
+                    factura.FechaVencimiento.Month != hoy.Month)
+                    continue;
+
+                string id = $"PAGO-{factura.Id}";
+
+                if (notificaciones.Exists(n => n.Id == id))
+                    continue;
+
+                notificaciones.Add(new Notificacion
+                {
+                    Id = id,
+                    DestinatarioId = factura.UsuarioId,
+                    Mensaje = $"Recuerde pagar su mensualidad de ₡{factura.Monto:N0} antes del {factura.FechaVencimiento:dd/MM/yyyy}.",
+                    Fecha = hoy,
+                    EsAlertaNegativa = true
+                });
+            }
+
+            _repoNotificaciones.GuardarTodos(notificaciones);
+        }
+
         public void RegistrarMedicion(Medicion nuevaMedicion)
         {
             var mediciones = _repoMediciones.ObtenerTodos();

@@ -163,6 +163,40 @@ namespace SoyCrFisness.Views
                 }
             };
 
+            var btnPago = new Button
+            {
+                Left = 20,
+                Top = 360,
+                Width = 180,
+                Height = 30,
+                Text = "Registrar pago"
+            };
+
+            Controls.Add(btnPago);
+            btnPago.Click += (sender, e) =>
+            {
+                if (lstUsuarios.SelectedItem == null)
+                {
+                    MessageBox.Show("Seleccione un usuario.");
+                    return;
+                }
+
+                string id = lstUsuarios.SelectedItem.ToString()!.Split(" - ")[0];
+
+                var facturas = gimnasioController.ObtenerFacturas(id);
+                var factura = facturas.Find(f => !f.Pagada);
+
+                if (factura == null)
+                {
+                    MessageBox.Show("El usuario no tiene facturas pendientes.");
+                    return;
+                }
+
+                if (gimnasioController.RegistrarPago(factura.Id))
+                {
+                    MessageBox.Show("Pago registrado correctamente.");
+                }
+            };
 
         }
     }

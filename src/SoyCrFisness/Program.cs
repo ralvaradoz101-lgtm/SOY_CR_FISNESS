@@ -32,15 +32,17 @@ namespace SoyCrFisness
             var repoNotificaciones = new JsonRepository<Notificacion>(Path.Combine(carpetaDatos, "notificaciones.json"));
 
             var repoMediciones = new JsonRepository<Medicion>(Path.Combine(carpetaDatos, "mediciones.json"));
+            var repoFacturas = new JsonRepository<Factura>(Path.Combine(carpetaDatos, "facturas.json"));
 
 
             var authController = new AuthController(repoUsuarios, repoEntrenadores);
 
 
-            var gimnasioController = new GimnasioController(repoRutinas, repoAsistencias, repoInsignias, repoNotificaciones, repoMediciones, repoUsuarios);
+            var gimnasioController = new GimnasioController(repoRutinas, repoAsistencias, repoInsignias, repoNotificaciones, repoMediciones, repoUsuarios, repoFacturas);
 
 
-
+            gimnasioController.GenerarFacturas();
+            gimnasioController.NotificarPagosPendientes();
             Application.Run(new LoginForm(authController, gimnasioController));
         }
     }

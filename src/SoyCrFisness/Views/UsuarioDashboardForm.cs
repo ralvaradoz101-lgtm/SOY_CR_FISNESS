@@ -204,6 +204,49 @@ namespace SoyCrFisness.Views
             _btnCambiarPassword.Click += AlHacerClicCambiarPassword;
             _btnRegistrarMedicion.Click += AlHacerClicRegistrarMedicion;
 
+            var btnFacturas = new Button
+            {
+                Left = 580,
+                Top = 110,
+                Width = 180,
+                Height = 30,
+                Text = "Mis facturas"
+            };
+
+            Controls.Add(btnFacturas);
+            btnFacturas.Click += (sender, e) =>
+            {
+                var facturas = _gimnasioController.ObtenerFacturas(_usuario.Id);
+
+                if (facturas.Count == 0)
+                {
+                    MessageBox.Show("Todavía no tiene facturas.");
+                    return;
+                }
+
+                string mensaje = "";
+
+                foreach (var factura in facturas)
+                {
+                    string estado = factura.Pagada ? "Pagada" : "Pendiente";
+
+                    mensaje +=
+                        $"SOYCRFISNESS - FACTURA\n\n" +
+                        $"Factura N.º: {factura.Id}\n" +
+                        $"Cliente: {_usuario.Nombre}\n" +
+                        $"Usuario: {_usuario.Id}\n" +
+                        $"Periodo: {factura.FechaVencimiento:MMMM yyyy}\n" +
+                        $"Fecha de emisión: {factura.FechaEmision:dd/MM/yyyy}\n" +
+                        $"Vencimiento: {factura.FechaVencimiento:dd/MM/yyyy}\n" +
+                        $"------------------------------\n" +
+                        $"Mensualidad: ₡{factura.Monto:N0}\n" +
+                        $"Estado: {estado}\n\n";
+                }
+
+                MessageBox.Show(mensaje, "Factura SoyCrFisness");
+            };
+
+
             var lblRutinas = new Label
             {
                 Left = 20,
