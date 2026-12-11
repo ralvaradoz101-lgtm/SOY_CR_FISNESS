@@ -222,7 +222,7 @@ namespace SoyCrFisness.Views
                     NombreUsuario = txtUsuario.Text.Trim(),
                     Edad = edad,
                     PesoKg = peso,
-                    AlturaMetros = altura,
+                    AlturaMetros = altura > 3 ? altura / 100 : altura,
                     Password = txtPassword.Text,
                     Meta = "Salud general",
                     VisitasSemanales = 1

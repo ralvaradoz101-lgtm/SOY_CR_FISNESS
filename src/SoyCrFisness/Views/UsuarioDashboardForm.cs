@@ -179,7 +179,7 @@ namespace SoyCrFisness.Views
                 Top = 45,
                 Width = 740,
                 Height = 22,
-                Text = $"Peso: {_usuario.PesoKg:F1} kg | Altura: {_usuario.AlturaMetros:F2} m | IMC Actual: {_usuario.CalcularImc():F2}"
+                Text = $"Peso: {_usuario.PesoKg:F1} kg | Altura: {(_usuario.AlturaMetros > 3 ? _usuario.AlturaMetros / 100 : _usuario.AlturaMetros):F2} m | IMC Actual: {_usuario.CalcularImc():F2}"
             };
 
             var lblClase = new Label

@@ -16,7 +16,9 @@
                 return 0;
             }
 
-            return Math.Round(PesoKg / (AlturaMetros * AlturaMetros), 2);
+            double altura = AlturaMetros > 3 ? AlturaMetros / 100 : AlturaMetros;
+
+            return Math.Round(PesoKg / (altura * altura), 2);
         }
 
         public override string ObtenerRol()
