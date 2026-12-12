@@ -1,4 +1,6 @@
-﻿@page "/usuarios"
+﻿
+@page "/usuarios"
+@rendermode InteractiveServer
 @using SoyCrFisness.Web.Models
 @using SoyCrFisness.Repositories
 @inject IRepository<Usuario> RepositorioUsuarios
@@ -17,6 +19,7 @@
             <th>Altura (m)</th>
             <th>IMC</th>
             <th>Estado</th>
+            <th>Acción</th>
         </tr>
     </thead>
     <tbody>
@@ -25,9 +28,17 @@
             <tr>
                 <td>@usuario.NombreUsuario</td>
                 <td>@usuario.PesoKg</td>
-                <td>@usuario.AlturaMetros</td>
+                <td>@((usuario.AlturaMetros > 3
+                    ? usuario.AlturaMetros / 100
+                    : usuario.AlturaMetros).ToString("0.00"))</td>
                 <td>@usuario.CalcularImc()</td>
                 <td>@(usuario.Activo ? "Activo" : "Inactivo")</td>
+                <td>
+                    <button class="btn btn-sm @(usuario.Activo ? "btn-danger" : "btn-success")"
+                            @onclick="() => CambiarEstado(usuario)">
+                        @(usuario.Activo ? "Desactivar" : "Activar")
+                    </button>
+                </td>
             </tr>
         }
     </tbody>
@@ -39,5 +50,11 @@
     protected override void OnInitialized()
     {
         usuarios = RepositorioUsuarios.ObtenerTodos();
+    }
+
+    private void CambiarEstado(Usuario usuario)
+    {
+        usuario.Activo = !usuario.Activo;
+        RepositorioUsuarios.GuardarTodos(usuarios);
     }
 }

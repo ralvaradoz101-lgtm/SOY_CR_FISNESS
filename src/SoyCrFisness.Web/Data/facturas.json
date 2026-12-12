@@ -5,7 +5,7 @@
     "Monto": 20000,
     "FechaEmision": "2026-12-10T00:00:00-06:00",
     "FechaVencimiento": "2026-12-28T00:00:00",
-    "Pagada": false
+    "Pagada": true
   },
   {
     "Id": "FAC-0002",

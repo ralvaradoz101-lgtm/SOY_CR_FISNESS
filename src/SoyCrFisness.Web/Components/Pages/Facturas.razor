@@ -1,0 +1,105 @@
+﻿
+@page "/facturas"
+@rendermode InteractiveServer
+@using SoyCrFisness.Web.Models
+@using SoyCrFisness.Repositories
+@inject IRepository<Factura> RepositorioFacturas
+
+<PageTitle>Facturas - SoyCrFisness</PageTitle>
+
+<h1>Administración de facturas</h1>
+
+
+<div class="row g-3 mb-4">
+    <div class="col-md-4">
+        <div class="card shadow-sm">
+            <div class="card-body">
+                <h6 class="text-muted">Total de facturas</h6>
+                <h2>@facturas.Count</h2>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <div class="card shadow-sm border-success">
+            <div class="card-body">
+                <h6 class="text-success">Pagadas</h6>
+                <h2 class="text-success">@facturas.Count(f => f.Pagada)</h2>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <div class="card shadow-sm border-danger">
+            <div class="card-body">
+                <h6 class="text-danger">Pendientes</h6>
+                <h2 class="text-danger">@facturas.Count(f => !f.Pagada)</h2>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>Factura</th>
+            <th>Usuario</th>
+            <th>Monto</th>
+            <th>Emisión</th>
+            <th>Vencimiento</th>
+            <th>Estado</th>
+            <th>Acción</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var factura in facturas)
+        {
+            <tr>
+                <td>@factura.Id</td>
+                <td>@factura.UsuarioId</td>
+                <td>₡@factura.Monto.ToString("N2")</td>
+                <td>@factura.FechaEmision.ToString("dd/MM/yyyy")</td>
+                <td>@factura.FechaVencimiento.ToString("dd/MM/yyyy")</td>
+                <td>
+                    @if (factura.Pagada)
+                    {
+                        <span class="badge bg-success">Pagada</span>
+                    }
+                    else
+                    {
+                        <span class="badge bg-danger">Pendiente</span>
+                    }
+                </td>
+                <td>
+                    @if (!factura.Pagada)
+                    {
+                        <button class="btn btn-success btn-sm"
+                                @onclick="() => RegistrarPago(factura)">
+                            Registrar pago
+                        </button>
+                    }
+                    else
+                    {
+                        <span>Pago registrado</span>
+                    }
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+@code {
+    private List<Factura> facturas = new();
+
+    protected override void OnInitialized()
+    {
+        facturas = RepositorioFacturas.ObtenerTodos();
+    }
+
+    private void RegistrarPago(Factura factura)
+    {
+        factura.Pagada = true;
+        RepositorioFacturas.GuardarTodos(facturas);
+    }
+}

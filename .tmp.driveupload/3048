@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <PendingCommit>
-  <CommitComment>Implementar Blazor y listado de usuarios con persistencia JSON</CommitComment>
+  <CommitComment>Mejorar diseño del resumen de facturas en Blazor</CommitComment>
   <PinnedBranches />
   <PublishPrompt Enabled="True" />
   <ActiveAccountPrompt Enabled="True" />
