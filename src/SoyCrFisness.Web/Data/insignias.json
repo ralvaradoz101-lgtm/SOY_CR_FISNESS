@@ -1,0 +1,362 @@
+[
+  {
+    "Id": "INS-01",
+    "UsuarioId": "USR-01",
+    "Titulo": "Constancia de Hierro",
+    "Descripcion": "Insignia positiva de demostraci\u00F3n",
+    "EsDeVerguenza": false,
+    "FechaObtencion": "2026-11-21T18:05:17.2851024-06:00"
+  },
+  {
+    "Id": "INS-02",
+    "UsuarioId": "USR-02",
+    "Titulo": "Constancia de Hierro",
+    "Descripcion": "Insignia positiva de demostraci\u00F3n",
+    "EsDeVerguenza": false,
+    "FechaObtencion": "2026-11-20T18:05:17.2851256-06:00"
+  },
+  {
+    "Id": "INS-03",
+    "UsuarioId": "USR-03",
+    "Titulo": "Constancia de Hierro",
+    "Descripcion": "Insignia positiva de demostraci\u00F3n",
+    "EsDeVerguenza": false,
+    "FechaObtencion": "2026-11-19T18:05:17.2851261-06:00"
+  },
+  {
+    "Id": "INS-04",
+    "UsuarioId": "USR-04",
+    "Titulo": "Modo Sof\u00E1",
+    "Descripcion": "Insignia negativa de demostraci\u00F3n",
+    "EsDeVerguenza": true,
+    "FechaObtencion": "2026-11-18T18:05:17.2851266-06:00"
+  },
+  {
+    "Id": "INS-05",
+    "UsuarioId": "USR-05",
+    "Titulo": "Constancia de Hierro",
+    "Descripcion": "Insignia positiva de demostraci\u00F3n",
+    "EsDeVerguenza": false,
+    "FechaObtencion": "2026-11-17T18:05:17.2851269-06:00"
+  },
+  {
+    "Id": "INS-06",
+    "UsuarioId": "USR-06",
+    "Titulo": "Constancia de Hierro",
+    "Descripcion": "Insignia positiva de demostraci\u00F3n",
+    "EsDeVerguenza": false,
+    "FechaObtencion": "2026-11-16T18:05:17.2851276-06:00"
+  },
+  {
+    "Id": "INS-07",
+    "UsuarioId": "USR-07",
+    "Titulo": "Constancia de Hierro",
+    "Descripcion": "Insignia positiva de demostraci\u00F3n",
+    "EsDeVerguenza": false,
+    "FechaObtencion": "2026-11-15T18:05:17.285128-06:00"
+  },
+  {
+    "Id": "INS-08",
+    "UsuarioId": "USR-08",
+    "Titulo": "Modo Sof\u00E1",
+    "Descripcion": "Insignia negativa de demostraci\u00F3n",
+    "EsDeVerguenza": true,
+    "FechaObtencion": "2026-11-14T18:05:17.2851284-06:00"
+  },
+  {
+    "Id": "INS-09",
+    "UsuarioId": "USR-09",
+    "Titulo": "Constancia de Hierro",
+    "Descripcion": "Insignia positiva de demostraci\u00F3n",
+    "EsDeVerguenza": false,
+    "FechaObtencion": "2026-11-13T18:05:17.2851287-06:00"
+  },
+  {
+    "Id": "INS-10",
+    "UsuarioId": "USR-10",
+    "Titulo": "Constancia de Hierro",
+    "Descripcion": "Insignia positiva de demostraci\u00F3n",
+    "EsDeVerguenza": false,
+    "FechaObtencion": "2026-11-12T18:05:17.2851292-06:00"
+  },
+  {
+    "Id": "INS-11",
+    "UsuarioId": "USR-11",
+    "Titulo": "Constancia de Hierro",
+    "Descripcion": "Insignia positiva de demostraci\u00F3n",
+    "EsDeVerguenza": false,
+    "FechaObtencion": "2026-11-11T18:05:17.2851297-06:00"
+  },
+  {
+    "Id": "INS-12",
+    "UsuarioId": "USR-12",
+    "Titulo": "Modo Sof\u00E1",
+    "Descripcion": "Insignia negativa de demostraci\u00F3n",
+    "EsDeVerguenza": true,
+    "FechaObtencion": "2026-11-10T18:05:17.28513-06:00"
+  },
+  {
+    "Id": "INS-13",
+    "UsuarioId": "USR-13",
+    "Titulo": "Constancia de Hierro",
+    "Descripcion": "Insignia positiva de demostraci\u00F3n",
+    "EsDeVerguenza": false,
+    "FechaObtencion": "2026-11-09T18:05:17.2851302-06:00"
+  },
+  {
+    "Id": "INS-14",
+    "UsuarioId": "USR-14",
+    "Titulo": "Constancia de Hierro",
+    "Descripcion": "Insignia positiva de demostraci\u00F3n",
+    "EsDeVerguenza": false,
+    "FechaObtencion": "2026-11-08T18:05:17.2851305-06:00"
+  },
+  {
+    "Id": "INS-15",
+    "UsuarioId": "USR-15",
+    "Titulo": "Constancia de Hierro",
+    "Descripcion": "Insignia positiva de demostraci\u00F3n",
+    "EsDeVerguenza": false,
+    "FechaObtencion": "2026-11-07T18:05:17.2851307-06:00"
+  },
+  {
+    "Id": "INS-16",
+    "UsuarioId": "USR-16",
+    "Titulo": "Modo Sof\u00E1",
+    "Descripcion": "Insignia negativa de demostraci\u00F3n",
+    "EsDeVerguenza": true,
+    "FechaObtencion": "2026-11-06T18:05:17.285131-06:00"
+  },
+  {
+    "Id": "INS-17",
+    "UsuarioId": "USR-17",
+    "Titulo": "Constancia de Hierro",
+    "Descripcion": "Insignia positiva de demostraci\u00F3n",
+    "EsDeVerguenza": false,
+    "FechaObtencion": "2026-11-05T18:05:17.2851312-06:00"
+  },
+  {
+    "Id": "INS-18",
+    "UsuarioId": "USR-18",
+    "Titulo": "Constancia de Hierro",
+    "Descripcion": "Insignia positiva de demostraci\u00F3n",
+    "EsDeVerguenza": false,
+    "FechaObtencion": "2026-11-04T18:05:17.2851315-06:00"
+  },
+  {
+    "Id": "INS-19",
+    "UsuarioId": "USR-19",
+    "Titulo": "Constancia de Hierro",
+    "Descripcion": "Insignia positiva de demostraci\u00F3n",
+    "EsDeVerguenza": false,
+    "FechaObtencion": "2026-11-03T18:05:17.2851317-06:00"
+  },
+  {
+    "Id": "INS-20",
+    "UsuarioId": "USR-20",
+    "Titulo": "Modo Sof\u00E1",
+    "Descripcion": "Insignia negativa de demostraci\u00F3n",
+    "EsDeVerguenza": true,
+    "FechaObtencion": "2026-11-02T18:05:17.285132-06:00"
+  },
+  {
+    "Id": "INS-21",
+    "UsuarioId": "USR-21",
+    "Titulo": "Constancia de Hierro",
+    "Descripcion": "Insignia positiva de demostraci\u00F3n",
+    "EsDeVerguenza": false,
+    "FechaObtencion": "2026-11-01T18:05:17.2851322-06:00"
+  },
+  {
+    "Id": "INS-22",
+    "UsuarioId": "USR-22",
+    "Titulo": "Constancia de Hierro",
+    "Descripcion": "Insignia positiva de demostraci\u00F3n",
+    "EsDeVerguenza": false,
+    "FechaObtencion": "2026-10-31T18:05:17.2851324-06:00"
+  },
+  {
+    "Id": "INS-23",
+    "UsuarioId": "USR-23",
+    "Titulo": "Constancia de Hierro",
+    "Descripcion": "Insignia positiva de demostraci\u00F3n",
+    "EsDeVerguenza": false,
+    "FechaObtencion": "2026-10-30T18:05:17.2851326-06:00"
+  },
+  {
+    "Id": "INS-24",
+    "UsuarioId": "USR-24",
+    "Titulo": "Modo Sof\u00E1",
+    "Descripcion": "Insignia negativa de demostraci\u00F3n",
+    "EsDeVerguenza": true,
+    "FechaObtencion": "2026-10-29T18:05:17.2851328-06:00"
+  },
+  {
+    "Id": "INS-25",
+    "UsuarioId": "USR-25",
+    "Titulo": "Constancia de Hierro",
+    "Descripcion": "Insignia positiva de demostraci\u00F3n",
+    "EsDeVerguenza": false,
+    "FechaObtencion": "2026-10-28T18:05:17.285133-06:00"
+  },
+  {
+    "Id": "INS-26",
+    "UsuarioId": "USR-26",
+    "Titulo": "Constancia de Hierro",
+    "Descripcion": "Insignia positiva de demostraci\u00F3n",
+    "EsDeVerguenza": false,
+    "FechaObtencion": "2026-10-27T18:05:17.2851331-06:00"
+  },
+  {
+    "Id": "INS-27",
+    "UsuarioId": "USR-27",
+    "Titulo": "Constancia de Hierro",
+    "Descripcion": "Insignia positiva de demostraci\u00F3n",
+    "EsDeVerguenza": false,
+    "FechaObtencion": "2026-10-26T18:05:17.2851333-06:00"
+  },
+  {
+    "Id": "INS-28",
+    "UsuarioId": "USR-28",
+    "Titulo": "Modo Sof\u00E1",
+    "Descripcion": "Insignia negativa de demostraci\u00F3n",
+    "EsDeVerguenza": true,
+    "FechaObtencion": "2026-10-25T18:05:17.2851335-06:00"
+  },
+  {
+    "Id": "INS-29",
+    "UsuarioId": "USR-29",
+    "Titulo": "Constancia de Hierro",
+    "Descripcion": "Insignia positiva de demostraci\u00F3n",
+    "EsDeVerguenza": false,
+    "FechaObtencion": "2026-10-24T18:05:17.2851337-06:00"
+  },
+  {
+    "Id": "INS-30",
+    "UsuarioId": "USR-30",
+    "Titulo": "Constancia de Hierro",
+    "Descripcion": "Insignia positiva de demostraci\u00F3n",
+    "EsDeVerguenza": false,
+    "FechaObtencion": "2026-10-23T18:05:17.2851339-06:00"
+  },
+  {
+    "Id": "INS-31",
+    "UsuarioId": "USR-31",
+    "Titulo": "Constancia de Hierro",
+    "Descripcion": "Insignia positiva de demostraci\u00F3n",
+    "EsDeVerguenza": false,
+    "FechaObtencion": "2026-10-22T18:05:17.2851341-06:00"
+  },
+  {
+    "Id": "INS-32",
+    "UsuarioId": "USR-32",
+    "Titulo": "Modo Sof\u00E1",
+    "Descripcion": "Insignia negativa de demostraci\u00F3n",
+    "EsDeVerguenza": true,
+    "FechaObtencion": "2026-10-21T18:05:17.2851343-06:00"
+  },
+  {
+    "Id": "INS-33",
+    "UsuarioId": "USR-33",
+    "Titulo": "Constancia de Hierro",
+    "Descripcion": "Insignia positiva de demostraci\u00F3n",
+    "EsDeVerguenza": false,
+    "FechaObtencion": "2026-10-20T18:05:17.2851345-06:00"
+  },
+  {
+    "Id": "INS-34",
+    "UsuarioId": "USR-34",
+    "Titulo": "Constancia de Hierro",
+    "Descripcion": "Insignia positiva de demostraci\u00F3n",
+    "EsDeVerguenza": false,
+    "FechaObtencion": "2026-10-19T18:05:17.2851348-06:00"
+  },
+  {
+    "Id": "INS-35",
+    "UsuarioId": "USR-35",
+    "Titulo": "Constancia de Hierro",
+    "Descripcion": "Insignia positiva de demostraci\u00F3n",
+    "EsDeVerguenza": false,
+    "FechaObtencion": "2026-10-18T18:05:17.2851349-06:00"
+  },
+  {
+    "Id": "INS-36",
+    "UsuarioId": "USR-36",
+    "Titulo": "Modo Sof\u00E1",
+    "Descripcion": "Insignia negativa de demostraci\u00F3n",
+    "EsDeVerguenza": true,
+    "FechaObtencion": "2026-10-17T18:05:17.2851351-06:00"
+  },
+  {
+    "Id": "INS-37",
+    "UsuarioId": "USR-37",
+    "Titulo": "Constancia de Hierro",
+    "Descripcion": "Insignia positiva de demostraci\u00F3n",
+    "EsDeVerguenza": false,
+    "FechaObtencion": "2026-10-16T18:05:17.2851353-06:00"
+  },
+  {
+    "Id": "INS-38",
+    "UsuarioId": "USR-38",
+    "Titulo": "Constancia de Hierro",
+    "Descripcion": "Insignia positiva de demostraci\u00F3n",
+    "EsDeVerguenza": false,
+    "FechaObtencion": "2026-10-15T18:05:17.2851355-06:00"
+  },
+  {
+    "Id": "INS-39",
+    "UsuarioId": "USR-39",
+    "Titulo": "Constancia de Hierro",
+    "Descripcion": "Insignia positiva de demostraci\u00F3n",
+    "EsDeVerguenza": false,
+    "FechaObtencion": "2026-10-14T18:05:17.2851357-06:00"
+  },
+  {
+    "Id": "INS-40",
+    "UsuarioId": "USR-40",
+    "Titulo": "Modo Sof\u00E1",
+    "Descripcion": "Insignia negativa de demostraci\u00F3n",
+    "EsDeVerguenza": true,
+    "FechaObtencion": "2026-10-13T18:05:17.2851359-06:00"
+  },
+  {
+    "Id": "INS-41",
+    "UsuarioId": "USR-01",
+    "Titulo": "Racha Rojinegra",
+    "Descripcion": "Complet\u00F3 3 asistencias registradas",
+    "EsDeVerguenza": false,
+    "FechaObtencion": "2026-11-23T11:08:52.6834361-06:00"
+  },
+  {
+    "Id": "INS-42",
+    "UsuarioId": "USR-01",
+    "Titulo": "Prueba  final",
+    "Descripcion": "Validacion del sistema",
+    "EsDeVerguenza": true,
+    "FechaObtencion": "2026-11-23T17:52:14.9379505-06:00"
+  },
+  {
+    "Id": "INS-43",
+    "UsuarioId": "USR-01",
+    "Titulo": "Champions",
+    "Descripcion": "Evaluaci\u00F3n del entrenador",
+    "EsDeVerguenza": false,
+    "FechaObtencion": "2026-11-25T19:07:11.8748545-06:00"
+  },
+  {
+    "Id": "INS-44",
+    "UsuarioId": "USR-41",
+    "Titulo": "Novato",
+    "Descripcion": "Iniciado",
+    "EsDeVerguenza": true,
+    "FechaObtencion": "2026-11-25T19:45:03.2812557-06:00"
+  },
+  {
+    "Id": "INS-45",
+    "UsuarioId": "USR-01",
+    "Titulo": "Novato",
+    "Descripcion": "Eres Nuevo",
+    "EsDeVerguenza": false,
+    "FechaObtencion": "2026-11-26T00:22:50.7995676-06:00"
+  }
+]

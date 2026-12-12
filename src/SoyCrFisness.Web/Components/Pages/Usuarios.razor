@@ -1,0 +1,43 @@
+﻿@page "/usuarios"
+@using SoyCrFisness.Web.Models
+@using SoyCrFisness.Repositories
+@inject IRepository<Usuario> RepositorioUsuarios
+
+<PageTitle>Usuarios - SoyCrFisness</PageTitle>
+
+<h1>Usuarios registrados</h1>
+
+<p>Total de usuarios: @usuarios.Count</p>
+
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>Usuario</th>
+            <th>Peso (kg)</th>
+            <th>Altura (m)</th>
+            <th>IMC</th>
+            <th>Estado</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var usuario in usuarios)
+        {
+            <tr>
+                <td>@usuario.NombreUsuario</td>
+                <td>@usuario.PesoKg</td>
+                <td>@usuario.AlturaMetros</td>
+                <td>@usuario.CalcularImc()</td>
+                <td>@(usuario.Activo ? "Activo" : "Inactivo")</td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+@code {
+    private List<Usuario> usuarios = new();
+
+    protected override void OnInitialized()
+    {
+        usuarios = RepositorioUsuarios.ObtenerTodos();
+    }
+}

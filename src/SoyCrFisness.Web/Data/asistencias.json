@@ -1,0 +1,506 @@
+[
+  {
+    "Id": "ASI-001",
+    "UsuarioId": "USR-01",
+    "TipoClase": "Yoga",
+    "Fecha": "2026-11-21T18:05:17.2847448-06:00"
+  },
+  {
+    "Id": "ASI-002",
+    "UsuarioId": "USR-01",
+    "TipoClase": "Crossfit",
+    "Fecha": "2026-11-20T18:05:17.2847699-06:00"
+  },
+  {
+    "Id": "ASI-003",
+    "UsuarioId": "USR-02",
+    "TipoClase": "Crossfit",
+    "Fecha": "2026-11-20T18:05:17.2847704-06:00"
+  },
+  {
+    "Id": "ASI-004",
+    "UsuarioId": "USR-02",
+    "TipoClase": "Zumba",
+    "Fecha": "2026-11-19T18:05:17.2847709-06:00"
+  },
+  {
+    "Id": "ASI-005",
+    "UsuarioId": "USR-03",
+    "TipoClase": "Zumba",
+    "Fecha": "2026-11-19T18:05:17.2847713-06:00"
+  },
+  {
+    "Id": "ASI-006",
+    "UsuarioId": "USR-03",
+    "TipoClase": "Spinning",
+    "Fecha": "2026-11-18T18:05:17.2847721-06:00"
+  },
+  {
+    "Id": "ASI-007",
+    "UsuarioId": "USR-04",
+    "TipoClase": "Spinning",
+    "Fecha": "2026-11-18T18:05:17.2847724-06:00"
+  },
+  {
+    "Id": "ASI-008",
+    "UsuarioId": "USR-04",
+    "TipoClase": "Hora abierta",
+    "Fecha": "2026-11-17T18:05:17.2847727-06:00"
+  },
+  {
+    "Id": "ASI-009",
+    "UsuarioId": "USR-05",
+    "TipoClase": "Hora abierta",
+    "Fecha": "2026-11-17T18:05:17.2847732-06:00"
+  },
+  {
+    "Id": "ASI-010",
+    "UsuarioId": "USR-05",
+    "TipoClase": "Yoga",
+    "Fecha": "2026-11-16T18:05:17.2847737-06:00"
+  },
+  {
+    "Id": "ASI-011",
+    "UsuarioId": "USR-06",
+    "TipoClase": "Yoga",
+    "Fecha": "2026-11-16T18:05:17.2847739-06:00"
+  },
+  {
+    "Id": "ASI-012",
+    "UsuarioId": "USR-06",
+    "TipoClase": "Crossfit",
+    "Fecha": "2026-11-15T18:05:17.2847742-06:00"
+  },
+  {
+    "Id": "ASI-013",
+    "UsuarioId": "USR-07",
+    "TipoClase": "Crossfit",
+    "Fecha": "2026-11-15T18:05:17.2847744-06:00"
+  },
+  {
+    "Id": "ASI-014",
+    "UsuarioId": "USR-07",
+    "TipoClase": "Zumba",
+    "Fecha": "2026-11-14T18:05:17.2847746-06:00"
+  },
+  {
+    "Id": "ASI-015",
+    "UsuarioId": "USR-08",
+    "TipoClase": "Zumba",
+    "Fecha": "2026-11-14T18:05:17.2847748-06:00"
+  },
+  {
+    "Id": "ASI-016",
+    "UsuarioId": "USR-08",
+    "TipoClase": "Spinning",
+    "Fecha": "2026-11-13T18:05:17.284775-06:00"
+  },
+  {
+    "Id": "ASI-017",
+    "UsuarioId": "USR-09",
+    "TipoClase": "Spinning",
+    "Fecha": "2026-11-13T18:05:17.2847752-06:00"
+  },
+  {
+    "Id": "ASI-018",
+    "UsuarioId": "USR-09",
+    "TipoClase": "Hora abierta",
+    "Fecha": "2026-11-12T18:05:17.2847755-06:00"
+  },
+  {
+    "Id": "ASI-019",
+    "UsuarioId": "USR-10",
+    "TipoClase": "Hora abierta",
+    "Fecha": "2026-11-12T18:05:17.2847757-06:00"
+  },
+  {
+    "Id": "ASI-020",
+    "UsuarioId": "USR-10",
+    "TipoClase": "Yoga",
+    "Fecha": "2026-11-11T18:05:17.2847759-06:00"
+  },
+  {
+    "Id": "ASI-021",
+    "UsuarioId": "USR-11",
+    "TipoClase": "Yoga",
+    "Fecha": "2026-11-11T18:05:17.2847761-06:00"
+  },
+  {
+    "Id": "ASI-022",
+    "UsuarioId": "USR-11",
+    "TipoClase": "Crossfit",
+    "Fecha": "2026-11-10T18:05:17.2847764-06:00"
+  },
+  {
+    "Id": "ASI-023",
+    "UsuarioId": "USR-12",
+    "TipoClase": "Crossfit",
+    "Fecha": "2026-11-10T18:05:17.2847766-06:00"
+  },
+  {
+    "Id": "ASI-024",
+    "UsuarioId": "USR-12",
+    "TipoClase": "Zumba",
+    "Fecha": "2026-11-09T18:05:17.2847768-06:00"
+  },
+  {
+    "Id": "ASI-025",
+    "UsuarioId": "USR-13",
+    "TipoClase": "Zumba",
+    "Fecha": "2026-11-09T18:05:17.284777-06:00"
+  },
+  {
+    "Id": "ASI-026",
+    "UsuarioId": "USR-13",
+    "TipoClase": "Spinning",
+    "Fecha": "2026-11-08T18:05:17.284781-06:00"
+  },
+  {
+    "Id": "ASI-027",
+    "UsuarioId": "USR-14",
+    "TipoClase": "Spinning",
+    "Fecha": "2026-11-08T18:05:17.2847812-06:00"
+  },
+  {
+    "Id": "ASI-028",
+    "UsuarioId": "USR-14",
+    "TipoClase": "Hora abierta",
+    "Fecha": "2026-11-07T18:05:17.2847815-06:00"
+  },
+  {
+    "Id": "ASI-029",
+    "UsuarioId": "USR-15",
+    "TipoClase": "Hora abierta",
+    "Fecha": "2026-11-07T18:05:17.2847817-06:00"
+  },
+  {
+    "Id": "ASI-030",
+    "UsuarioId": "USR-15",
+    "TipoClase": "Yoga",
+    "Fecha": "2026-11-06T18:05:17.2847819-06:00"
+  },
+  {
+    "Id": "ASI-031",
+    "UsuarioId": "USR-16",
+    "TipoClase": "Yoga",
+    "Fecha": "2026-11-06T18:05:17.2847821-06:00"
+  },
+  {
+    "Id": "ASI-032",
+    "UsuarioId": "USR-16",
+    "TipoClase": "Crossfit",
+    "Fecha": "2026-11-05T18:05:17.2847823-06:00"
+  },
+  {
+    "Id": "ASI-033",
+    "UsuarioId": "USR-17",
+    "TipoClase": "Crossfit",
+    "Fecha": "2026-11-05T18:05:17.2847825-06:00"
+  },
+  {
+    "Id": "ASI-034",
+    "UsuarioId": "USR-17",
+    "TipoClase": "Zumba",
+    "Fecha": "2026-11-04T18:05:17.2847828-06:00"
+  },
+  {
+    "Id": "ASI-035",
+    "UsuarioId": "USR-18",
+    "TipoClase": "Zumba",
+    "Fecha": "2026-11-04T18:05:17.284783-06:00"
+  },
+  {
+    "Id": "ASI-036",
+    "UsuarioId": "USR-18",
+    "TipoClase": "Spinning",
+    "Fecha": "2026-11-03T18:05:17.2847832-06:00"
+  },
+  {
+    "Id": "ASI-037",
+    "UsuarioId": "USR-19",
+    "TipoClase": "Spinning",
+    "Fecha": "2026-11-03T18:05:17.2847835-06:00"
+  },
+  {
+    "Id": "ASI-038",
+    "UsuarioId": "USR-19",
+    "TipoClase": "Hora abierta",
+    "Fecha": "2026-11-02T18:05:17.2847837-06:00"
+  },
+  {
+    "Id": "ASI-039",
+    "UsuarioId": "USR-20",
+    "TipoClase": "Hora abierta",
+    "Fecha": "2026-11-02T18:05:17.2847839-06:00"
+  },
+  {
+    "Id": "ASI-040",
+    "UsuarioId": "USR-20",
+    "TipoClase": "Yoga",
+    "Fecha": "2026-11-01T18:05:17.2847841-06:00"
+  },
+  {
+    "Id": "ASI-041",
+    "UsuarioId": "USR-21",
+    "TipoClase": "Yoga",
+    "Fecha": "2026-11-01T18:05:17.2847843-06:00"
+  },
+  {
+    "Id": "ASI-042",
+    "UsuarioId": "USR-21",
+    "TipoClase": "Crossfit",
+    "Fecha": "2026-10-31T18:05:17.2847845-06:00"
+  },
+  {
+    "Id": "ASI-043",
+    "UsuarioId": "USR-22",
+    "TipoClase": "Crossfit",
+    "Fecha": "2026-10-31T18:05:17.2847847-06:00"
+  },
+  {
+    "Id": "ASI-044",
+    "UsuarioId": "USR-22",
+    "TipoClase": "Zumba",
+    "Fecha": "2026-10-30T18:05:17.2847849-06:00"
+  },
+  {
+    "Id": "ASI-045",
+    "UsuarioId": "USR-23",
+    "TipoClase": "Zumba",
+    "Fecha": "2026-10-30T18:05:17.2847851-06:00"
+  },
+  {
+    "Id": "ASI-046",
+    "UsuarioId": "USR-23",
+    "TipoClase": "Spinning",
+    "Fecha": "2026-10-29T18:05:17.2847853-06:00"
+  },
+  {
+    "Id": "ASI-047",
+    "UsuarioId": "USR-24",
+    "TipoClase": "Spinning",
+    "Fecha": "2026-10-29T18:05:17.2847856-06:00"
+  },
+  {
+    "Id": "ASI-048",
+    "UsuarioId": "USR-24",
+    "TipoClase": "Hora abierta",
+    "Fecha": "2026-10-28T18:05:17.2847858-06:00"
+  },
+  {
+    "Id": "ASI-049",
+    "UsuarioId": "USR-25",
+    "TipoClase": "Hora abierta",
+    "Fecha": "2026-10-28T18:05:17.284786-06:00"
+  },
+  {
+    "Id": "ASI-050",
+    "UsuarioId": "USR-25",
+    "TipoClase": "Yoga",
+    "Fecha": "2026-10-27T18:05:17.2847862-06:00"
+  },
+  {
+    "Id": "ASI-051",
+    "UsuarioId": "USR-26",
+    "TipoClase": "Yoga",
+    "Fecha": "2026-10-27T18:05:17.2847864-06:00"
+  },
+  {
+    "Id": "ASI-052",
+    "UsuarioId": "USR-26",
+    "TipoClase": "Crossfit",
+    "Fecha": "2026-10-26T18:05:17.2847866-06:00"
+  },
+  {
+    "Id": "ASI-053",
+    "UsuarioId": "USR-27",
+    "TipoClase": "Crossfit",
+    "Fecha": "2026-10-26T18:05:17.2847868-06:00"
+  },
+  {
+    "Id": "ASI-054",
+    "UsuarioId": "USR-27",
+    "TipoClase": "Zumba",
+    "Fecha": "2026-10-25T18:05:17.284787-06:00"
+  },
+  {
+    "Id": "ASI-055",
+    "UsuarioId": "USR-28",
+    "TipoClase": "Zumba",
+    "Fecha": "2026-10-25T18:05:17.2847872-06:00"
+  },
+  {
+    "Id": "ASI-056",
+    "UsuarioId": "USR-28",
+    "TipoClase": "Spinning",
+    "Fecha": "2026-10-24T18:05:17.2847874-06:00"
+  },
+  {
+    "Id": "ASI-057",
+    "UsuarioId": "USR-29",
+    "TipoClase": "Spinning",
+    "Fecha": "2026-10-24T18:05:17.2847876-06:00"
+  },
+  {
+    "Id": "ASI-058",
+    "UsuarioId": "USR-29",
+    "TipoClase": "Hora abierta",
+    "Fecha": "2026-10-23T18:05:17.2847878-06:00"
+  },
+  {
+    "Id": "ASI-059",
+    "UsuarioId": "USR-30",
+    "TipoClase": "Hora abierta",
+    "Fecha": "2026-10-23T18:05:17.284788-06:00"
+  },
+  {
+    "Id": "ASI-060",
+    "UsuarioId": "USR-30",
+    "TipoClase": "Yoga",
+    "Fecha": "2026-10-22T18:05:17.2847883-06:00"
+  },
+  {
+    "Id": "ASI-061",
+    "UsuarioId": "USR-31",
+    "TipoClase": "Yoga",
+    "Fecha": "2026-10-22T18:05:17.2847885-06:00"
+  },
+  {
+    "Id": "ASI-062",
+    "UsuarioId": "USR-31",
+    "TipoClase": "Crossfit",
+    "Fecha": "2026-10-21T18:05:17.2847887-06:00"
+  },
+  {
+    "Id": "ASI-063",
+    "UsuarioId": "USR-32",
+    "TipoClase": "Crossfit",
+    "Fecha": "2026-10-21T18:05:17.2847889-06:00"
+  },
+  {
+    "Id": "ASI-064",
+    "UsuarioId": "USR-32",
+    "TipoClase": "Zumba",
+    "Fecha": "2026-10-20T18:05:17.2847891-06:00"
+  },
+  {
+    "Id": "ASI-065",
+    "UsuarioId": "USR-33",
+    "TipoClase": "Zumba",
+    "Fecha": "2026-10-20T18:05:17.2847893-06:00"
+  },
+  {
+    "Id": "ASI-066",
+    "UsuarioId": "USR-33",
+    "TipoClase": "Spinning",
+    "Fecha": "2026-10-19T18:05:17.2847895-06:00"
+  },
+  {
+    "Id": "ASI-067",
+    "UsuarioId": "USR-34",
+    "TipoClase": "Spinning",
+    "Fecha": "2026-10-19T18:05:17.2847897-06:00"
+  },
+  {
+    "Id": "ASI-068",
+    "UsuarioId": "USR-34",
+    "TipoClase": "Hora abierta",
+    "Fecha": "2026-10-18T18:05:17.2847899-06:00"
+  },
+  {
+    "Id": "ASI-069",
+    "UsuarioId": "USR-35",
+    "TipoClase": "Hora abierta",
+    "Fecha": "2026-10-18T18:05:17.2847901-06:00"
+  },
+  {
+    "Id": "ASI-070",
+    "UsuarioId": "USR-35",
+    "TipoClase": "Yoga",
+    "Fecha": "2026-10-17T18:05:17.2847903-06:00"
+  },
+  {
+    "Id": "ASI-071",
+    "UsuarioId": "USR-36",
+    "TipoClase": "Yoga",
+    "Fecha": "2026-10-17T18:05:17.2847905-06:00"
+  },
+  {
+    "Id": "ASI-072",
+    "UsuarioId": "USR-36",
+    "TipoClase": "Crossfit",
+    "Fecha": "2026-10-16T18:05:17.2847908-06:00"
+  },
+  {
+    "Id": "ASI-073",
+    "UsuarioId": "USR-37",
+    "TipoClase": "Crossfit",
+    "Fecha": "2026-10-16T18:05:17.284791-06:00"
+  },
+  {
+    "Id": "ASI-074",
+    "UsuarioId": "USR-37",
+    "TipoClase": "Zumba",
+    "Fecha": "2026-10-15T18:05:17.2847912-06:00"
+  },
+  {
+    "Id": "ASI-075",
+    "UsuarioId": "USR-38",
+    "TipoClase": "Zumba",
+    "Fecha": "2026-10-15T18:05:17.2847914-06:00"
+  },
+  {
+    "Id": "ASI-076",
+    "UsuarioId": "USR-38",
+    "TipoClase": "Spinning",
+    "Fecha": "2026-10-14T18:05:17.2847916-06:00"
+  },
+  {
+    "Id": "ASI-077",
+    "UsuarioId": "USR-39",
+    "TipoClase": "Spinning",
+    "Fecha": "2026-10-14T18:05:17.2847918-06:00"
+  },
+  {
+    "Id": "ASI-078",
+    "UsuarioId": "USR-39",
+    "TipoClase": "Hora abierta",
+    "Fecha": "2026-10-13T18:05:17.2847948-06:00"
+  },
+  {
+    "Id": "ASI-079",
+    "UsuarioId": "USR-40",
+    "TipoClase": "Hora abierta",
+    "Fecha": "2026-10-13T18:05:17.2847951-06:00"
+  },
+  {
+    "Id": "ASI-080",
+    "UsuarioId": "USR-40",
+    "TipoClase": "Yoga",
+    "Fecha": "2026-10-12T18:05:17.2847954-06:00"
+  },
+  {
+    "Id": "ASI-81",
+    "UsuarioId": "USR-01",
+    "TipoClase": "Hora abierta",
+    "Fecha": "2026-11-23T11:08:52.6773631-06:00"
+  },
+  {
+    "Id": "ASI-82",
+    "UsuarioId": "USR-42",
+    "TipoClase": "Yoga",
+    "Fecha": "2026-11-25T19:42:24.6718212-06:00"
+  },
+  {
+    "Id": "ASI-83",
+    "UsuarioId": "USR-42",
+    "TipoClase": "Yoga",
+    "Fecha": "2026-11-25T19:43:14.3366748-06:00"
+  },
+  {
+    "Id": "ASI-84",
+    "UsuarioId": "USR-43",
+    "TipoClase": "Yoga",
+    "Fecha": "2026-11-26T00:15:56.511849-06:00"
+  }
+]

@@ -1,5 +1,7 @@
 ﻿using SoyCrFisness.Web.Models;
 using SoyCrFisness.Repositories;
+using SoyCrFisness.Web.Models;
+using SoyCrFisness.Repositories;
 
 namespace SoyCrFisness.Web.Controllers
 {

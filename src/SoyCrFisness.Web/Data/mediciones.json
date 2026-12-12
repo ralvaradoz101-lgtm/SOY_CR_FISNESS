@@ -1,0 +1,34 @@
+[
+  {
+    "Id": "MED-001",
+    "UsuarioId": "USR-01",
+    "PesoKg": 85.5,
+    "PorcentajeGrasa": 18.2,
+    "MasaMuscularKg": 35.4,
+    "FechaRegistro": "2026-11-23T13:30:29.9212498-06:00"
+  },
+  {
+    "Id": "MED-002",
+    "UsuarioId": "USR-01",
+    "PesoKg": 84,
+    "PorcentajeGrasa": 17,
+    "MasaMuscularKg": 36,
+    "FechaRegistro": "2026-11-23T15:17:39.264395-06:00"
+  },
+  {
+    "Id": "MED-003",
+    "UsuarioId": "USR-42",
+    "PesoKg": 86,
+    "PorcentajeGrasa": 15,
+    "MasaMuscularKg": 48,
+    "FechaRegistro": "2026-11-25T19:42:41.1489148-06:00"
+  },
+  {
+    "Id": "MED-004",
+    "UsuarioId": "USR-43",
+    "PesoKg": 86,
+    "PorcentajeGrasa": 16,
+    "MasaMuscularKg": 40,
+    "FechaRegistro": "2026-11-26T00:15:35.2486563-06:00"
+  }
+]

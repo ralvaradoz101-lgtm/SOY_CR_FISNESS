@@ -1,0 +1,2002 @@
+[
+  {
+    "Id": "RUT-003",
+    "UsuarioId": "USR-01",
+    "EntrenadorId": "ENT-03",
+    "Nombre": "Espalda",
+    "Ejercicios": "Remo 4x12, Jalones 3x10",
+    "PesoCargaKg": 30,
+    "FechaAsignacion": "2026-11-07T18:05:17.2843519-06:00",
+    "FechaExpiracion": "2026-12-07T18:05:17.284352-06:00"
+  },
+  {
+    "Id": "RUT-004",
+    "UsuarioId": "USR-01",
+    "EntrenadorId": "ENT-04",
+    "Nombre": "Cardio",
+    "Ejercicios": "Caminadora 20 minutos, Bicicleta 15 minutos",
+    "PesoCargaKg": 35,
+    "FechaAsignacion": "2026-11-07T18:05:17.2843523-06:00",
+    "FechaExpiracion": "2026-12-07T18:05:17.2843523-06:00"
+  },
+  {
+    "Id": "RUT-006",
+    "UsuarioId": "USR-02",
+    "EntrenadorId": "ENT-01",
+    "Nombre": "Piernas",
+    "Ejercicios": "Sentadillas 4x12, Prensa 3x12",
+    "PesoCargaKg": 20,
+    "FechaAsignacion": "2026-11-07T18:05:17.2843536-06:00",
+    "FechaExpiracion": "2026-12-07T18:05:17.2843536-06:00"
+  },
+  {
+    "Id": "RUT-007",
+    "UsuarioId": "USR-02",
+    "EntrenadorId": "ENT-02",
+    "Nombre": "Pecho",
+    "Ejercicios": "Press banca 4x10, Flexiones 3x12",
+    "PesoCargaKg": 25,
+    "FechaAsignacion": "2026-11-07T18:05:17.2843539-06:00",
+    "FechaExpiracion": "2026-12-07T18:05:17.284354-06:00"
+  },
+  {
+    "Id": "RUT-008",
+    "UsuarioId": "USR-02",
+    "EntrenadorId": "ENT-03",
+    "Nombre": "Espalda",
+    "Ejercicios": "Remo 4x12, Jalones 3x10",
+    "PesoCargaKg": 30,
+    "FechaAsignacion": "2026-11-07T18:05:17.2843542-06:00",
+    "FechaExpiracion": "2026-12-07T18:05:17.2843543-06:00"
+  },
+  {
+    "Id": "RUT-009",
+    "UsuarioId": "USR-02",
+    "EntrenadorId": "ENT-04",
+    "Nombre": "Cardio",
+    "Ejercicios": "Caminadora 20 minutos, Bicicleta 15 minutos",
+    "PesoCargaKg": 35,
+    "FechaAsignacion": "2026-11-07T18:05:17.2843545-06:00",
+    "FechaExpiracion": "2026-12-07T18:05:17.2843546-06:00"
+  },
+  {
+    "Id": "RUT-010",
+    "UsuarioId": "USR-02",
+    "EntrenadorId": "ENT-05",
+    "Nombre": "Cuerpo completo",
+    "Ejercicios": "Sentadillas 3x12, Flexiones 3x10, Plancha 3x30s",
+    "PesoCargaKg": 40,
+    "FechaAsignacion": "2026-11-07T18:05:17.284355-06:00",
+    "FechaExpiracion": "2026-12-07T18:05:17.2843551-06:00"
+  },
+  {
+    "Id": "RUT-011",
+    "UsuarioId": "USR-03",
+    "EntrenadorId": "ENT-01",
+    "Nombre": "Piernas",
+    "Ejercicios": "Sentadillas 4x12, Prensa 3x12",
+    "PesoCargaKg": 20,
+    "FechaAsignacion": "2026-11-07T18:05:17.2843554-06:00",
+    "FechaExpiracion": "2026-12-07T18:05:17.2843554-06:00"
+  },
+  {
+    "Id": "RUT-012",
+    "UsuarioId": "USR-03",
+    "EntrenadorId": "ENT-02",
+    "Nombre": "Pecho",
+    "Ejercicios": "Press banca 4x10, Flexiones 3x12",
+    "PesoCargaKg": 25,
+    "FechaAsignacion": "2026-11-07T18:05:17.2843557-06:00",
+    "FechaExpiracion": "2026-12-07T18:05:17.2843557-06:00"
+  },
+  {
+    "Id": "RUT-013",
+    "UsuarioId": "USR-03",
+    "EntrenadorId": "ENT-03",
+    "Nombre": "Espalda",
+    "Ejercicios": "Remo 4x12, Jalones 3x10",
+    "PesoCargaKg": 30,
+    "FechaAsignacion": "2026-11-07T18:05:17.284356-06:00",
+    "FechaExpiracion": "2026-12-07T18:05:17.284356-06:00"
+  },
+  {
+    "Id": "RUT-014",
+    "UsuarioId": "USR-03",
+    "EntrenadorId": "ENT-04",
+    "Nombre": "Cardio",
+    "Ejercicios": "Caminadora 20 minutos, Bicicleta 15 minutos",
+    "PesoCargaKg": 35,
+    "FechaAsignacion": "2026-11-07T18:05:17.2843563-06:00",
+    "FechaExpiracion": "2026-12-07T18:05:17.2843564-06:00"
+  },
+  {
+    "Id": "RUT-015",
+    "UsuarioId": "USR-03",
+    "EntrenadorId": "ENT-05",
+    "Nombre": "Cuerpo completo",
+    "Ejercicios": "Sentadillas 3x12, Flexiones 3x10, Plancha 3x30s",
+    "PesoCargaKg": 40,
+    "FechaAsignacion": "2026-11-07T18:05:17.2843566-06:00",
+    "FechaExpiracion": "2026-12-07T18:05:17.2843567-06:00"
+  },
+  {
+    "Id": "RUT-016",
+    "UsuarioId": "USR-04",
+    "EntrenadorId": "ENT-01",
+    "Nombre": "Piernas",
+    "Ejercicios": "Sentadillas 4x12, Prensa 3x12",
+    "PesoCargaKg": 20,
+    "FechaAsignacion": "2026-11-07T18:05:17.284357-06:00",
+    "FechaExpiracion": "2026-12-07T18:05:17.284357-06:00"
+  },
+  {
+    "Id": "RUT-017",
+    "UsuarioId": "USR-04",
+    "EntrenadorId": "ENT-02",
+    "Nombre": "Pecho",
+    "Ejercicios": "Press banca 4x10, Flexiones 3x12",
+    "PesoCargaKg": 25,
+    "FechaAsignacion": "2026-11-07T18:05:17.2843573-06:00",
+    "FechaExpiracion": "2026-12-07T18:05:17.2843573-06:00"
+  },
+  {
+    "Id": "RUT-018",
+    "UsuarioId": "USR-04",
+    "EntrenadorId": "ENT-03",
+    "Nombre": "Espalda",
+    "Ejercicios": "Remo 4x12, Jalones 3x10",
+    "PesoCargaKg": 30,
+    "FechaAsignacion": "2026-11-07T18:05:17.2843577-06:00",
+    "FechaExpiracion": "2026-12-07T18:05:17.2843577-06:00"
+  },
+  {
+    "Id": "RUT-019",
+    "UsuarioId": "USR-04",
+    "EntrenadorId": "ENT-04",
+    "Nombre": "Cardio",
+    "Ejercicios": "Caminadora 20 minutos, Bicicleta 15 minutos",
+    "PesoCargaKg": 35,
+    "FechaAsignacion": "2026-11-07T18:05:17.284358-06:00",
+    "FechaExpiracion": "2026-12-07T18:05:17.284358-06:00"
+  },
+  {
+    "Id": "RUT-020",
+    "UsuarioId": "USR-04",
+    "EntrenadorId": "ENT-05",
+    "Nombre": "Cuerpo completo",
+    "Ejercicios": "Sentadillas 3x12, Flexiones 3x10, Plancha 3x30s",
+    "PesoCargaKg": 40,
+    "FechaAsignacion": "2026-11-07T18:05:17.2843583-06:00",
+    "FechaExpiracion": "2026-12-07T18:05:17.2843583-06:00"
+  },
+  {
+    "Id": "RUT-021",
+    "UsuarioId": "USR-05",
+    "EntrenadorId": "ENT-01",
+    "Nombre": "Piernas",
+    "Ejercicios": "Sentadillas 4x12, Prensa 3x12",
+    "PesoCargaKg": 20,
+    "FechaAsignacion": "2026-11-07T18:05:17.2843586-06:00",
+    "FechaExpiracion": "2026-12-07T18:05:17.2843586-06:00"
+  },
+  {
+    "Id": "RUT-022",
+    "UsuarioId": "USR-05",
+    "EntrenadorId": "ENT-02",
+    "Nombre": "Pecho",
+    "Ejercicios": "Press banca 4x10, Flexiones 3x12",
+    "PesoCargaKg": 25,
+    "FechaAsignacion": "2026-11-07T18:05:17.2843589-06:00",
+    "FechaExpiracion": "2026-12-07T18:05:17.2843589-06:00"
+  },
+  {
+    "Id": "RUT-023",
+    "UsuarioId": "USR-05",
+    "EntrenadorId": "ENT-03",
+    "Nombre": "Espalda",
+    "Ejercicios": "Remo 4x12, Jalones 3x10",
+    "PesoCargaKg": 30,
+    "FechaAsignacion": "2026-11-07T18:05:17.2843592-06:00",
+    "FechaExpiracion": "2026-12-07T18:05:17.2843592-06:00"
+  },
+  {
+    "Id": "RUT-024",
+    "UsuarioId": "USR-05",
+    "EntrenadorId": "ENT-04",
+    "Nombre": "Cardio",
+    "Ejercicios": "Caminadora 20 minutos, Bicicleta 15 minutos",
+    "PesoCargaKg": 35,
+    "FechaAsignacion": "2026-11-07T18:05:17.2843595-06:00",
+    "FechaExpiracion": "2026-12-07T18:05:17.2843595-06:00"
+  },
+  {
+    "Id": "RUT-025",
+    "UsuarioId": "USR-05",
+    "EntrenadorId": "ENT-05",
+    "Nombre": "Cuerpo completo",
+    "Ejercicios": "Sentadillas 3x12, Flexiones 3x10, Plancha 3x30s",
+    "PesoCargaKg": 40,
+    "FechaAsignacion": "2026-11-07T18:05:17.2843598-06:00",
+    "FechaExpiracion": "2026-12-07T18:05:17.2843598-06:00"
+  },
+  {
+    "Id": "RUT-026",
+    "UsuarioId": "USR-06",
+    "EntrenadorId": "ENT-01",
+    "Nombre": "Piernas",
+    "Ejercicios": "Sentadillas 4x12, Prensa 3x12",
+    "PesoCargaKg": 20,
+    "FechaAsignacion": "2026-11-07T18:05:17.2843601-06:00",
+    "FechaExpiracion": "2026-12-07T18:05:17.2843601-06:00"
+  },
+  {
+    "Id": "RUT-027",
+    "UsuarioId": "USR-06",
+    "EntrenadorId": "ENT-02",
+    "Nombre": "Pecho",
+    "Ejercicios": "Press banca 4x10, Flexiones 3x12",
+    "PesoCargaKg": 25,
+    "FechaAsignacion": "2026-11-07T18:05:17.2843604-06:00",
+    "FechaExpiracion": "2026-12-07T18:05:17.2843604-06:00"
+  },
+  {
+    "Id": "RUT-028",
+    "UsuarioId": "USR-06",
+    "EntrenadorId": "ENT-03",
+    "Nombre": "Espalda",
+    "Ejercicios": "Remo 4x12, Jalones 3x10",
+    "PesoCargaKg": 30,
+    "FechaAsignacion": "2026-11-07T18:05:17.2843607-06:00",
+    "FechaExpiracion": "2026-12-07T18:05:17.2843608-06:00"
+  },
+  {
+    "Id": "RUT-029",
+    "UsuarioId": "USR-06",
+    "EntrenadorId": "ENT-04",
+    "Nombre": "Cardio",
+    "Ejercicios": "Caminadora 20 minutos, Bicicleta 15 minutos",
+    "PesoCargaKg": 35,
+    "FechaAsignacion": "2026-11-07T18:05:17.284361-06:00",
+    "FechaExpiracion": "2026-12-07T18:05:17.2843611-06:00"
+  },
+  {
+    "Id": "RUT-030",
+    "UsuarioId": "USR-06",
+    "EntrenadorId": "ENT-05",
+    "Nombre": "Cuerpo completo",
+    "Ejercicios": "Sentadillas 3x12, Flexiones 3x10, Plancha 3x30s",
+    "PesoCargaKg": 40,
+    "FechaAsignacion": "2026-11-07T18:05:17.2843613-06:00",
+    "FechaExpiracion": "2026-12-07T18:05:17.2843614-06:00"
+  },
+  {
+    "Id": "RUT-031",
+    "UsuarioId": "USR-07",
+    "EntrenadorId": "ENT-01",
+    "Nombre": "Piernas",
+    "Ejercicios": "Sentadillas 4x12, Prensa 3x12",
+    "PesoCargaKg": 20,
+    "FechaAsignacion": "2026-11-07T18:05:17.2843616-06:00",
+    "FechaExpiracion": "2026-12-07T18:05:17.2843617-06:00"
+  },
+  {
+    "Id": "RUT-032",
+    "UsuarioId": "USR-07",
+    "EntrenadorId": "ENT-02",
+    "Nombre": "Pecho",
+    "Ejercicios": "Press banca 4x10, Flexiones 3x12",
+    "PesoCargaKg": 25,
+    "FechaAsignacion": "2026-11-07T18:05:17.2843619-06:00",
+    "FechaExpiracion": "2026-12-07T18:05:17.284362-06:00"
+  },
+  {
+    "Id": "RUT-033",
+    "UsuarioId": "USR-07",
+    "EntrenadorId": "ENT-03",
+    "Nombre": "Espalda",
+    "Ejercicios": "Remo 4x12, Jalones 3x10",
+    "PesoCargaKg": 30,
+    "FechaAsignacion": "2026-11-07T18:05:17.2843622-06:00",
+    "FechaExpiracion": "2026-12-07T18:05:17.2843623-06:00"
+  },
+  {
+    "Id": "RUT-034",
+    "UsuarioId": "USR-07",
+    "EntrenadorId": "ENT-04",
+    "Nombre": "Cardio",
+    "Ejercicios": "Caminadora 20 minutos, Bicicleta 15 minutos",
+    "PesoCargaKg": 35,
+    "FechaAsignacion": "2026-11-07T18:05:17.2843662-06:00",
+    "FechaExpiracion": "2026-12-07T18:05:17.2843662-06:00"
+  },
+  {
+    "Id": "RUT-035",
+    "UsuarioId": "USR-07",
+    "EntrenadorId": "ENT-05",
+    "Nombre": "Cuerpo completo",
+    "Ejercicios": "Sentadillas 3x12, Flexiones 3x10, Plancha 3x30s",
+    "PesoCargaKg": 40,
+    "FechaAsignacion": "2026-11-07T18:05:17.2843665-06:00",
+    "FechaExpiracion": "2026-12-07T18:05:17.2843666-06:00"
+  },
+  {
+    "Id": "RUT-036",
+    "UsuarioId": "USR-08",
+    "EntrenadorId": "ENT-01",
+    "Nombre": "Piernas",
+    "Ejercicios": "Sentadillas 4x12, Prensa 3x12",
+    "PesoCargaKg": 20,
+    "FechaAsignacion": "2026-11-07T18:05:17.2843669-06:00",
+    "FechaExpiracion": "2026-12-07T18:05:17.2843669-06:00"
+  },
+  {
+    "Id": "RUT-037",
+    "UsuarioId": "USR-08",
+    "EntrenadorId": "ENT-02",
+    "Nombre": "Pecho",
+    "Ejercicios": "Press banca 4x10, Flexiones 3x12",
+    "PesoCargaKg": 25,
+    "FechaAsignacion": "2026-11-07T18:05:17.2843672-06:00",
+    "FechaExpiracion": "2026-12-07T18:05:17.2843672-06:00"
+  },
+  {
+    "Id": "RUT-038",
+    "UsuarioId": "USR-08",
+    "EntrenadorId": "ENT-03",
+    "Nombre": "Espalda",
+    "Ejercicios": "Remo 4x12, Jalones 3x10",
+    "PesoCargaKg": 30,
+    "FechaAsignacion": "2026-11-07T18:05:17.2843675-06:00",
+    "FechaExpiracion": "2026-12-07T18:05:17.2843675-06:00"
+  },
+  {
+    "Id": "RUT-039",
+    "UsuarioId": "USR-08",
+    "EntrenadorId": "ENT-04",
+    "Nombre": "Cardio",
+    "Ejercicios": "Caminadora 20 minutos, Bicicleta 15 minutos",
+    "PesoCargaKg": 35,
+    "FechaAsignacion": "2026-11-07T18:05:17.2843678-06:00",
+    "FechaExpiracion": "2026-12-07T18:05:17.2843678-06:00"
+  },
+  {
+    "Id": "RUT-040",
+    "UsuarioId": "USR-08",
+    "EntrenadorId": "ENT-05",
+    "Nombre": "Cuerpo completo",
+    "Ejercicios": "Sentadillas 3x12, Flexiones 3x10, Plancha 3x30s",
+    "PesoCargaKg": 40,
+    "FechaAsignacion": "2026-11-07T18:05:17.2843681-06:00",
+    "FechaExpiracion": "2026-12-07T18:05:17.2843682-06:00"
+  },
+  {
+    "Id": "RUT-041",
+    "UsuarioId": "USR-09",
+    "EntrenadorId": "ENT-01",
+    "Nombre": "Piernas",
+    "Ejercicios": "Sentadillas 4x12, Prensa 3x12",
+    "PesoCargaKg": 20,
+    "FechaAsignacion": "2026-11-07T18:05:17.2843684-06:00",
+    "FechaExpiracion": "2026-12-07T18:05:17.2843685-06:00"
+  },
+  {
+    "Id": "RUT-042",
+    "UsuarioId": "USR-09",
+    "EntrenadorId": "ENT-02",
+    "Nombre": "Pecho",
+    "Ejercicios": "Press banca 4x10, Flexiones 3x12",
+    "PesoCargaKg": 25,
+    "FechaAsignacion": "2026-11-07T18:05:17.2843688-06:00",
+    "FechaExpiracion": "2026-12-07T18:05:17.2843688-06:00"
+  },
+  {
+    "Id": "RUT-043",
+    "UsuarioId": "USR-09",
+    "EntrenadorId": "ENT-03",
+    "Nombre": "Espalda",
+    "Ejercicios": "Remo 4x12, Jalones 3x10",
+    "PesoCargaKg": 30,
+    "FechaAsignacion": "2026-11-07T18:05:17.2843691-06:00",
+    "FechaExpiracion": "2026-12-07T18:05:17.2843691-06:00"
+  },
+  {
+    "Id": "RUT-044",
+    "UsuarioId": "USR-09",
+    "EntrenadorId": "ENT-04",
+    "Nombre": "Cardio",
+    "Ejercicios": "Caminadora 20 minutos, Bicicleta 15 minutos",
+    "PesoCargaKg": 35,
+    "FechaAsignacion": "2026-11-07T18:05:17.2843694-06:00",
+    "FechaExpiracion": "2026-12-07T18:05:17.2843694-06:00"
+  },
+  {
+    "Id": "RUT-045",
+    "UsuarioId": "USR-09",
+    "EntrenadorId": "ENT-05",
+    "Nombre": "Cuerpo completo",
+    "Ejercicios": "Sentadillas 3x12, Flexiones 3x10, Plancha 3x30s",
+    "PesoCargaKg": 40,
+    "FechaAsignacion": "2026-11-07T18:05:17.2843697-06:00",
+    "FechaExpiracion": "2026-12-07T18:05:17.2843697-06:00"
+  },
+  {
+    "Id": "RUT-046",
+    "UsuarioId": "USR-10",
+    "EntrenadorId": "ENT-01",
+    "Nombre": "Piernas",
+    "Ejercicios": "Sentadillas 4x12, Prensa 3x12",
+    "PesoCargaKg": 20,
+    "FechaAsignacion": "2026-11-07T18:05:17.28437-06:00",
+    "FechaExpiracion": "2026-12-07T18:05:17.2843701-06:00"
+  },
+  {
+    "Id": "RUT-047",
+    "UsuarioId": "USR-10",
+    "EntrenadorId": "ENT-02",
+    "Nombre": "Pecho",
+    "Ejercicios": "Press banca 4x10, Flexiones 3x12",
+    "PesoCargaKg": 25,
+    "FechaAsignacion": "2026-11-07T18:05:17.2843703-06:00",
+    "FechaExpiracion": "2026-12-07T18:05:17.2843704-06:00"
+  },
+  {
+    "Id": "RUT-048",
+    "UsuarioId": "USR-10",
+    "EntrenadorId": "ENT-03",
+    "Nombre": "Espalda",
+    "Ejercicios": "Remo 4x12, Jalones 3x10",
+    "PesoCargaKg": 30,
+    "FechaAsignacion": "2026-11-07T18:05:17.2843706-06:00",
+    "FechaExpiracion": "2026-12-07T18:05:17.2843707-06:00"
+  },
+  {
+    "Id": "RUT-049",
+    "UsuarioId": "USR-10",
+    "EntrenadorId": "ENT-04",
+    "Nombre": "Cardio",
+    "Ejercicios": "Caminadora 20 minutos, Bicicleta 15 minutos",
+    "PesoCargaKg": 35,
+    "FechaAsignacion": "2026-11-07T18:05:17.284371-06:00",
+    "FechaExpiracion": "2026-12-07T18:05:17.284371-06:00"
+  },
+  {
+    "Id": "RUT-050",
+    "UsuarioId": "USR-10",
+    "EntrenadorId": "ENT-05",
+    "Nombre": "Cuerpo completo",
+    "Ejercicios": "Sentadillas 3x12, Flexiones 3x10, Plancha 3x30s",
+    "PesoCargaKg": 40,
+    "FechaAsignacion": "2026-11-07T18:05:17.2843713-06:00",
+    "FechaExpiracion": "2026-12-07T18:05:17.2843713-06:00"
+  },
+  {
+    "Id": "RUT-051",
+    "UsuarioId": "USR-11",
+    "EntrenadorId": "ENT-01",
+    "Nombre": "Piernas",
+    "Ejercicios": "Sentadillas 4x12, Prensa 3x12",
+    "PesoCargaKg": 20,
+    "FechaAsignacion": "2026-11-07T18:05:17.2843716-06:00",
+    "FechaExpiracion": "2026-12-07T18:05:17.2843717-06:00"
+  },
+  {
+    "Id": "RUT-052",
+    "UsuarioId": "USR-11",
+    "EntrenadorId": "ENT-02",
+    "Nombre": "Pecho",
+    "Ejercicios": "Press banca 4x10, Flexiones 3x12",
+    "PesoCargaKg": 25,
+    "FechaAsignacion": "2026-11-07T18:05:17.2843719-06:00",
+    "FechaExpiracion": "2026-12-07T18:05:17.284372-06:00"
+  },
+  {
+    "Id": "RUT-053",
+    "UsuarioId": "USR-11",
+    "EntrenadorId": "ENT-03",
+    "Nombre": "Espalda",
+    "Ejercicios": "Remo 4x12, Jalones 3x10",
+    "PesoCargaKg": 30,
+    "FechaAsignacion": "2026-11-07T18:05:17.2843723-06:00",
+    "FechaExpiracion": "2026-12-07T18:05:17.2843723-06:00"
+  },
+  {
+    "Id": "RUT-054",
+    "UsuarioId": "USR-11",
+    "EntrenadorId": "ENT-04",
+    "Nombre": "Cardio",
+    "Ejercicios": "Caminadora 20 minutos, Bicicleta 15 minutos",
+    "PesoCargaKg": 35,
+    "FechaAsignacion": "2026-11-07T18:05:17.2843726-06:00",
+    "FechaExpiracion": "2026-12-07T18:05:17.2843726-06:00"
+  },
+  {
+    "Id": "RUT-055",
+    "UsuarioId": "USR-11",
+    "EntrenadorId": "ENT-05",
+    "Nombre": "Cuerpo completo",
+    "Ejercicios": "Sentadillas 3x12, Flexiones 3x10, Plancha 3x30s",
+    "PesoCargaKg": 40,
+    "FechaAsignacion": "2026-11-07T18:05:17.2843729-06:00",
+    "FechaExpiracion": "2026-12-07T18:05:17.2843729-06:00"
+  },
+  {
+    "Id": "RUT-056",
+    "UsuarioId": "USR-12",
+    "EntrenadorId": "ENT-01",
+    "Nombre": "Piernas",
+    "Ejercicios": "Sentadillas 4x12, Prensa 3x12",
+    "PesoCargaKg": 20,
+    "FechaAsignacion": "2026-11-07T18:05:17.2843732-06:00",
+    "FechaExpiracion": "2026-12-07T18:05:17.2843732-06:00"
+  },
+  {
+    "Id": "RUT-057",
+    "UsuarioId": "USR-12",
+    "EntrenadorId": "ENT-02",
+    "Nombre": "Pecho",
+    "Ejercicios": "Press banca 4x10, Flexiones 3x12",
+    "PesoCargaKg": 25,
+    "FechaAsignacion": "2026-11-07T18:05:17.2843735-06:00",
+    "FechaExpiracion": "2026-12-07T18:05:17.2843735-06:00"
+  },
+  {
+    "Id": "RUT-058",
+    "UsuarioId": "USR-12",
+    "EntrenadorId": "ENT-03",
+    "Nombre": "Espalda",
+    "Ejercicios": "Remo 4x12, Jalones 3x10",
+    "PesoCargaKg": 30,
+    "FechaAsignacion": "2026-11-07T18:05:17.2843738-06:00",
+    "FechaExpiracion": "2026-12-07T18:05:17.2843738-06:00"
+  },
+  {
+    "Id": "RUT-059",
+    "UsuarioId": "USR-12",
+    "EntrenadorId": "ENT-04",
+    "Nombre": "Cardio",
+    "Ejercicios": "Caminadora 20 minutos, Bicicleta 15 minutos",
+    "PesoCargaKg": 35,
+    "FechaAsignacion": "2026-11-07T18:05:17.2843741-06:00",
+    "FechaExpiracion": "2026-12-07T18:05:17.2843741-06:00"
+  },
+  {
+    "Id": "RUT-060",
+    "UsuarioId": "USR-12",
+    "EntrenadorId": "ENT-05",
+    "Nombre": "Cuerpo completo",
+    "Ejercicios": "Sentadillas 3x12, Flexiones 3x10, Plancha 3x30s",
+    "PesoCargaKg": 40,
+    "FechaAsignacion": "2026-11-07T18:05:17.2843744-06:00",
+    "FechaExpiracion": "2026-12-07T18:05:17.2843745-06:00"
+  },
+  {
+    "Id": "RUT-061",
+    "UsuarioId": "USR-13",
+    "EntrenadorId": "ENT-01",
+    "Nombre": "Piernas",
+    "Ejercicios": "Sentadillas 4x12, Prensa 3x12",
+    "PesoCargaKg": 20,
+    "FechaAsignacion": "2026-11-07T18:05:17.2843748-06:00",
+    "FechaExpiracion": "2026-12-07T18:05:17.2843748-06:00"
+  },
+  {
+    "Id": "RUT-062",
+    "UsuarioId": "USR-13",
+    "EntrenadorId": "ENT-02",
+    "Nombre": "Pecho",
+    "Ejercicios": "Press banca 4x10, Flexiones 3x12",
+    "PesoCargaKg": 25,
+    "FechaAsignacion": "2026-11-07T18:05:17.2843751-06:00",
+    "FechaExpiracion": "2026-12-07T18:05:17.2843751-06:00"
+  },
+  {
+    "Id": "RUT-063",
+    "UsuarioId": "USR-13",
+    "EntrenadorId": "ENT-03",
+    "Nombre": "Espalda",
+    "Ejercicios": "Remo 4x12, Jalones 3x10",
+    "PesoCargaKg": 30,
+    "FechaAsignacion": "2026-11-07T18:05:17.2843754-06:00",
+    "FechaExpiracion": "2026-12-07T18:05:17.2843754-06:00"
+  },
+  {
+    "Id": "RUT-064",
+    "UsuarioId": "USR-13",
+    "EntrenadorId": "ENT-04",
+    "Nombre": "Cardio",
+    "Ejercicios": "Caminadora 20 minutos, Bicicleta 15 minutos",
+    "PesoCargaKg": 35,
+    "FechaAsignacion": "2026-11-07T18:05:17.2843757-06:00",
+    "FechaExpiracion": "2026-12-07T18:05:17.2843757-06:00"
+  },
+  {
+    "Id": "RUT-065",
+    "UsuarioId": "USR-13",
+    "EntrenadorId": "ENT-05",
+    "Nombre": "Cuerpo completo",
+    "Ejercicios": "Sentadillas 3x12, Flexiones 3x10, Plancha 3x30s",
+    "PesoCargaKg": 40,
+    "FechaAsignacion": "2026-11-07T18:05:17.284376-06:00",
+    "FechaExpiracion": "2026-12-07T18:05:17.284376-06:00"
+  },
+  {
+    "Id": "RUT-066",
+    "UsuarioId": "USR-14",
+    "EntrenadorId": "ENT-01",
+    "Nombre": "Piernas",
+    "Ejercicios": "Sentadillas 4x12, Prensa 3x12",
+    "PesoCargaKg": 20,
+    "FechaAsignacion": "2026-11-07T18:05:17.2843764-06:00",
+    "FechaExpiracion": "2026-12-07T18:05:17.2843764-06:00"
+  },
+  {
+    "Id": "RUT-067",
+    "UsuarioId": "USR-14",
+    "EntrenadorId": "ENT-02",
+    "Nombre": "Pecho",
+    "Ejercicios": "Press banca 4x10, Flexiones 3x12",
+    "PesoCargaKg": 25,
+    "FechaAsignacion": "2026-11-07T18:05:17.2843767-06:00",
+    "FechaExpiracion": "2026-12-07T18:05:17.2843767-06:00"
+  },
+  {
+    "Id": "RUT-068",
+    "UsuarioId": "USR-14",
+    "EntrenadorId": "ENT-03",
+    "Nombre": "Espalda",
+    "Ejercicios": "Remo 4x12, Jalones 3x10",
+    "PesoCargaKg": 30,
+    "FechaAsignacion": "2026-11-07T18:05:17.2843797-06:00",
+    "FechaExpiracion": "2026-12-07T18:05:17.2843797-06:00"
+  },
+  {
+    "Id": "RUT-069",
+    "UsuarioId": "USR-14",
+    "EntrenadorId": "ENT-04",
+    "Nombre": "Cardio",
+    "Ejercicios": "Caminadora 20 minutos, Bicicleta 15 minutos",
+    "PesoCargaKg": 35,
+    "FechaAsignacion": "2026-11-07T18:05:17.28438-06:00",
+    "FechaExpiracion": "2026-12-07T18:05:17.2843801-06:00"
+  },
+  {
+    "Id": "RUT-070",
+    "UsuarioId": "USR-14",
+    "EntrenadorId": "ENT-05",
+    "Nombre": "Cuerpo completo",
+    "Ejercicios": "Sentadillas 3x12, Flexiones 3x10, Plancha 3x30s",
+    "PesoCargaKg": 40,
+    "FechaAsignacion": "2026-11-07T18:05:17.2843804-06:00",
+    "FechaExpiracion": "2026-12-07T18:05:17.2843804-06:00"
+  },
+  {
+    "Id": "RUT-071",
+    "UsuarioId": "USR-15",
+    "EntrenadorId": "ENT-01",
+    "Nombre": "Piernas",
+    "Ejercicios": "Sentadillas 4x12, Prensa 3x12",
+    "PesoCargaKg": 20,
+    "FechaAsignacion": "2026-11-07T18:05:17.2843807-06:00",
+    "FechaExpiracion": "2026-12-07T18:05:17.2843807-06:00"
+  },
+  {
+    "Id": "RUT-072",
+    "UsuarioId": "USR-15",
+    "EntrenadorId": "ENT-02",
+    "Nombre": "Pecho",
+    "Ejercicios": "Press banca 4x10, Flexiones 3x12",
+    "PesoCargaKg": 25,
+    "FechaAsignacion": "2026-11-07T18:05:17.284381-06:00",
+    "FechaExpiracion": "2026-12-07T18:05:17.2843811-06:00"
+  },
+  {
+    "Id": "RUT-073",
+    "UsuarioId": "USR-15",
+    "EntrenadorId": "ENT-03",
+    "Nombre": "Espalda",
+    "Ejercicios": "Remo 4x12, Jalones 3x10",
+    "PesoCargaKg": 30,
+    "FechaAsignacion": "2026-11-07T18:05:17.2843814-06:00",
+    "FechaExpiracion": "2026-12-07T18:05:17.2843814-06:00"
+  },
+  {
+    "Id": "RUT-074",
+    "UsuarioId": "USR-15",
+    "EntrenadorId": "ENT-04",
+    "Nombre": "Cardio",
+    "Ejercicios": "Caminadora 20 minutos, Bicicleta 15 minutos",
+    "PesoCargaKg": 35,
+    "FechaAsignacion": "2026-11-07T18:05:17.2843817-06:00",
+    "FechaExpiracion": "2026-12-07T18:05:17.2843817-06:00"
+  },
+  {
+    "Id": "RUT-075",
+    "UsuarioId": "USR-15",
+    "EntrenadorId": "ENT-05",
+    "Nombre": "Cuerpo completo",
+    "Ejercicios": "Sentadillas 3x12, Flexiones 3x10, Plancha 3x30s",
+    "PesoCargaKg": 40,
+    "FechaAsignacion": "2026-11-07T18:05:17.284382-06:00",
+    "FechaExpiracion": "2026-12-07T18:05:17.284382-06:00"
+  },
+  {
+    "Id": "RUT-076",
+    "UsuarioId": "USR-16",
+    "EntrenadorId": "ENT-01",
+    "Nombre": "Piernas",
+    "Ejercicios": "Sentadillas 4x12, Prensa 3x12",
+    "PesoCargaKg": 20,
+    "FechaAsignacion": "2026-11-07T18:05:17.2843823-06:00",
+    "FechaExpiracion": "2026-12-07T18:05:17.2843823-06:00"
+  },
+  {
+    "Id": "RUT-077",
+    "UsuarioId": "USR-16",
+    "EntrenadorId": "ENT-02",
+    "Nombre": "Pecho",
+    "Ejercicios": "Press banca 4x10, Flexiones 3x12",
+    "PesoCargaKg": 25,
+    "FechaAsignacion": "2026-11-07T18:05:17.2843826-06:00",
+    "FechaExpiracion": "2026-12-07T18:05:17.2843826-06:00"
+  },
+  {
+    "Id": "RUT-078",
+    "UsuarioId": "USR-16",
+    "EntrenadorId": "ENT-03",
+    "Nombre": "Espalda",
+    "Ejercicios": "Remo 4x12, Jalones 3x10",
+    "PesoCargaKg": 30,
+    "FechaAsignacion": "2026-11-07T18:05:17.2843829-06:00",
+    "FechaExpiracion": "2026-12-07T18:05:17.2843829-06:00"
+  },
+  {
+    "Id": "RUT-079",
+    "UsuarioId": "USR-16",
+    "EntrenadorId": "ENT-04",
+    "Nombre": "Cardio",
+    "Ejercicios": "Caminadora 20 minutos, Bicicleta 15 minutos",
+    "PesoCargaKg": 35,
+    "FechaAsignacion": "2026-11-07T18:05:17.2843832-06:00",
+    "FechaExpiracion": "2026-12-07T18:05:17.2843833-06:00"
+  },
+  {
+    "Id": "RUT-080",
+    "UsuarioId": "USR-16",
+    "EntrenadorId": "ENT-05",
+    "Nombre": "Cuerpo completo",
+    "Ejercicios": "Sentadillas 3x12, Flexiones 3x10, Plancha 3x30s",
+    "PesoCargaKg": 40,
+    "FechaAsignacion": "2026-11-07T18:05:17.2843835-06:00",
+    "FechaExpiracion": "2026-12-07T18:05:17.2843836-06:00"
+  },
+  {
+    "Id": "RUT-081",
+    "UsuarioId": "USR-17",
+    "EntrenadorId": "ENT-01",
+    "Nombre": "Piernas",
+    "Ejercicios": "Sentadillas 4x12, Prensa 3x12",
+    "PesoCargaKg": 20,
+    "FechaAsignacion": "2026-11-07T18:05:17.2843838-06:00",
+    "FechaExpiracion": "2026-12-07T18:05:17.2843839-06:00"
+  },
+  {
+    "Id": "RUT-082",
+    "UsuarioId": "USR-17",
+    "EntrenadorId": "ENT-02",
+    "Nombre": "Pecho",
+    "Ejercicios": "Press banca 4x10, Flexiones 3x12",
+    "PesoCargaKg": 25,
+    "FechaAsignacion": "2026-11-07T18:05:17.2843841-06:00",
+    "FechaExpiracion": "2026-12-07T18:05:17.2843842-06:00"
+  },
+  {
+    "Id": "RUT-083",
+    "UsuarioId": "USR-17",
+    "EntrenadorId": "ENT-03",
+    "Nombre": "Espalda",
+    "Ejercicios": "Remo 4x12, Jalones 3x10",
+    "PesoCargaKg": 30,
+    "FechaAsignacion": "2026-11-07T18:05:17.2843845-06:00",
+    "FechaExpiracion": "2026-12-07T18:05:17.2843845-06:00"
+  },
+  {
+    "Id": "RUT-084",
+    "UsuarioId": "USR-17",
+    "EntrenadorId": "ENT-04",
+    "Nombre": "Cardio",
+    "Ejercicios": "Caminadora 20 minutos, Bicicleta 15 minutos",
+    "PesoCargaKg": 35,
+    "FechaAsignacion": "2026-11-07T18:05:17.2843848-06:00",
+    "FechaExpiracion": "2026-12-07T18:05:17.2843848-06:00"
+  },
+  {
+    "Id": "RUT-085",
+    "UsuarioId": "USR-17",
+    "EntrenadorId": "ENT-05",
+    "Nombre": "Cuerpo completo",
+    "Ejercicios": "Sentadillas 3x12, Flexiones 3x10, Plancha 3x30s",
+    "PesoCargaKg": 40,
+    "FechaAsignacion": "2026-11-07T18:05:17.2843851-06:00",
+    "FechaExpiracion": "2026-12-07T18:05:17.2843851-06:00"
+  },
+  {
+    "Id": "RUT-086",
+    "UsuarioId": "USR-18",
+    "EntrenadorId": "ENT-01",
+    "Nombre": "Piernas",
+    "Ejercicios": "Sentadillas 4x12, Prensa 3x12",
+    "PesoCargaKg": 20,
+    "FechaAsignacion": "2026-11-07T18:05:17.2843854-06:00",
+    "FechaExpiracion": "2026-12-07T18:05:17.2843854-06:00"
+  },
+  {
+    "Id": "RUT-087",
+    "UsuarioId": "USR-18",
+    "EntrenadorId": "ENT-02",
+    "Nombre": "Pecho",
+    "Ejercicios": "Press banca 4x10, Flexiones 3x12",
+    "PesoCargaKg": 25,
+    "FechaAsignacion": "2026-11-07T18:05:17.2843857-06:00",
+    "FechaExpiracion": "2026-12-07T18:05:17.2843857-06:00"
+  },
+  {
+    "Id": "RUT-088",
+    "UsuarioId": "USR-18",
+    "EntrenadorId": "ENT-03",
+    "Nombre": "Espalda",
+    "Ejercicios": "Remo 4x12, Jalones 3x10",
+    "PesoCargaKg": 30,
+    "FechaAsignacion": "2026-11-07T18:05:17.284386-06:00",
+    "FechaExpiracion": "2026-12-07T18:05:17.284386-06:00"
+  },
+  {
+    "Id": "RUT-089",
+    "UsuarioId": "USR-18",
+    "EntrenadorId": "ENT-04",
+    "Nombre": "Cardio",
+    "Ejercicios": "Caminadora 20 minutos, Bicicleta 15 minutos",
+    "PesoCargaKg": 35,
+    "FechaAsignacion": "2026-11-07T18:05:17.2843863-06:00",
+    "FechaExpiracion": "2026-12-07T18:05:17.2843863-06:00"
+  },
+  {
+    "Id": "RUT-090",
+    "UsuarioId": "USR-18",
+    "EntrenadorId": "ENT-05",
+    "Nombre": "Cuerpo completo",
+    "Ejercicios": "Sentadillas 3x12, Flexiones 3x10, Plancha 3x30s",
+    "PesoCargaKg": 40,
+    "FechaAsignacion": "2026-11-07T18:05:17.2843866-06:00",
+    "FechaExpiracion": "2026-12-07T18:05:17.2843866-06:00"
+  },
+  {
+    "Id": "RUT-091",
+    "UsuarioId": "USR-19",
+    "EntrenadorId": "ENT-01",
+    "Nombre": "Piernas",
+    "Ejercicios": "Sentadillas 4x12, Prensa 3x12",
+    "PesoCargaKg": 20,
+    "FechaAsignacion": "2026-11-07T18:05:17.2843869-06:00",
+    "FechaExpiracion": "2026-12-07T18:05:17.2843869-06:00"
+  },
+  {
+    "Id": "RUT-092",
+    "UsuarioId": "USR-19",
+    "EntrenadorId": "ENT-02",
+    "Nombre": "Pecho",
+    "Ejercicios": "Press banca 4x10, Flexiones 3x12",
+    "PesoCargaKg": 25,
+    "FechaAsignacion": "2026-11-07T18:05:17.2843872-06:00",
+    "FechaExpiracion": "2026-12-07T18:05:17.2843872-06:00"
+  },
+  {
+    "Id": "RUT-093",
+    "UsuarioId": "USR-19",
+    "EntrenadorId": "ENT-03",
+    "Nombre": "Espalda",
+    "Ejercicios": "Remo 4x12, Jalones 3x10",
+    "PesoCargaKg": 30,
+    "FechaAsignacion": "2026-11-07T18:05:17.2843875-06:00",
+    "FechaExpiracion": "2026-12-07T18:05:17.2843876-06:00"
+  },
+  {
+    "Id": "RUT-094",
+    "UsuarioId": "USR-19",
+    "EntrenadorId": "ENT-04",
+    "Nombre": "Cardio",
+    "Ejercicios": "Caminadora 20 minutos, Bicicleta 15 minutos",
+    "PesoCargaKg": 35,
+    "FechaAsignacion": "2026-11-07T18:05:17.2843878-06:00",
+    "FechaExpiracion": "2026-12-07T18:05:17.2843879-06:00"
+  },
+  {
+    "Id": "RUT-095",
+    "UsuarioId": "USR-19",
+    "EntrenadorId": "ENT-05",
+    "Nombre": "Cuerpo completo",
+    "Ejercicios": "Sentadillas 3x12, Flexiones 3x10, Plancha 3x30s",
+    "PesoCargaKg": 40,
+    "FechaAsignacion": "2026-11-07T18:05:17.2843881-06:00",
+    "FechaExpiracion": "2026-12-07T18:05:17.2843882-06:00"
+  },
+  {
+    "Id": "RUT-096",
+    "UsuarioId": "USR-20",
+    "EntrenadorId": "ENT-01",
+    "Nombre": "Piernas",
+    "Ejercicios": "Sentadillas 4x12, Prensa 3x12",
+    "PesoCargaKg": 20,
+    "FechaAsignacion": "2026-11-07T18:05:17.2843885-06:00",
+    "FechaExpiracion": "2026-12-07T18:05:17.2843885-06:00"
+  },
+  {
+    "Id": "RUT-097",
+    "UsuarioId": "USR-20",
+    "EntrenadorId": "ENT-02",
+    "Nombre": "Pecho",
+    "Ejercicios": "Press banca 4x10, Flexiones 3x12",
+    "PesoCargaKg": 25,
+    "FechaAsignacion": "2026-11-07T18:05:17.2843888-06:00",
+    "FechaExpiracion": "2026-12-07T18:05:17.2843888-06:00"
+  },
+  {
+    "Id": "RUT-098",
+    "UsuarioId": "USR-20",
+    "EntrenadorId": "ENT-03",
+    "Nombre": "Espalda",
+    "Ejercicios": "Remo 4x12, Jalones 3x10",
+    "PesoCargaKg": 30,
+    "FechaAsignacion": "2026-11-07T18:05:17.2843891-06:00",
+    "FechaExpiracion": "2026-12-07T18:05:17.2843891-06:00"
+  },
+  {
+    "Id": "RUT-099",
+    "UsuarioId": "USR-20",
+    "EntrenadorId": "ENT-04",
+    "Nombre": "Cardio",
+    "Ejercicios": "Caminadora 20 minutos, Bicicleta 15 minutos",
+    "PesoCargaKg": 35,
+    "FechaAsignacion": "2026-11-07T18:05:17.2843894-06:00",
+    "FechaExpiracion": "2026-12-07T18:05:17.2843894-06:00"
+  },
+  {
+    "Id": "RUT-100",
+    "UsuarioId": "USR-20",
+    "EntrenadorId": "ENT-05",
+    "Nombre": "Cuerpo completo",
+    "Ejercicios": "Sentadillas 3x12, Flexiones 3x10, Plancha 3x30s",
+    "PesoCargaKg": 40,
+    "FechaAsignacion": "2026-11-07T18:05:17.2843899-06:00",
+    "FechaExpiracion": "2026-12-07T18:05:17.28439-06:00"
+  },
+  {
+    "Id": "RUT-101",
+    "UsuarioId": "USR-21",
+    "EntrenadorId": "ENT-01",
+    "Nombre": "Piernas",
+    "Ejercicios": "Sentadillas 4x12, Prensa 3x12",
+    "PesoCargaKg": 20,
+    "FechaAsignacion": "2026-11-07T18:05:17.2843903-06:00",
+    "FechaExpiracion": "2026-12-07T18:05:17.2843903-06:00"
+  },
+  {
+    "Id": "RUT-102",
+    "UsuarioId": "USR-21",
+    "EntrenadorId": "ENT-02",
+    "Nombre": "Pecho",
+    "Ejercicios": "Press banca 4x10, Flexiones 3x12",
+    "PesoCargaKg": 25,
+    "FechaAsignacion": "2026-11-07T18:05:17.2843906-06:00",
+    "FechaExpiracion": "2026-12-07T18:05:17.2843906-06:00"
+  },
+  {
+    "Id": "RUT-103",
+    "UsuarioId": "USR-21",
+    "EntrenadorId": "ENT-03",
+    "Nombre": "Espalda",
+    "Ejercicios": "Remo 4x12, Jalones 3x10",
+    "PesoCargaKg": 30,
+    "FechaAsignacion": "2026-11-07T18:05:17.2843909-06:00",
+    "FechaExpiracion": "2026-12-07T18:05:17.2843909-06:00"
+  },
+  {
+    "Id": "RUT-104",
+    "UsuarioId": "USR-21",
+    "EntrenadorId": "ENT-04",
+    "Nombre": "Cardio",
+    "Ejercicios": "Caminadora 20 minutos, Bicicleta 15 minutos",
+    "PesoCargaKg": 35,
+    "FechaAsignacion": "2026-11-07T18:05:17.2843912-06:00",
+    "FechaExpiracion": "2026-12-07T18:05:17.2843913-06:00"
+  },
+  {
+    "Id": "RUT-105",
+    "UsuarioId": "USR-21",
+    "EntrenadorId": "ENT-05",
+    "Nombre": "Cuerpo completo",
+    "Ejercicios": "Sentadillas 3x12, Flexiones 3x10, Plancha 3x30s",
+    "PesoCargaKg": 40,
+    "FechaAsignacion": "2026-11-07T18:05:17.2843915-06:00",
+    "FechaExpiracion": "2026-12-07T18:05:17.2843916-06:00"
+  },
+  {
+    "Id": "RUT-106",
+    "UsuarioId": "USR-22",
+    "EntrenadorId": "ENT-01",
+    "Nombre": "Piernas",
+    "Ejercicios": "Sentadillas 4x12, Prensa 3x12",
+    "PesoCargaKg": 20,
+    "FechaAsignacion": "2026-11-07T18:05:17.2843919-06:00",
+    "FechaExpiracion": "2026-12-07T18:05:17.2843919-06:00"
+  },
+  {
+    "Id": "RUT-107",
+    "UsuarioId": "USR-22",
+    "EntrenadorId": "ENT-02",
+    "Nombre": "Pecho",
+    "Ejercicios": "Press banca 4x10, Flexiones 3x12",
+    "PesoCargaKg": 25,
+    "FechaAsignacion": "2026-11-07T18:05:17.2843922-06:00",
+    "FechaExpiracion": "2026-12-07T18:05:17.2843922-06:00"
+  },
+  {
+    "Id": "RUT-108",
+    "UsuarioId": "USR-22",
+    "EntrenadorId": "ENT-03",
+    "Nombre": "Espalda",
+    "Ejercicios": "Remo 4x12, Jalones 3x10",
+    "PesoCargaKg": 30,
+    "FechaAsignacion": "2026-11-07T18:05:17.2843925-06:00",
+    "FechaExpiracion": "2026-12-07T18:05:17.2843925-06:00"
+  },
+  {
+    "Id": "RUT-109",
+    "UsuarioId": "USR-22",
+    "EntrenadorId": "ENT-04",
+    "Nombre": "Cardio",
+    "Ejercicios": "Caminadora 20 minutos, Bicicleta 15 minutos",
+    "PesoCargaKg": 35,
+    "FechaAsignacion": "2026-11-07T18:05:17.2843946-06:00",
+    "FechaExpiracion": "2026-12-07T18:05:17.2843946-06:00"
+  },
+  {
+    "Id": "RUT-110",
+    "UsuarioId": "USR-22",
+    "EntrenadorId": "ENT-05",
+    "Nombre": "Cuerpo completo",
+    "Ejercicios": "Sentadillas 3x12, Flexiones 3x10, Plancha 3x30s",
+    "PesoCargaKg": 40,
+    "FechaAsignacion": "2026-11-07T18:05:17.284395-06:00",
+    "FechaExpiracion": "2026-12-07T18:05:17.284395-06:00"
+  },
+  {
+    "Id": "RUT-111",
+    "UsuarioId": "USR-23",
+    "EntrenadorId": "ENT-01",
+    "Nombre": "Piernas",
+    "Ejercicios": "Sentadillas 4x12, Prensa 3x12",
+    "PesoCargaKg": 20,
+    "FechaAsignacion": "2026-11-07T18:05:17.2843953-06:00",
+    "FechaExpiracion": "2026-12-07T18:05:17.2843954-06:00"
+  },
+  {
+    "Id": "RUT-112",
+    "UsuarioId": "USR-23",
+    "EntrenadorId": "ENT-02",
+    "Nombre": "Pecho",
+    "Ejercicios": "Press banca 4x10, Flexiones 3x12",
+    "PesoCargaKg": 25,
+    "FechaAsignacion": "2026-11-07T18:05:17.2843956-06:00",
+    "FechaExpiracion": "2026-12-07T18:05:17.2843957-06:00"
+  },
+  {
+    "Id": "RUT-113",
+    "UsuarioId": "USR-23",
+    "EntrenadorId": "ENT-03",
+    "Nombre": "Espalda",
+    "Ejercicios": "Remo 4x12, Jalones 3x10",
+    "PesoCargaKg": 30,
+    "FechaAsignacion": "2026-11-07T18:05:17.284396-06:00",
+    "FechaExpiracion": "2026-12-07T18:05:17.284396-06:00"
+  },
+  {
+    "Id": "RUT-114",
+    "UsuarioId": "USR-23",
+    "EntrenadorId": "ENT-04",
+    "Nombre": "Cardio",
+    "Ejercicios": "Caminadora 20 minutos, Bicicleta 15 minutos",
+    "PesoCargaKg": 35,
+    "FechaAsignacion": "2026-11-07T18:05:17.2843963-06:00",
+    "FechaExpiracion": "2026-12-07T18:05:17.2843963-06:00"
+  },
+  {
+    "Id": "RUT-115",
+    "UsuarioId": "USR-23",
+    "EntrenadorId": "ENT-05",
+    "Nombre": "Cuerpo completo",
+    "Ejercicios": "Sentadillas 3x12, Flexiones 3x10, Plancha 3x30s",
+    "PesoCargaKg": 40,
+    "FechaAsignacion": "2026-11-07T18:05:17.2843966-06:00",
+    "FechaExpiracion": "2026-12-07T18:05:17.2843966-06:00"
+  },
+  {
+    "Id": "RUT-116",
+    "UsuarioId": "USR-24",
+    "EntrenadorId": "ENT-01",
+    "Nombre": "Piernas",
+    "Ejercicios": "Sentadillas 4x12, Prensa 3x12",
+    "PesoCargaKg": 20,
+    "FechaAsignacion": "2026-11-07T18:05:17.2843969-06:00",
+    "FechaExpiracion": "2026-12-07T18:05:17.284397-06:00"
+  },
+  {
+    "Id": "RUT-117",
+    "UsuarioId": "USR-24",
+    "EntrenadorId": "ENT-02",
+    "Nombre": "Pecho",
+    "Ejercicios": "Press banca 4x10, Flexiones 3x12",
+    "PesoCargaKg": 25,
+    "FechaAsignacion": "2026-11-07T18:05:17.2843972-06:00",
+    "FechaExpiracion": "2026-12-07T18:05:17.2843973-06:00"
+  },
+  {
+    "Id": "RUT-118",
+    "UsuarioId": "USR-24",
+    "EntrenadorId": "ENT-03",
+    "Nombre": "Espalda",
+    "Ejercicios": "Remo 4x12, Jalones 3x10",
+    "PesoCargaKg": 30,
+    "FechaAsignacion": "2026-11-07T18:05:17.2843975-06:00",
+    "FechaExpiracion": "2026-12-07T18:05:17.2843976-06:00"
+  },
+  {
+    "Id": "RUT-119",
+    "UsuarioId": "USR-24",
+    "EntrenadorId": "ENT-04",
+    "Nombre": "Cardio",
+    "Ejercicios": "Caminadora 20 minutos, Bicicleta 15 minutos",
+    "PesoCargaKg": 35,
+    "FechaAsignacion": "2026-11-07T18:05:17.2843978-06:00",
+    "FechaExpiracion": "2026-12-07T18:05:17.2843979-06:00"
+  },
+  {
+    "Id": "RUT-120",
+    "UsuarioId": "USR-24",
+    "EntrenadorId": "ENT-05",
+    "Nombre": "Cuerpo completo",
+    "Ejercicios": "Sentadillas 3x12, Flexiones 3x10, Plancha 3x30s",
+    "PesoCargaKg": 40,
+    "FechaAsignacion": "2026-11-07T18:05:17.2843982-06:00",
+    "FechaExpiracion": "2026-12-07T18:05:17.2843982-06:00"
+  },
+  {
+    "Id": "RUT-121",
+    "UsuarioId": "USR-25",
+    "EntrenadorId": "ENT-01",
+    "Nombre": "Piernas",
+    "Ejercicios": "Sentadillas 4x12, Prensa 3x12",
+    "PesoCargaKg": 20,
+    "FechaAsignacion": "2026-11-07T18:05:17.2843985-06:00",
+    "FechaExpiracion": "2026-12-07T18:05:17.2843985-06:00"
+  },
+  {
+    "Id": "RUT-122",
+    "UsuarioId": "USR-25",
+    "EntrenadorId": "ENT-02",
+    "Nombre": "Pecho",
+    "Ejercicios": "Press banca 4x10, Flexiones 3x12",
+    "PesoCargaKg": 25,
+    "FechaAsignacion": "2026-11-07T18:05:17.2843988-06:00",
+    "FechaExpiracion": "2026-12-07T18:05:17.2843988-06:00"
+  },
+  {
+    "Id": "RUT-123",
+    "UsuarioId": "USR-25",
+    "EntrenadorId": "ENT-03",
+    "Nombre": "Espalda",
+    "Ejercicios": "Remo 4x12, Jalones 3x10",
+    "PesoCargaKg": 30,
+    "FechaAsignacion": "2026-11-07T18:05:17.2843991-06:00",
+    "FechaExpiracion": "2026-12-07T18:05:17.2843991-06:00"
+  },
+  {
+    "Id": "RUT-124",
+    "UsuarioId": "USR-25",
+    "EntrenadorId": "ENT-04",
+    "Nombre": "Cardio",
+    "Ejercicios": "Caminadora 20 minutos, Bicicleta 15 minutos",
+    "PesoCargaKg": 35,
+    "FechaAsignacion": "2026-11-07T18:05:17.2843994-06:00",
+    "FechaExpiracion": "2026-12-07T18:05:17.2843994-06:00"
+  },
+  {
+    "Id": "RUT-125",
+    "UsuarioId": "USR-25",
+    "EntrenadorId": "ENT-05",
+    "Nombre": "Cuerpo completo",
+    "Ejercicios": "Sentadillas 3x12, Flexiones 3x10, Plancha 3x30s",
+    "PesoCargaKg": 40,
+    "FechaAsignacion": "2026-11-07T18:05:17.2843997-06:00",
+    "FechaExpiracion": "2026-12-07T18:05:17.2843997-06:00"
+  },
+  {
+    "Id": "RUT-126",
+    "UsuarioId": "USR-26",
+    "EntrenadorId": "ENT-01",
+    "Nombre": "Piernas",
+    "Ejercicios": "Sentadillas 4x12, Prensa 3x12",
+    "PesoCargaKg": 20,
+    "FechaAsignacion": "2026-11-07T18:05:17.2844-06:00",
+    "FechaExpiracion": "2026-12-07T18:05:17.2844001-06:00"
+  },
+  {
+    "Id": "RUT-127",
+    "UsuarioId": "USR-26",
+    "EntrenadorId": "ENT-02",
+    "Nombre": "Pecho",
+    "Ejercicios": "Press banca 4x10, Flexiones 3x12",
+    "PesoCargaKg": 25,
+    "FechaAsignacion": "2026-11-07T18:05:17.2844003-06:00",
+    "FechaExpiracion": "2026-12-07T18:05:17.2844004-06:00"
+  },
+  {
+    "Id": "RUT-128",
+    "UsuarioId": "USR-26",
+    "EntrenadorId": "ENT-03",
+    "Nombre": "Espalda",
+    "Ejercicios": "Remo 4x12, Jalones 3x10",
+    "PesoCargaKg": 30,
+    "FechaAsignacion": "2026-11-07T18:05:17.2844006-06:00",
+    "FechaExpiracion": "2026-12-07T18:05:17.2844007-06:00"
+  },
+  {
+    "Id": "RUT-129",
+    "UsuarioId": "USR-26",
+    "EntrenadorId": "ENT-04",
+    "Nombre": "Cardio",
+    "Ejercicios": "Caminadora 20 minutos, Bicicleta 15 minutos",
+    "PesoCargaKg": 35,
+    "FechaAsignacion": "2026-11-07T18:05:17.284401-06:00",
+    "FechaExpiracion": "2026-12-07T18:05:17.284401-06:00"
+  },
+  {
+    "Id": "RUT-130",
+    "UsuarioId": "USR-26",
+    "EntrenadorId": "ENT-05",
+    "Nombre": "Cuerpo completo",
+    "Ejercicios": "Sentadillas 3x12, Flexiones 3x10, Plancha 3x30s",
+    "PesoCargaKg": 40,
+    "FechaAsignacion": "2026-11-07T18:05:17.2844014-06:00",
+    "FechaExpiracion": "2026-12-07T18:05:17.2844014-06:00"
+  },
+  {
+    "Id": "RUT-131",
+    "UsuarioId": "USR-27",
+    "EntrenadorId": "ENT-01",
+    "Nombre": "Piernas",
+    "Ejercicios": "Sentadillas 4x12, Prensa 3x12",
+    "PesoCargaKg": 20,
+    "FechaAsignacion": "2026-11-07T18:05:17.2844017-06:00",
+    "FechaExpiracion": "2026-12-07T18:05:17.2844017-06:00"
+  },
+  {
+    "Id": "RUT-132",
+    "UsuarioId": "USR-27",
+    "EntrenadorId": "ENT-02",
+    "Nombre": "Pecho",
+    "Ejercicios": "Press banca 4x10, Flexiones 3x12",
+    "PesoCargaKg": 25,
+    "FechaAsignacion": "2026-11-07T18:05:17.284402-06:00",
+    "FechaExpiracion": "2026-12-07T18:05:17.2844021-06:00"
+  },
+  {
+    "Id": "RUT-133",
+    "UsuarioId": "USR-27",
+    "EntrenadorId": "ENT-03",
+    "Nombre": "Espalda",
+    "Ejercicios": "Remo 4x12, Jalones 3x10",
+    "PesoCargaKg": 30,
+    "FechaAsignacion": "2026-11-07T18:05:17.2844023-06:00",
+    "FechaExpiracion": "2026-12-07T18:05:17.2844024-06:00"
+  },
+  {
+    "Id": "RUT-134",
+    "UsuarioId": "USR-27",
+    "EntrenadorId": "ENT-04",
+    "Nombre": "Cardio",
+    "Ejercicios": "Caminadora 20 minutos, Bicicleta 15 minutos",
+    "PesoCargaKg": 35,
+    "FechaAsignacion": "2026-11-07T18:05:17.2844026-06:00",
+    "FechaExpiracion": "2026-12-07T18:05:17.2844027-06:00"
+  },
+  {
+    "Id": "RUT-135",
+    "UsuarioId": "USR-27",
+    "EntrenadorId": "ENT-05",
+    "Nombre": "Cuerpo completo",
+    "Ejercicios": "Sentadillas 3x12, Flexiones 3x10, Plancha 3x30s",
+    "PesoCargaKg": 40,
+    "FechaAsignacion": "2026-11-07T18:05:17.284403-06:00",
+    "FechaExpiracion": "2026-12-07T18:05:17.284403-06:00"
+  },
+  {
+    "Id": "RUT-136",
+    "UsuarioId": "USR-28",
+    "EntrenadorId": "ENT-01",
+    "Nombre": "Piernas",
+    "Ejercicios": "Sentadillas 4x12, Prensa 3x12",
+    "PesoCargaKg": 20,
+    "FechaAsignacion": "2026-11-07T18:05:17.2844033-06:00",
+    "FechaExpiracion": "2026-12-07T18:05:17.2844033-06:00"
+  },
+  {
+    "Id": "RUT-137",
+    "UsuarioId": "USR-28",
+    "EntrenadorId": "ENT-02",
+    "Nombre": "Pecho",
+    "Ejercicios": "Press banca 4x10, Flexiones 3x12",
+    "PesoCargaKg": 25,
+    "FechaAsignacion": "2026-11-07T18:05:17.2844036-06:00",
+    "FechaExpiracion": "2026-12-07T18:05:17.2844036-06:00"
+  },
+  {
+    "Id": "RUT-138",
+    "UsuarioId": "USR-28",
+    "EntrenadorId": "ENT-03",
+    "Nombre": "Espalda",
+    "Ejercicios": "Remo 4x12, Jalones 3x10",
+    "PesoCargaKg": 30,
+    "FechaAsignacion": "2026-11-07T18:05:17.2844078-06:00",
+    "FechaExpiracion": "2026-12-07T18:05:17.2844079-06:00"
+  },
+  {
+    "Id": "RUT-139",
+    "UsuarioId": "USR-28",
+    "EntrenadorId": "ENT-04",
+    "Nombre": "Cardio",
+    "Ejercicios": "Caminadora 20 minutos, Bicicleta 15 minutos",
+    "PesoCargaKg": 35,
+    "FechaAsignacion": "2026-11-07T18:05:17.2844082-06:00",
+    "FechaExpiracion": "2026-12-07T18:05:17.2844082-06:00"
+  },
+  {
+    "Id": "RUT-140",
+    "UsuarioId": "USR-28",
+    "EntrenadorId": "ENT-05",
+    "Nombre": "Cuerpo completo",
+    "Ejercicios": "Sentadillas 3x12, Flexiones 3x10, Plancha 3x30s",
+    "PesoCargaKg": 40,
+    "FechaAsignacion": "2026-11-07T18:05:17.2844086-06:00",
+    "FechaExpiracion": "2026-12-07T18:05:17.2844086-06:00"
+  },
+  {
+    "Id": "RUT-141",
+    "UsuarioId": "USR-29",
+    "EntrenadorId": "ENT-01",
+    "Nombre": "Piernas",
+    "Ejercicios": "Sentadillas 4x12, Prensa 3x12",
+    "PesoCargaKg": 20,
+    "FechaAsignacion": "2026-11-07T18:05:17.2844089-06:00",
+    "FechaExpiracion": "2026-12-07T18:05:17.2844089-06:00"
+  },
+  {
+    "Id": "RUT-142",
+    "UsuarioId": "USR-29",
+    "EntrenadorId": "ENT-02",
+    "Nombre": "Pecho",
+    "Ejercicios": "Press banca 4x10, Flexiones 3x12",
+    "PesoCargaKg": 25,
+    "FechaAsignacion": "2026-11-07T18:05:17.2844092-06:00",
+    "FechaExpiracion": "2026-12-07T18:05:17.2844092-06:00"
+  },
+  {
+    "Id": "RUT-143",
+    "UsuarioId": "USR-29",
+    "EntrenadorId": "ENT-03",
+    "Nombre": "Espalda",
+    "Ejercicios": "Remo 4x12, Jalones 3x10",
+    "PesoCargaKg": 30,
+    "FechaAsignacion": "2026-11-07T18:05:17.2844095-06:00",
+    "FechaExpiracion": "2026-12-07T18:05:17.2844096-06:00"
+  },
+  {
+    "Id": "RUT-144",
+    "UsuarioId": "USR-29",
+    "EntrenadorId": "ENT-04",
+    "Nombre": "Cardio",
+    "Ejercicios": "Caminadora 20 minutos, Bicicleta 15 minutos",
+    "PesoCargaKg": 35,
+    "FechaAsignacion": "2026-11-07T18:05:17.2844098-06:00",
+    "FechaExpiracion": "2026-12-07T18:05:17.2844099-06:00"
+  },
+  {
+    "Id": "RUT-145",
+    "UsuarioId": "USR-29",
+    "EntrenadorId": "ENT-05",
+    "Nombre": "Cuerpo completo",
+    "Ejercicios": "Sentadillas 3x12, Flexiones 3x10, Plancha 3x30s",
+    "PesoCargaKg": 40,
+    "FechaAsignacion": "2026-11-07T18:05:17.2844102-06:00",
+    "FechaExpiracion": "2026-12-07T18:05:17.2844102-06:00"
+  },
+  {
+    "Id": "RUT-146",
+    "UsuarioId": "USR-30",
+    "EntrenadorId": "ENT-01",
+    "Nombre": "Piernas",
+    "Ejercicios": "Sentadillas 4x12, Prensa 3x12",
+    "PesoCargaKg": 20,
+    "FechaAsignacion": "2026-11-07T18:05:17.2844105-06:00",
+    "FechaExpiracion": "2026-12-07T18:05:17.2844105-06:00"
+  },
+  {
+    "Id": "RUT-147",
+    "UsuarioId": "USR-30",
+    "EntrenadorId": "ENT-02",
+    "Nombre": "Pecho",
+    "Ejercicios": "Press banca 4x10, Flexiones 3x12",
+    "PesoCargaKg": 25,
+    "FechaAsignacion": "2026-11-07T18:05:17.2844108-06:00",
+    "FechaExpiracion": "2026-12-07T18:05:17.2844109-06:00"
+  },
+  {
+    "Id": "RUT-148",
+    "UsuarioId": "USR-30",
+    "EntrenadorId": "ENT-03",
+    "Nombre": "Espalda",
+    "Ejercicios": "Remo 4x12, Jalones 3x10",
+    "PesoCargaKg": 30,
+    "FechaAsignacion": "2026-11-07T18:05:17.2844111-06:00",
+    "FechaExpiracion": "2026-12-07T18:05:17.2844112-06:00"
+  },
+  {
+    "Id": "RUT-149",
+    "UsuarioId": "USR-30",
+    "EntrenadorId": "ENT-04",
+    "Nombre": "Cardio",
+    "Ejercicios": "Caminadora 20 minutos, Bicicleta 15 minutos",
+    "PesoCargaKg": 35,
+    "FechaAsignacion": "2026-11-07T18:05:17.2844115-06:00",
+    "FechaExpiracion": "2026-12-07T18:05:17.2844115-06:00"
+  },
+  {
+    "Id": "RUT-150",
+    "UsuarioId": "USR-30",
+    "EntrenadorId": "ENT-05",
+    "Nombre": "Cuerpo completo",
+    "Ejercicios": "Sentadillas 3x12, Flexiones 3x10, Plancha 3x30s",
+    "PesoCargaKg": 40,
+    "FechaAsignacion": "2026-11-07T18:05:17.2844118-06:00",
+    "FechaExpiracion": "2026-12-07T18:05:17.2844118-06:00"
+  },
+  {
+    "Id": "RUT-151",
+    "UsuarioId": "USR-31",
+    "EntrenadorId": "ENT-01",
+    "Nombre": "Piernas",
+    "Ejercicios": "Sentadillas 4x12, Prensa 3x12",
+    "PesoCargaKg": 20,
+    "FechaAsignacion": "2026-11-07T18:05:17.2844121-06:00",
+    "FechaExpiracion": "2026-12-07T18:05:17.2844121-06:00"
+  },
+  {
+    "Id": "RUT-152",
+    "UsuarioId": "USR-31",
+    "EntrenadorId": "ENT-02",
+    "Nombre": "Pecho",
+    "Ejercicios": "Press banca 4x10, Flexiones 3x12",
+    "PesoCargaKg": 25,
+    "FechaAsignacion": "2026-11-07T18:05:17.2844124-06:00",
+    "FechaExpiracion": "2026-12-07T18:05:17.2844124-06:00"
+  },
+  {
+    "Id": "RUT-153",
+    "UsuarioId": "USR-31",
+    "EntrenadorId": "ENT-03",
+    "Nombre": "Espalda",
+    "Ejercicios": "Remo 4x12, Jalones 3x10",
+    "PesoCargaKg": 30,
+    "FechaAsignacion": "2026-11-07T18:05:17.2844127-06:00",
+    "FechaExpiracion": "2026-12-07T18:05:17.2844128-06:00"
+  },
+  {
+    "Id": "RUT-154",
+    "UsuarioId": "USR-31",
+    "EntrenadorId": "ENT-04",
+    "Nombre": "Cardio",
+    "Ejercicios": "Caminadora 20 minutos, Bicicleta 15 minutos",
+    "PesoCargaKg": 35,
+    "FechaAsignacion": "2026-11-07T18:05:17.2844131-06:00",
+    "FechaExpiracion": "2026-12-07T18:05:17.2844131-06:00"
+  },
+  {
+    "Id": "RUT-155",
+    "UsuarioId": "USR-31",
+    "EntrenadorId": "ENT-05",
+    "Nombre": "Cuerpo completo",
+    "Ejercicios": "Sentadillas 3x12, Flexiones 3x10, Plancha 3x30s",
+    "PesoCargaKg": 40,
+    "FechaAsignacion": "2026-11-07T18:05:17.2844134-06:00",
+    "FechaExpiracion": "2026-12-07T18:05:17.2844134-06:00"
+  },
+  {
+    "Id": "RUT-156",
+    "UsuarioId": "USR-32",
+    "EntrenadorId": "ENT-01",
+    "Nombre": "Piernas",
+    "Ejercicios": "Sentadillas 4x12, Prensa 3x12",
+    "PesoCargaKg": 20,
+    "FechaAsignacion": "2026-11-07T18:05:17.2844137-06:00",
+    "FechaExpiracion": "2026-12-07T18:05:17.2844137-06:00"
+  },
+  {
+    "Id": "RUT-157",
+    "UsuarioId": "USR-32",
+    "EntrenadorId": "ENT-02",
+    "Nombre": "Pecho",
+    "Ejercicios": "Press banca 4x10, Flexiones 3x12",
+    "PesoCargaKg": 25,
+    "FechaAsignacion": "2026-11-07T18:05:17.284414-06:00",
+    "FechaExpiracion": "2026-12-07T18:05:17.284414-06:00"
+  },
+  {
+    "Id": "RUT-158",
+    "UsuarioId": "USR-32",
+    "EntrenadorId": "ENT-03",
+    "Nombre": "Espalda",
+    "Ejercicios": "Remo 4x12, Jalones 3x10",
+    "PesoCargaKg": 30,
+    "FechaAsignacion": "2026-11-07T18:05:17.2844143-06:00",
+    "FechaExpiracion": "2026-12-07T18:05:17.2844143-06:00"
+  },
+  {
+    "Id": "RUT-159",
+    "UsuarioId": "USR-32",
+    "EntrenadorId": "ENT-04",
+    "Nombre": "Cardio",
+    "Ejercicios": "Caminadora 20 minutos, Bicicleta 15 minutos",
+    "PesoCargaKg": 35,
+    "FechaAsignacion": "2026-11-07T18:05:17.2844146-06:00",
+    "FechaExpiracion": "2026-12-07T18:05:17.2844146-06:00"
+  },
+  {
+    "Id": "RUT-160",
+    "UsuarioId": "USR-32",
+    "EntrenadorId": "ENT-05",
+    "Nombre": "Cuerpo completo",
+    "Ejercicios": "Sentadillas 3x12, Flexiones 3x10, Plancha 3x30s",
+    "PesoCargaKg": 40,
+    "FechaAsignacion": "2026-11-07T18:05:17.2844149-06:00",
+    "FechaExpiracion": "2026-12-07T18:05:17.2844149-06:00"
+  },
+  {
+    "Id": "RUT-161",
+    "UsuarioId": "USR-33",
+    "EntrenadorId": "ENT-01",
+    "Nombre": "Piernas",
+    "Ejercicios": "Sentadillas 4x12, Prensa 3x12",
+    "PesoCargaKg": 20,
+    "FechaAsignacion": "2026-11-07T18:05:17.2844152-06:00",
+    "FechaExpiracion": "2026-12-07T18:05:17.2844153-06:00"
+  },
+  {
+    "Id": "RUT-162",
+    "UsuarioId": "USR-33",
+    "EntrenadorId": "ENT-02",
+    "Nombre": "Pecho",
+    "Ejercicios": "Press banca 4x10, Flexiones 3x12",
+    "PesoCargaKg": 25,
+    "FechaAsignacion": "2026-11-07T18:05:17.2844155-06:00",
+    "FechaExpiracion": "2026-12-07T18:05:17.2844156-06:00"
+  },
+  {
+    "Id": "RUT-163",
+    "UsuarioId": "USR-33",
+    "EntrenadorId": "ENT-03",
+    "Nombre": "Espalda",
+    "Ejercicios": "Remo 4x12, Jalones 3x10",
+    "PesoCargaKg": 30,
+    "FechaAsignacion": "2026-11-07T18:05:17.2844158-06:00",
+    "FechaExpiracion": "2026-12-07T18:05:17.2844159-06:00"
+  },
+  {
+    "Id": "RUT-164",
+    "UsuarioId": "USR-33",
+    "EntrenadorId": "ENT-04",
+    "Nombre": "Cardio",
+    "Ejercicios": "Caminadora 20 minutos, Bicicleta 15 minutos",
+    "PesoCargaKg": 35,
+    "FechaAsignacion": "2026-11-07T18:05:17.2844161-06:00",
+    "FechaExpiracion": "2026-12-07T18:05:17.2844162-06:00"
+  },
+  {
+    "Id": "RUT-165",
+    "UsuarioId": "USR-33",
+    "EntrenadorId": "ENT-05",
+    "Nombre": "Cuerpo completo",
+    "Ejercicios": "Sentadillas 3x12, Flexiones 3x10, Plancha 3x30s",
+    "PesoCargaKg": 40,
+    "FechaAsignacion": "2026-11-07T18:05:17.2844164-06:00",
+    "FechaExpiracion": "2026-12-07T18:05:17.2844165-06:00"
+  },
+  {
+    "Id": "RUT-166",
+    "UsuarioId": "USR-34",
+    "EntrenadorId": "ENT-01",
+    "Nombre": "Piernas",
+    "Ejercicios": "Sentadillas 4x12, Prensa 3x12",
+    "PesoCargaKg": 20,
+    "FechaAsignacion": "2026-11-07T18:05:17.2844167-06:00",
+    "FechaExpiracion": "2026-12-07T18:05:17.2844168-06:00"
+  },
+  {
+    "Id": "RUT-167",
+    "UsuarioId": "USR-34",
+    "EntrenadorId": "ENT-02",
+    "Nombre": "Pecho",
+    "Ejercicios": "Press banca 4x10, Flexiones 3x12",
+    "PesoCargaKg": 25,
+    "FechaAsignacion": "2026-11-07T18:05:17.284417-06:00",
+    "FechaExpiracion": "2026-12-07T18:05:17.2844171-06:00"
+  },
+  {
+    "Id": "RUT-168",
+    "UsuarioId": "USR-34",
+    "EntrenadorId": "ENT-03",
+    "Nombre": "Espalda",
+    "Ejercicios": "Remo 4x12, Jalones 3x10",
+    "PesoCargaKg": 30,
+    "FechaAsignacion": "2026-11-07T18:05:17.2844174-06:00",
+    "FechaExpiracion": "2026-12-07T18:05:17.2844174-06:00"
+  },
+  {
+    "Id": "RUT-169",
+    "UsuarioId": "USR-34",
+    "EntrenadorId": "ENT-04",
+    "Nombre": "Cardio",
+    "Ejercicios": "Caminadora 20 minutos, Bicicleta 15 minutos",
+    "PesoCargaKg": 35,
+    "FechaAsignacion": "2026-11-07T18:05:17.2844177-06:00",
+    "FechaExpiracion": "2026-12-07T18:05:17.2844177-06:00"
+  },
+  {
+    "Id": "RUT-170",
+    "UsuarioId": "USR-34",
+    "EntrenadorId": "ENT-05",
+    "Nombre": "Cuerpo completo",
+    "Ejercicios": "Sentadillas 3x12, Flexiones 3x10, Plancha 3x30s",
+    "PesoCargaKg": 40,
+    "FechaAsignacion": "2026-11-07T18:05:17.284418-06:00",
+    "FechaExpiracion": "2026-12-07T18:05:17.284418-06:00"
+  },
+  {
+    "Id": "RUT-171",
+    "UsuarioId": "USR-35",
+    "EntrenadorId": "ENT-01",
+    "Nombre": "Piernas",
+    "Ejercicios": "Sentadillas 4x12, Prensa 3x12",
+    "PesoCargaKg": 20,
+    "FechaAsignacion": "2026-11-07T18:05:17.2844183-06:00",
+    "FechaExpiracion": "2026-12-07T18:05:17.2844183-06:00"
+  },
+  {
+    "Id": "RUT-172",
+    "UsuarioId": "USR-35",
+    "EntrenadorId": "ENT-02",
+    "Nombre": "Pecho",
+    "Ejercicios": "Press banca 4x10, Flexiones 3x12",
+    "PesoCargaKg": 25,
+    "FechaAsignacion": "2026-11-07T18:05:17.2844186-06:00",
+    "FechaExpiracion": "2026-12-07T18:05:17.2844186-06:00"
+  },
+  {
+    "Id": "RUT-173",
+    "UsuarioId": "USR-35",
+    "EntrenadorId": "ENT-03",
+    "Nombre": "Espalda",
+    "Ejercicios": "Remo 4x12, Jalones 3x10",
+    "PesoCargaKg": 30,
+    "FechaAsignacion": "2026-11-07T18:05:17.2844189-06:00",
+    "FechaExpiracion": "2026-12-07T18:05:17.2844189-06:00"
+  },
+  {
+    "Id": "RUT-174",
+    "UsuarioId": "USR-35",
+    "EntrenadorId": "ENT-04",
+    "Nombre": "Cardio",
+    "Ejercicios": "Caminadora 20 minutos, Bicicleta 15 minutos",
+    "PesoCargaKg": 35,
+    "FechaAsignacion": "2026-11-07T18:05:17.2844192-06:00",
+    "FechaExpiracion": "2026-12-07T18:05:17.2844193-06:00"
+  },
+  {
+    "Id": "RUT-175",
+    "UsuarioId": "USR-35",
+    "EntrenadorId": "ENT-05",
+    "Nombre": "Cuerpo completo",
+    "Ejercicios": "Sentadillas 3x12, Flexiones 3x10, Plancha 3x30s",
+    "PesoCargaKg": 40,
+    "FechaAsignacion": "2026-11-07T18:05:17.2844195-06:00",
+    "FechaExpiracion": "2026-12-07T18:05:17.2844196-06:00"
+  },
+  {
+    "Id": "RUT-176",
+    "UsuarioId": "USR-36",
+    "EntrenadorId": "ENT-01",
+    "Nombre": "Piernas",
+    "Ejercicios": "Sentadillas 4x12, Prensa 3x12",
+    "PesoCargaKg": 20,
+    "FechaAsignacion": "2026-11-07T18:05:17.2844198-06:00",
+    "FechaExpiracion": "2026-12-07T18:05:17.2844199-06:00"
+  },
+  {
+    "Id": "RUT-177",
+    "UsuarioId": "USR-36",
+    "EntrenadorId": "ENT-02",
+    "Nombre": "Pecho",
+    "Ejercicios": "Press banca 4x10, Flexiones 3x12",
+    "PesoCargaKg": 25,
+    "FechaAsignacion": "2026-11-07T18:05:17.2844201-06:00",
+    "FechaExpiracion": "2026-12-07T18:05:17.2844202-06:00"
+  },
+  {
+    "Id": "RUT-178",
+    "UsuarioId": "USR-36",
+    "EntrenadorId": "ENT-03",
+    "Nombre": "Espalda",
+    "Ejercicios": "Remo 4x12, Jalones 3x10",
+    "PesoCargaKg": 30,
+    "FechaAsignacion": "2026-11-07T18:05:17.2844204-06:00",
+    "FechaExpiracion": "2026-12-07T18:05:17.2844205-06:00"
+  },
+  {
+    "Id": "RUT-179",
+    "UsuarioId": "USR-36",
+    "EntrenadorId": "ENT-04",
+    "Nombre": "Cardio",
+    "Ejercicios": "Caminadora 20 minutos, Bicicleta 15 minutos",
+    "PesoCargaKg": 35,
+    "FechaAsignacion": "2026-11-07T18:05:17.284424-06:00",
+    "FechaExpiracion": "2026-12-07T18:05:17.284424-06:00"
+  },
+  {
+    "Id": "RUT-180",
+    "UsuarioId": "USR-36",
+    "EntrenadorId": "ENT-05",
+    "Nombre": "Cuerpo completo",
+    "Ejercicios": "Sentadillas 3x12, Flexiones 3x10, Plancha 3x30s",
+    "PesoCargaKg": 40,
+    "FechaAsignacion": "2026-11-07T18:05:17.2844243-06:00",
+    "FechaExpiracion": "2026-12-07T18:05:17.2844244-06:00"
+  },
+  {
+    "Id": "RUT-181",
+    "UsuarioId": "USR-37",
+    "EntrenadorId": "ENT-01",
+    "Nombre": "Piernas",
+    "Ejercicios": "Sentadillas 4x12, Prensa 3x12",
+    "PesoCargaKg": 20,
+    "FechaAsignacion": "2026-11-07T18:05:17.2844247-06:00",
+    "FechaExpiracion": "2026-12-07T18:05:17.2844248-06:00"
+  },
+  {
+    "Id": "RUT-182",
+    "UsuarioId": "USR-37",
+    "EntrenadorId": "ENT-02",
+    "Nombre": "Pecho",
+    "Ejercicios": "Press banca 4x10, Flexiones 3x12",
+    "PesoCargaKg": 25,
+    "FechaAsignacion": "2026-11-07T18:05:17.284425-06:00",
+    "FechaExpiracion": "2026-12-07T18:05:17.2844251-06:00"
+  },
+  {
+    "Id": "RUT-183",
+    "UsuarioId": "USR-37",
+    "EntrenadorId": "ENT-03",
+    "Nombre": "Espalda",
+    "Ejercicios": "Remo 4x12, Jalones 3x10",
+    "PesoCargaKg": 30,
+    "FechaAsignacion": "2026-11-07T18:05:17.2844254-06:00",
+    "FechaExpiracion": "2026-12-07T18:05:17.2844254-06:00"
+  },
+  {
+    "Id": "RUT-184",
+    "UsuarioId": "USR-37",
+    "EntrenadorId": "ENT-04",
+    "Nombre": "Cardio",
+    "Ejercicios": "Caminadora 20 minutos, Bicicleta 15 minutos",
+    "PesoCargaKg": 35,
+    "FechaAsignacion": "2026-11-07T18:05:17.2844257-06:00",
+    "FechaExpiracion": "2026-12-07T18:05:17.2844257-06:00"
+  },
+  {
+    "Id": "RUT-185",
+    "UsuarioId": "USR-37",
+    "EntrenadorId": "ENT-05",
+    "Nombre": "Cuerpo completo",
+    "Ejercicios": "Sentadillas 3x12, Flexiones 3x10, Plancha 3x30s",
+    "PesoCargaKg": 40,
+    "FechaAsignacion": "2026-11-07T18:05:17.284426-06:00",
+    "FechaExpiracion": "2026-12-07T18:05:17.284426-06:00"
+  },
+  {
+    "Id": "RUT-186",
+    "UsuarioId": "USR-38",
+    "EntrenadorId": "ENT-01",
+    "Nombre": "Piernas",
+    "Ejercicios": "Sentadillas 4x12, Prensa 3x12",
+    "PesoCargaKg": 20,
+    "FechaAsignacion": "2026-11-07T18:05:17.2844263-06:00",
+    "FechaExpiracion": "2026-12-07T18:05:17.2844264-06:00"
+  },
+  {
+    "Id": "RUT-187",
+    "UsuarioId": "USR-38",
+    "EntrenadorId": "ENT-02",
+    "Nombre": "Pecho",
+    "Ejercicios": "Press banca 4x10, Flexiones 3x12",
+    "PesoCargaKg": 25,
+    "FechaAsignacion": "2026-11-07T18:05:17.2844267-06:00",
+    "FechaExpiracion": "2026-12-07T18:05:17.2844267-06:00"
+  },
+  {
+    "Id": "RUT-188",
+    "UsuarioId": "USR-38",
+    "EntrenadorId": "ENT-03",
+    "Nombre": "Espalda",
+    "Ejercicios": "Remo 4x12, Jalones 3x10",
+    "PesoCargaKg": 30,
+    "FechaAsignacion": "2026-11-07T18:05:17.284427-06:00",
+    "FechaExpiracion": "2026-12-07T18:05:17.284427-06:00"
+  },
+  {
+    "Id": "RUT-189",
+    "UsuarioId": "USR-38",
+    "EntrenadorId": "ENT-04",
+    "Nombre": "Cardio",
+    "Ejercicios": "Caminadora 20 minutos, Bicicleta 15 minutos",
+    "PesoCargaKg": 35,
+    "FechaAsignacion": "2026-11-07T18:05:17.2844273-06:00",
+    "FechaExpiracion": "2026-12-07T18:05:17.2844273-06:00"
+  },
+  {
+    "Id": "RUT-190",
+    "UsuarioId": "USR-38",
+    "EntrenadorId": "ENT-05",
+    "Nombre": "Cuerpo completo",
+    "Ejercicios": "Sentadillas 3x12, Flexiones 3x10, Plancha 3x30s",
+    "PesoCargaKg": 40,
+    "FechaAsignacion": "2026-11-07T18:05:17.2844276-06:00",
+    "FechaExpiracion": "2026-12-07T18:05:17.2844276-06:00"
+  },
+  {
+    "Id": "RUT-191",
+    "UsuarioId": "USR-39",
+    "EntrenadorId": "ENT-01",
+    "Nombre": "Piernas",
+    "Ejercicios": "Sentadillas 4x12, Prensa 3x12",
+    "PesoCargaKg": 20,
+    "FechaAsignacion": "2026-11-07T18:05:17.2844279-06:00",
+    "FechaExpiracion": "2026-12-07T18:05:17.2844279-06:00"
+  },
+  {
+    "Id": "RUT-192",
+    "UsuarioId": "USR-39",
+    "EntrenadorId": "ENT-02",
+    "Nombre": "Pecho",
+    "Ejercicios": "Press banca 4x10, Flexiones 3x12",
+    "PesoCargaKg": 25,
+    "FechaAsignacion": "2026-11-07T18:05:17.2844282-06:00",
+    "FechaExpiracion": "2026-12-07T18:05:17.2844283-06:00"
+  },
+  {
+    "Id": "RUT-193",
+    "UsuarioId": "USR-39",
+    "EntrenadorId": "ENT-03",
+    "Nombre": "Espalda",
+    "Ejercicios": "Remo 4x12, Jalones 3x10",
+    "PesoCargaKg": 30,
+    "FechaAsignacion": "2026-11-07T18:05:17.2844285-06:00",
+    "FechaExpiracion": "2026-12-07T18:05:17.2844286-06:00"
+  },
+  {
+    "Id": "RUT-194",
+    "UsuarioId": "USR-39",
+    "EntrenadorId": "ENT-04",
+    "Nombre": "Cardio",
+    "Ejercicios": "Caminadora 20 minutos, Bicicleta 15 minutos",
+    "PesoCargaKg": 35,
+    "FechaAsignacion": "2026-11-07T18:05:17.2844288-06:00",
+    "FechaExpiracion": "2026-12-07T18:05:17.2844289-06:00"
+  },
+  {
+    "Id": "RUT-195",
+    "UsuarioId": "USR-39",
+    "EntrenadorId": "ENT-05",
+    "Nombre": "Cuerpo completo",
+    "Ejercicios": "Sentadillas 3x12, Flexiones 3x10, Plancha 3x30s",
+    "PesoCargaKg": 40,
+    "FechaAsignacion": "2026-11-07T18:05:17.2844291-06:00",
+    "FechaExpiracion": "2026-12-07T18:05:17.2844292-06:00"
+  },
+  {
+    "Id": "RUT-196",
+    "UsuarioId": "USR-40",
+    "EntrenadorId": "ENT-01",
+    "Nombre": "Piernas",
+    "Ejercicios": "Sentadillas 4x12, Prensa 3x12",
+    "PesoCargaKg": 20,
+    "FechaAsignacion": "2026-11-07T18:05:17.2844295-06:00",
+    "FechaExpiracion": "2026-12-07T18:05:17.2844295-06:00"
+  },
+  {
+    "Id": "RUT-197",
+    "UsuarioId": "USR-40",
+    "EntrenadorId": "ENT-02",
+    "Nombre": "Pecho",
+    "Ejercicios": "Press banca 4x10, Flexiones 3x12",
+    "PesoCargaKg": 25,
+    "FechaAsignacion": "2026-11-07T18:05:17.2844298-06:00",
+    "FechaExpiracion": "2026-12-07T18:05:17.2844298-06:00"
+  },
+  {
+    "Id": "RUT-198",
+    "UsuarioId": "USR-40",
+    "EntrenadorId": "ENT-03",
+    "Nombre": "Espalda",
+    "Ejercicios": "Remo 4x12, Jalones 3x10",
+    "PesoCargaKg": 30,
+    "FechaAsignacion": "2026-11-07T18:05:17.2844301-06:00",
+    "FechaExpiracion": "2026-12-07T18:05:17.2844302-06:00"
+  },
+  {
+    "Id": "RUT-199",
+    "UsuarioId": "USR-40",
+    "EntrenadorId": "ENT-04",
+    "Nombre": "Cardio",
+    "Ejercicios": "Caminadora 20 minutos, Bicicleta 15 minutos",
+    "PesoCargaKg": 35,
+    "FechaAsignacion": "2026-11-07T18:05:17.2844305-06:00",
+    "FechaExpiracion": "2026-12-07T18:05:17.2844305-06:00"
+  },
+  {
+    "Id": "RUT-200",
+    "UsuarioId": "USR-01",
+    "EntrenadorId": "ENT-01",
+    "Nombre": "Piernita",
+    "Ejercicios": "sentadilla 4x6",
+    "PesoCargaKg": 110,
+    "FechaAsignacion": "2026-11-25T19:07:08.7471177-06:00",
+    "FechaExpiracion": "2026-12-10T19:07:08.7471206-06:00"
+  },
+  {
+    "Id": "RUT-201",
+    "UsuarioId": "USR-41",
+    "EntrenadorId": "ENT-01",
+    "Nombre": "SuperFuerte",
+    "Ejercicios": "Sentadilla Bulgara 4x8",
+    "PesoCargaKg": 100,
+    "FechaAsignacion": "2026-11-25T19:45:05.5985484-06:00",
+    "FechaExpiracion": "2026-12-10T19:45:05.5985507-06:00"
+  },
+  {
+    "Id": "RUT-2011",
+    "UsuarioId": "USR-01",
+    "EntrenadorId": "ENT-01",
+    "Nombre": "Hombros Plus",
+    "Ejercicios": "Militar Mancuerna 8*3",
+    "PesoCargaKg": 22,
+    "FechaAsignacion": "2026-12-06T16:06:24.7761266-06:00",
+    "FechaExpiracion": "2026-12-21T16:06:24.7761304-06:00"
+  },
+  {
+    "Id": "RUT-2012",
+    "UsuarioId": "USR-01",
+    "EntrenadorId": "ENT-01",
+    "Nombre": "Hombros de Acero",
+    "Ejercicios": "Press Militar 3*4",
+    "PesoCargaKg": 25,
+    "FechaAsignacion": "2026-12-06T16:14:06.5454116-06:00",
+    "FechaExpiracion": "2026-12-21T16:14:06.5455016-06:00"
+  }
+]

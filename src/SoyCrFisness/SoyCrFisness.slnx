@@ -1,4 +1,4 @@
 <Solution>
-  <Project Path="../../../../../../../../PROJEC U/PROY#1 ORG-ARCH/SOY_CR_FISNESS/src/SoyCrFisness.Web/SoyCrFisness.Web.csproj" Id="71051738-b1d6-4443-8ae4-b6dedeb1f411" />
-  <Project Path="../../../../../../../../PROJEC U/PROY#1 ORG-ARCH/SOY_CR_FISNESS/src/SoyCrFisness/SoyCrFisness.csproj" />
+  <Project Path="../SoyCrFisness.Web/SoyCrFisness.Web.csproj" Id="71051738-b1d6-4443-8ae4-b6dedeb1f411" />
+  <Project Path="SoyCrFisness.csproj" />
 </Solution>

@@ -1,0 +1,346 @@
+[
+  {
+    "Id": "FAC-0001",
+    "UsuarioId": "USR-01",
+    "Monto": 20000,
+    "FechaEmision": "2026-12-10T00:00:00-06:00",
+    "FechaVencimiento": "2026-12-28T00:00:00",
+    "Pagada": false
+  },
+  {
+    "Id": "FAC-0002",
+    "UsuarioId": "USR-02",
+    "Monto": 20000,
+    "FechaEmision": "2026-12-10T00:00:00-06:00",
+    "FechaVencimiento": "2026-12-28T00:00:00",
+    "Pagada": false
+  },
+  {
+    "Id": "FAC-0003",
+    "UsuarioId": "USR-03",
+    "Monto": 20000,
+    "FechaEmision": "2026-12-10T00:00:00-06:00",
+    "FechaVencimiento": "2026-12-28T00:00:00",
+    "Pagada": false
+  },
+  {
+    "Id": "FAC-0004",
+    "UsuarioId": "USR-04",
+    "Monto": 20000,
+    "FechaEmision": "2026-12-10T00:00:00-06:00",
+    "FechaVencimiento": "2026-12-28T00:00:00",
+    "Pagada": false
+  },
+  {
+    "Id": "FAC-0005",
+    "UsuarioId": "USR-05",
+    "Monto": 20000,
+    "FechaEmision": "2026-12-10T00:00:00-06:00",
+    "FechaVencimiento": "2026-12-28T00:00:00",
+    "Pagada": false
+  },
+  {
+    "Id": "FAC-0006",
+    "UsuarioId": "USR-06",
+    "Monto": 20000,
+    "FechaEmision": "2026-12-10T00:00:00-06:00",
+    "FechaVencimiento": "2026-12-28T00:00:00",
+    "Pagada": false
+  },
+  {
+    "Id": "FAC-0007",
+    "UsuarioId": "USR-07",
+    "Monto": 20000,
+    "FechaEmision": "2026-12-10T00:00:00-06:00",
+    "FechaVencimiento": "2026-12-28T00:00:00",
+    "Pagada": false
+  },
+  {
+    "Id": "FAC-0008",
+    "UsuarioId": "USR-08",
+    "Monto": 20000,
+    "FechaEmision": "2026-12-10T00:00:00-06:00",
+    "FechaVencimiento": "2026-12-28T00:00:00",
+    "Pagada": false
+  },
+  {
+    "Id": "FAC-0009",
+    "UsuarioId": "USR-09",
+    "Monto": 20000,
+    "FechaEmision": "2026-12-10T00:00:00-06:00",
+    "FechaVencimiento": "2026-12-28T00:00:00",
+    "Pagada": false
+  },
+  {
+    "Id": "FAC-0010",
+    "UsuarioId": "USR-10",
+    "Monto": 20000,
+    "FechaEmision": "2026-12-10T00:00:00-06:00",
+    "FechaVencimiento": "2026-12-28T00:00:00",
+    "Pagada": false
+  },
+  {
+    "Id": "FAC-0011",
+    "UsuarioId": "USR-11",
+    "Monto": 20000,
+    "FechaEmision": "2026-12-10T00:00:00-06:00",
+    "FechaVencimiento": "2026-12-28T00:00:00",
+    "Pagada": false
+  },
+  {
+    "Id": "FAC-0012",
+    "UsuarioId": "USR-12",
+    "Monto": 20000,
+    "FechaEmision": "2026-12-10T00:00:00-06:00",
+    "FechaVencimiento": "2026-12-28T00:00:00",
+    "Pagada": false
+  },
+  {
+    "Id": "FAC-0013",
+    "UsuarioId": "USR-13",
+    "Monto": 20000,
+    "FechaEmision": "2026-12-10T00:00:00-06:00",
+    "FechaVencimiento": "2026-12-28T00:00:00",
+    "Pagada": false
+  },
+  {
+    "Id": "FAC-0014",
+    "UsuarioId": "USR-14",
+    "Monto": 20000,
+    "FechaEmision": "2026-12-10T00:00:00-06:00",
+    "FechaVencimiento": "2026-12-28T00:00:00",
+    "Pagada": false
+  },
+  {
+    "Id": "FAC-0015",
+    "UsuarioId": "USR-15",
+    "Monto": 20000,
+    "FechaEmision": "2026-12-10T00:00:00-06:00",
+    "FechaVencimiento": "2026-12-28T00:00:00",
+    "Pagada": false
+  },
+  {
+    "Id": "FAC-0016",
+    "UsuarioId": "USR-16",
+    "Monto": 20000,
+    "FechaEmision": "2026-12-10T00:00:00-06:00",
+    "FechaVencimiento": "2026-12-28T00:00:00",
+    "Pagada": false
+  },
+  {
+    "Id": "FAC-0017",
+    "UsuarioId": "USR-17",
+    "Monto": 20000,
+    "FechaEmision": "2026-12-10T00:00:00-06:00",
+    "FechaVencimiento": "2026-12-28T00:00:00",
+    "Pagada": false
+  },
+  {
+    "Id": "FAC-0018",
+    "UsuarioId": "USR-18",
+    "Monto": 20000,
+    "FechaEmision": "2026-12-10T00:00:00-06:00",
+    "FechaVencimiento": "2026-12-28T00:00:00",
+    "Pagada": false
+  },
+  {
+    "Id": "FAC-0019",
+    "UsuarioId": "USR-19",
+    "Monto": 20000,
+    "FechaEmision": "2026-12-10T00:00:00-06:00",
+    "FechaVencimiento": "2026-12-28T00:00:00",
+    "Pagada": false
+  },
+  {
+    "Id": "FAC-0020",
+    "UsuarioId": "USR-20",
+    "Monto": 20000,
+    "FechaEmision": "2026-12-10T00:00:00-06:00",
+    "FechaVencimiento": "2026-12-28T00:00:00",
+    "Pagada": false
+  },
+  {
+    "Id": "FAC-0021",
+    "UsuarioId": "USR-21",
+    "Monto": 20000,
+    "FechaEmision": "2026-12-10T00:00:00-06:00",
+    "FechaVencimiento": "2026-12-28T00:00:00",
+    "Pagada": false
+  },
+  {
+    "Id": "FAC-0022",
+    "UsuarioId": "USR-22",
+    "Monto": 20000,
+    "FechaEmision": "2026-12-10T00:00:00-06:00",
+    "FechaVencimiento": "2026-12-28T00:00:00",
+    "Pagada": false
+  },
+  {
+    "Id": "FAC-0023",
+    "UsuarioId": "USR-23",
+    "Monto": 20000,
+    "FechaEmision": "2026-12-10T00:00:00-06:00",
+    "FechaVencimiento": "2026-12-28T00:00:00",
+    "Pagada": false
+  },
+  {
+    "Id": "FAC-0024",
+    "UsuarioId": "USR-24",
+    "Monto": 20000,
+    "FechaEmision": "2026-12-10T00:00:00-06:00",
+    "FechaVencimiento": "2026-12-28T00:00:00",
+    "Pagada": false
+  },
+  {
+    "Id": "FAC-0025",
+    "UsuarioId": "USR-25",
+    "Monto": 20000,
+    "FechaEmision": "2026-12-10T00:00:00-06:00",
+    "FechaVencimiento": "2026-12-28T00:00:00",
+    "Pagada": false
+  },
+  {
+    "Id": "FAC-0026",
+    "UsuarioId": "USR-26",
+    "Monto": 20000,
+    "FechaEmision": "2026-12-10T00:00:00-06:00",
+    "FechaVencimiento": "2026-12-28T00:00:00",
+    "Pagada": false
+  },
+  {
+    "Id": "FAC-0027",
+    "UsuarioId": "USR-27",
+    "Monto": 20000,
+    "FechaEmision": "2026-12-10T00:00:00-06:00",
+    "FechaVencimiento": "2026-12-28T00:00:00",
+    "Pagada": false
+  },
+  {
+    "Id": "FAC-0028",
+    "UsuarioId": "USR-28",
+    "Monto": 20000,
+    "FechaEmision": "2026-12-10T00:00:00-06:00",
+    "FechaVencimiento": "2026-12-28T00:00:00",
+    "Pagada": false
+  },
+  {
+    "Id": "FAC-0029",
+    "UsuarioId": "USR-29",
+    "Monto": 20000,
+    "FechaEmision": "2026-12-10T00:00:00-06:00",
+    "FechaVencimiento": "2026-12-28T00:00:00",
+    "Pagada": false
+  },
+  {
+    "Id": "FAC-0030",
+    "UsuarioId": "USR-30",
+    "Monto": 20000,
+    "FechaEmision": "2026-12-10T00:00:00-06:00",
+    "FechaVencimiento": "2026-12-28T00:00:00",
+    "Pagada": false
+  },
+  {
+    "Id": "FAC-0031",
+    "UsuarioId": "USR-31",
+    "Monto": 20000,
+    "FechaEmision": "2026-12-10T00:00:00-06:00",
+    "FechaVencimiento": "2026-12-28T00:00:00",
+    "Pagada": false
+  },
+  {
+    "Id": "FAC-0032",
+    "UsuarioId": "USR-32",
+    "Monto": 20000,
+    "FechaEmision": "2026-12-10T00:00:00-06:00",
+    "FechaVencimiento": "2026-12-28T00:00:00",
+    "Pagada": false
+  },
+  {
+    "Id": "FAC-0033",
+    "UsuarioId": "USR-33",
+    "Monto": 20000,
+    "FechaEmision": "2026-12-10T00:00:00-06:00",
+    "FechaVencimiento": "2026-12-28T00:00:00",
+    "Pagada": false
+  },
+  {
+    "Id": "FAC-0034",
+    "UsuarioId": "USR-34",
+    "Monto": 20000,
+    "FechaEmision": "2026-12-10T00:00:00-06:00",
+    "FechaVencimiento": "2026-12-28T00:00:00",
+    "Pagada": false
+  },
+  {
+    "Id": "FAC-0035",
+    "UsuarioId": "USR-35",
+    "Monto": 20000,
+    "FechaEmision": "2026-12-10T00:00:00-06:00",
+    "FechaVencimiento": "2026-12-28T00:00:00",
+    "Pagada": false
+  },
+  {
+    "Id": "FAC-0036",
+    "UsuarioId": "USR-36",
+    "Monto": 20000,
+    "FechaEmision": "2026-12-10T00:00:00-06:00",
+    "FechaVencimiento": "2026-12-28T00:00:00",
+    "Pagada": false
+  },
+  {
+    "Id": "FAC-0037",
+    "UsuarioId": "USR-37",
+    "Monto": 20000,
+    "FechaEmision": "2026-12-10T00:00:00-06:00",
+    "FechaVencimiento": "2026-12-28T00:00:00",
+    "Pagada": false
+  },
+  {
+    "Id": "FAC-0038",
+    "UsuarioId": "USR-38",
+    "Monto": 20000,
+    "FechaEmision": "2026-12-10T00:00:00-06:00",
+    "FechaVencimiento": "2026-12-28T00:00:00",
+    "Pagada": false
+  },
+  {
+    "Id": "FAC-0039",
+    "UsuarioId": "USR-39",
+    "Monto": 20000,
+    "FechaEmision": "2026-12-10T00:00:00-06:00",
+    "FechaVencimiento": "2026-12-28T00:00:00",
+    "Pagada": false
+  },
+  {
+    "Id": "FAC-0040",
+    "UsuarioId": "USR-40",
+    "Monto": 20000,
+    "FechaEmision": "2026-12-10T00:00:00-06:00",
+    "FechaVencimiento": "2026-12-28T00:00:00",
+    "Pagada": false
+  },
+  {
+    "Id": "FAC-0041",
+    "UsuarioId": "USR-41",
+    "Monto": 20000,
+    "FechaEmision": "2026-12-10T00:00:00-06:00",
+    "FechaVencimiento": "2026-12-28T00:00:00",
+    "Pagada": false
+  },
+  {
+    "Id": "FAC-0042",
+    "UsuarioId": "USR-44",
+    "Monto": 20000,
+    "FechaEmision": "2026-12-10T00:00:00-06:00",
+    "FechaVencimiento": "2026-12-28T00:00:00",
+    "Pagada": false
+  },
+  {
+    "Id": "FAC-0043",
+    "UsuarioId": "USR-45",
+    "Monto": 20000,
+    "FechaEmision": "2026-12-10T00:00:00-06:00",
+    "FechaVencimiento": "2026-12-28T00:00:00",
+    "Pagada": true
+  }
+]

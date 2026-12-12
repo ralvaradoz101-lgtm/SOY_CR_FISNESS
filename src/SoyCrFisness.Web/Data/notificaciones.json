@@ -1,0 +1,702 @@
+[
+  {
+    "Id": "NOT-01",
+    "DestinatarioId": "USR-01",
+    "Mensaje": "\u00A1Contin\u00FAa entrenando! Vas por buen camino.",
+    "Fecha": "2026-11-21T18:05:17.2854628-06:00",
+    "EsAlertaNegativa": false
+  },
+  {
+    "Id": "NOT-02",
+    "DestinatarioId": "USR-02",
+    "Mensaje": "\u00A1Contin\u00FAa entrenando! Vas por buen camino.",
+    "Fecha": "2026-11-20T18:05:17.2855067-06:00",
+    "EsAlertaNegativa": false
+  },
+  {
+    "Id": "NOT-03",
+    "DestinatarioId": "USR-03",
+    "Mensaje": "Alerta: llevas pocas visitas esta semana.",
+    "Fecha": "2026-11-19T18:05:17.2855072-06:00",
+    "EsAlertaNegativa": true
+  },
+  {
+    "Id": "NOT-04",
+    "DestinatarioId": "USR-04",
+    "Mensaje": "\u00A1Contin\u00FAa entrenando! Vas por buen camino.",
+    "Fecha": "2026-11-18T18:05:17.2855076-06:00",
+    "EsAlertaNegativa": false
+  },
+  {
+    "Id": "NOT-05",
+    "DestinatarioId": "USR-05",
+    "Mensaje": "\u00A1Contin\u00FAa entrenando! Vas por buen camino.",
+    "Fecha": "2026-11-17T18:05:17.285508-06:00",
+    "EsAlertaNegativa": false
+  },
+  {
+    "Id": "NOT-06",
+    "DestinatarioId": "USR-06",
+    "Mensaje": "Alerta: llevas pocas visitas esta semana.",
+    "Fecha": "2026-11-16T18:05:17.2855128-06:00",
+    "EsAlertaNegativa": true
+  },
+  {
+    "Id": "NOT-07",
+    "DestinatarioId": "USR-07",
+    "Mensaje": "\u00A1Contin\u00FAa entrenando! Vas por buen camino.",
+    "Fecha": "2026-11-15T18:05:17.2855131-06:00",
+    "EsAlertaNegativa": false
+  },
+  {
+    "Id": "NOT-08",
+    "DestinatarioId": "USR-08",
+    "Mensaje": "\u00A1Contin\u00FAa entrenando! Vas por buen camino.",
+    "Fecha": "2026-11-14T18:05:17.2855133-06:00",
+    "EsAlertaNegativa": false
+  },
+  {
+    "Id": "NOT-09",
+    "DestinatarioId": "USR-09",
+    "Mensaje": "Alerta: llevas pocas visitas esta semana.",
+    "Fecha": "2026-11-13T18:05:17.2855135-06:00",
+    "EsAlertaNegativa": true
+  },
+  {
+    "Id": "NOT-10",
+    "DestinatarioId": "USR-10",
+    "Mensaje": "\u00A1Contin\u00FAa entrenando! Vas por buen camino.",
+    "Fecha": "2026-11-12T18:05:17.285514-06:00",
+    "EsAlertaNegativa": false
+  },
+  {
+    "Id": "NOT-11",
+    "DestinatarioId": "USR-11",
+    "Mensaje": "\u00A1Contin\u00FAa entrenando! Vas por buen camino.",
+    "Fecha": "2026-11-11T18:05:17.2855143-06:00",
+    "EsAlertaNegativa": false
+  },
+  {
+    "Id": "NOT-12",
+    "DestinatarioId": "USR-12",
+    "Mensaje": "Alerta: llevas pocas visitas esta semana.",
+    "Fecha": "2026-11-10T18:05:17.2855145-06:00",
+    "EsAlertaNegativa": true
+  },
+  {
+    "Id": "NOT-13",
+    "DestinatarioId": "USR-13",
+    "Mensaje": "\u00A1Contin\u00FAa entrenando! Vas por buen camino.",
+    "Fecha": "2026-11-09T18:05:17.2855147-06:00",
+    "EsAlertaNegativa": false
+  },
+  {
+    "Id": "NOT-14",
+    "DestinatarioId": "USR-14",
+    "Mensaje": "\u00A1Contin\u00FAa entrenando! Vas por buen camino.",
+    "Fecha": "2026-11-08T18:05:17.2855149-06:00",
+    "EsAlertaNegativa": false
+  },
+  {
+    "Id": "NOT-15",
+    "DestinatarioId": "USR-15",
+    "Mensaje": "Alerta: llevas pocas visitas esta semana.",
+    "Fecha": "2026-11-07T18:05:17.2855151-06:00",
+    "EsAlertaNegativa": true
+  },
+  {
+    "Id": "NOT-16",
+    "DestinatarioId": "USR-16",
+    "Mensaje": "\u00A1Contin\u00FAa entrenando! Vas por buen camino.",
+    "Fecha": "2026-11-06T18:05:17.2855153-06:00",
+    "EsAlertaNegativa": false
+  },
+  {
+    "Id": "NOT-17",
+    "DestinatarioId": "USR-17",
+    "Mensaje": "\u00A1Contin\u00FAa entrenando! Vas por buen camino.",
+    "Fecha": "2026-11-05T18:05:17.2855155-06:00",
+    "EsAlertaNegativa": false
+  },
+  {
+    "Id": "NOT-18",
+    "DestinatarioId": "USR-18",
+    "Mensaje": "Alerta: llevas pocas visitas esta semana.",
+    "Fecha": "2026-11-04T18:05:17.2855158-06:00",
+    "EsAlertaNegativa": true
+  },
+  {
+    "Id": "NOT-19",
+    "DestinatarioId": "USR-19",
+    "Mensaje": "\u00A1Contin\u00FAa entrenando! Vas por buen camino.",
+    "Fecha": "2026-11-03T18:05:17.285516-06:00",
+    "EsAlertaNegativa": false
+  },
+  {
+    "Id": "NOT-20",
+    "DestinatarioId": "USR-20",
+    "Mensaje": "\u00A1Contin\u00FAa entrenando! Vas por buen camino.",
+    "Fecha": "2026-11-02T18:05:17.2855162-06:00",
+    "EsAlertaNegativa": false
+  },
+  {
+    "Id": "NOT-21",
+    "DestinatarioId": "USR-21",
+    "Mensaje": "Alerta: llevas pocas visitas esta semana.",
+    "Fecha": "2026-11-01T18:05:17.2855164-06:00",
+    "EsAlertaNegativa": true
+  },
+  {
+    "Id": "NOT-22",
+    "DestinatarioId": "USR-22",
+    "Mensaje": "\u00A1Contin\u00FAa entrenando! Vas por buen camino.",
+    "Fecha": "2026-10-31T18:05:17.2855166-06:00",
+    "EsAlertaNegativa": false
+  },
+  {
+    "Id": "NOT-23",
+    "DestinatarioId": "USR-23",
+    "Mensaje": "\u00A1Contin\u00FAa entrenando! Vas por buen camino.",
+    "Fecha": "2026-10-30T18:05:17.2855168-06:00",
+    "EsAlertaNegativa": false
+  },
+  {
+    "Id": "NOT-24",
+    "DestinatarioId": "USR-24",
+    "Mensaje": "Alerta: llevas pocas visitas esta semana.",
+    "Fecha": "2026-10-29T18:05:17.285517-06:00",
+    "EsAlertaNegativa": true
+  },
+  {
+    "Id": "NOT-25",
+    "DestinatarioId": "USR-25",
+    "Mensaje": "\u00A1Contin\u00FAa entrenando! Vas por buen camino.",
+    "Fecha": "2026-10-28T18:05:17.2855172-06:00",
+    "EsAlertaNegativa": false
+  },
+  {
+    "Id": "NOT-26",
+    "DestinatarioId": "USR-26",
+    "Mensaje": "\u00A1Contin\u00FAa entrenando! Vas por buen camino.",
+    "Fecha": "2026-10-27T18:05:17.2855174-06:00",
+    "EsAlertaNegativa": false
+  },
+  {
+    "Id": "NOT-27",
+    "DestinatarioId": "USR-27",
+    "Mensaje": "Alerta: llevas pocas visitas esta semana.",
+    "Fecha": "2026-10-26T18:05:17.2855176-06:00",
+    "EsAlertaNegativa": true
+  },
+  {
+    "Id": "NOT-28",
+    "DestinatarioId": "USR-28",
+    "Mensaje": "\u00A1Contin\u00FAa entrenando! Vas por buen camino.",
+    "Fecha": "2026-10-25T18:05:17.2855178-06:00",
+    "EsAlertaNegativa": false
+  },
+  {
+    "Id": "NOT-29",
+    "DestinatarioId": "USR-29",
+    "Mensaje": "\u00A1Contin\u00FAa entrenando! Vas por buen camino.",
+    "Fecha": "2026-10-24T18:05:17.285518-06:00",
+    "EsAlertaNegativa": false
+  },
+  {
+    "Id": "NOT-30",
+    "DestinatarioId": "USR-30",
+    "Mensaje": "Alerta: llevas pocas visitas esta semana.",
+    "Fecha": "2026-10-23T18:05:17.2855182-06:00",
+    "EsAlertaNegativa": true
+  },
+  {
+    "Id": "NOT-31",
+    "DestinatarioId": "USR-31",
+    "Mensaje": "\u00A1Contin\u00FAa entrenando! Vas por buen camino.",
+    "Fecha": "2026-10-22T18:05:17.2855184-06:00",
+    "EsAlertaNegativa": false
+  },
+  {
+    "Id": "NOT-32",
+    "DestinatarioId": "USR-32",
+    "Mensaje": "\u00A1Contin\u00FAa entrenando! Vas por buen camino.",
+    "Fecha": "2026-10-21T18:05:17.2855186-06:00",
+    "EsAlertaNegativa": false
+  },
+  {
+    "Id": "NOT-33",
+    "DestinatarioId": "USR-33",
+    "Mensaje": "Alerta: llevas pocas visitas esta semana.",
+    "Fecha": "2026-10-20T18:05:17.2855187-06:00",
+    "EsAlertaNegativa": true
+  },
+  {
+    "Id": "NOT-34",
+    "DestinatarioId": "USR-34",
+    "Mensaje": "\u00A1Contin\u00FAa entrenando! Vas por buen camino.",
+    "Fecha": "2026-10-19T18:05:17.285519-06:00",
+    "EsAlertaNegativa": false
+  },
+  {
+    "Id": "NOT-35",
+    "DestinatarioId": "USR-35",
+    "Mensaje": "\u00A1Contin\u00FAa entrenando! Vas por buen camino.",
+    "Fecha": "2026-10-18T18:05:17.2855192-06:00",
+    "EsAlertaNegativa": false
+  },
+  {
+    "Id": "NOT-36",
+    "DestinatarioId": "USR-36",
+    "Mensaje": "Alerta: llevas pocas visitas esta semana.",
+    "Fecha": "2026-10-17T18:05:17.2855194-06:00",
+    "EsAlertaNegativa": true
+  },
+  {
+    "Id": "NOT-37",
+    "DestinatarioId": "USR-37",
+    "Mensaje": "\u00A1Contin\u00FAa entrenando! Vas por buen camino.",
+    "Fecha": "2026-10-16T18:05:17.2855196-06:00",
+    "EsAlertaNegativa": false
+  },
+  {
+    "Id": "NOT-38",
+    "DestinatarioId": "USR-38",
+    "Mensaje": "\u00A1Contin\u00FAa entrenando! Vas por buen camino.",
+    "Fecha": "2026-10-15T18:05:17.2855198-06:00",
+    "EsAlertaNegativa": false
+  },
+  {
+    "Id": "NOT-39",
+    "DestinatarioId": "USR-39",
+    "Mensaje": "Alerta: llevas pocas visitas esta semana.",
+    "Fecha": "2026-10-14T18:05:17.28552-06:00",
+    "EsAlertaNegativa": true
+  },
+  {
+    "Id": "NOT-40",
+    "DestinatarioId": "USR-40",
+    "Mensaje": "\u00A1Contin\u00FAa entrenando! Vas por buen camino.",
+    "Fecha": "2026-10-13T18:05:17.2855202-06:00",
+    "EsAlertaNegativa": false
+  },
+  {
+    "Id": "NOT-41",
+    "DestinatarioId": "ENT-01",
+    "Mensaje": "Revisa el seguimiento de tus usuarios asignados.",
+    "Fecha": "2026-11-22T17:05:17.2855205-06:00",
+    "EsAlertaNegativa": false
+  },
+  {
+    "Id": "NOT-42",
+    "DestinatarioId": "ENT-02",
+    "Mensaje": "Revisa el seguimiento de tus usuarios asignados.",
+    "Fecha": "2026-11-22T16:05:17.2855251-06:00",
+    "EsAlertaNegativa": false
+  },
+  {
+    "Id": "NOT-43",
+    "DestinatarioId": "ENT-03",
+    "Mensaje": "Revisa el seguimiento de tus usuarios asignados.",
+    "Fecha": "2026-11-22T15:05:17.2855253-06:00",
+    "EsAlertaNegativa": false
+  },
+  {
+    "Id": "NOT-44",
+    "DestinatarioId": "ENT-04",
+    "Mensaje": "Revisa el seguimiento de tus usuarios asignados.",
+    "Fecha": "2026-11-22T14:05:17.2855255-06:00",
+    "EsAlertaNegativa": false
+  },
+  {
+    "Id": "NOT-45",
+    "DestinatarioId": "ENT-05",
+    "Mensaje": "Revisa el seguimiento de tus usuarios asignados.",
+    "Fecha": "2026-11-22T13:05:17.2855257-06:00",
+    "EsAlertaNegativa": false
+  },
+  {
+    "Id": "NOT-46",
+    "DestinatarioId": "USR-01",
+    "Mensaje": "\u00A1Nuevo logro! Racha Rojinegra - Complet\u00F3 3 asistencias registradas",
+    "Fecha": "2026-11-23T11:08:52.685281-06:00",
+    "EsAlertaNegativa": false
+  },
+  {
+    "Id": "NOT-47",
+    "DestinatarioId": "USR-01",
+    "Mensaje": "Se te asign\u00F3 la rutina \u0027Fuerza Explosiva\u0027 hasta el 08/12/2026.",
+    "Fecha": "2026-11-23T11:13:59.8950469-06:00",
+    "EsAlertaNegativa": false
+  },
+  {
+    "Id": "NOT-48",
+    "DestinatarioId": "USR-01",
+    "Mensaje": "Se te asign\u00F3 la rutina \u0027Piernas\u0027 hasta el 08/12/2026.",
+    "Fecha": "2026-11-23T17:41:35.3214827-06:00",
+    "EsAlertaNegativa": false
+  },
+  {
+    "Id": "NOT-49",
+    "DestinatarioId": "USR-01",
+    "Mensaje": "Alerta de verg\u00FCenza: Prueba  final - Validacion del sistema",
+    "Fecha": "2026-11-23T17:52:14.9440595-06:00",
+    "EsAlertaNegativa": true
+  },
+  {
+    "Id": "NOT-50",
+    "DestinatarioId": "USR-01",
+    "Mensaje": "Se te asign\u00F3 la rutina \u0027Piernita\u0027 hasta el 10/12/2026.",
+    "Fecha": "2026-11-25T19:07:08.7572309-06:00",
+    "EsAlertaNegativa": false
+  },
+  {
+    "Id": "NOT-51",
+    "DestinatarioId": "USR-01",
+    "Mensaje": "\u00A1Nuevo logro! Champions - Evaluaci\u00F3n del entrenador",
+    "Fecha": "2026-11-25T19:07:11.8765989-06:00",
+    "EsAlertaNegativa": false
+  },
+  {
+    "Id": "NOT-52",
+    "DestinatarioId": "USR-41",
+    "Mensaje": "Alerta de verg\u00FCenza: Novato - Iniciado",
+    "Fecha": "2026-11-25T19:45:03.2824258-06:00",
+    "EsAlertaNegativa": true
+  },
+  {
+    "Id": "NOT-53",
+    "DestinatarioId": "USR-41",
+    "Mensaje": "Se te asign\u00F3 la rutina \u0027SuperFuerte\u0027 hasta el 10/12/2026.",
+    "Fecha": "2026-11-25T19:45:05.600469-06:00",
+    "EsAlertaNegativa": false
+  },
+  {
+    "Id": "NOT-54",
+    "DestinatarioId": "USR-01",
+    "Mensaje": "\u00A1Nuevo logro! Novato - Eres Nuevo",
+    "Fecha": "2026-11-26T00:22:50.8066681-06:00",
+    "EsAlertaNegativa": false
+  },
+  {
+    "Id": "NOT-55",
+    "DestinatarioId": "USR-01",
+    "Mensaje": "Se te asign\u00F3 la rutina \u0027Pierna\u0027 hasta el 11/12/2026.",
+    "Fecha": "2026-11-26T00:22:55.7065313-06:00",
+    "EsAlertaNegativa": false
+  },
+  {
+    "Id": "NOT-551",
+    "DestinatarioId": "USR-01",
+    "Mensaje": "Se te asign\u00F3 la rutina \u0027hombros\u0027 hasta el 21/12/2026.",
+    "Fecha": "2026-12-06T16:04:18.3156963-06:00",
+    "EsAlertaNegativa": false
+  },
+  {
+    "Id": "NOT-5511",
+    "DestinatarioId": "USR-01",
+    "Mensaje": "Se te asign\u00F3 la rutina \u0027Hombros Plus\u0027 hasta el 21/12/2026.",
+    "Fecha": "2026-12-06T16:06:24.7787346-06:00",
+    "EsAlertaNegativa": false
+  },
+  {
+    "Id": "NOT-5512",
+    "DestinatarioId": "USR-01",
+    "Mensaje": "Se te asign\u00F3 la rutina \u0027Hombros de Acero\u0027 hasta el 21/12/2026.",
+    "Fecha": "2026-12-06T16:14:06.5540418-06:00",
+    "EsAlertaNegativa": false
+  },
+  {
+    "Id": "PAGO-FAC-0001",
+    "DestinatarioId": "USR-01",
+    "Mensaje": "Recuerde pagar su mensualidad de \u20A120,000 antes del 28/12/2026.",
+    "Fecha": "2026-12-10T00:00:00-06:00",
+    "EsAlertaNegativa": true
+  },
+  {
+    "Id": "PAGO-FAC-0002",
+    "DestinatarioId": "USR-02",
+    "Mensaje": "Recuerde pagar su mensualidad de \u20A120,000 antes del 28/12/2026.",
+    "Fecha": "2026-12-10T00:00:00-06:00",
+    "EsAlertaNegativa": true
+  },
+  {
+    "Id": "PAGO-FAC-0003",
+    "DestinatarioId": "USR-03",
+    "Mensaje": "Recuerde pagar su mensualidad de \u20A120,000 antes del 28/12/2026.",
+    "Fecha": "2026-12-10T00:00:00-06:00",
+    "EsAlertaNegativa": true
+  },
+  {
+    "Id": "PAGO-FAC-0004",
+    "DestinatarioId": "USR-04",
+    "Mensaje": "Recuerde pagar su mensualidad de \u20A120,000 antes del 28/12/2026.",
+    "Fecha": "2026-12-10T00:00:00-06:00",
+    "EsAlertaNegativa": true
+  },
+  {
+    "Id": "PAGO-FAC-0005",
+    "DestinatarioId": "USR-05",
+    "Mensaje": "Recuerde pagar su mensualidad de \u20A120,000 antes del 28/12/2026.",
+    "Fecha": "2026-12-10T00:00:00-06:00",
+    "EsAlertaNegativa": true
+  },
+  {
+    "Id": "PAGO-FAC-0006",
+    "DestinatarioId": "USR-06",
+    "Mensaje": "Recuerde pagar su mensualidad de \u20A120,000 antes del 28/12/2026.",
+    "Fecha": "2026-12-10T00:00:00-06:00",
+    "EsAlertaNegativa": true
+  },
+  {
+    "Id": "PAGO-FAC-0007",
+    "DestinatarioId": "USR-07",
+    "Mensaje": "Recuerde pagar su mensualidad de \u20A120,000 antes del 28/12/2026.",
+    "Fecha": "2026-12-10T00:00:00-06:00",
+    "EsAlertaNegativa": true
+  },
+  {
+    "Id": "PAGO-FAC-0008",
+    "DestinatarioId": "USR-08",
+    "Mensaje": "Recuerde pagar su mensualidad de \u20A120,000 antes del 28/12/2026.",
+    "Fecha": "2026-12-10T00:00:00-06:00",
+    "EsAlertaNegativa": true
+  },
+  {
+    "Id": "PAGO-FAC-0009",
+    "DestinatarioId": "USR-09",
+    "Mensaje": "Recuerde pagar su mensualidad de \u20A120,000 antes del 28/12/2026.",
+    "Fecha": "2026-12-10T00:00:00-06:00",
+    "EsAlertaNegativa": true
+  },
+  {
+    "Id": "PAGO-FAC-0010",
+    "DestinatarioId": "USR-10",
+    "Mensaje": "Recuerde pagar su mensualidad de \u20A120,000 antes del 28/12/2026.",
+    "Fecha": "2026-12-10T00:00:00-06:00",
+    "EsAlertaNegativa": true
+  },
+  {
+    "Id": "PAGO-FAC-0011",
+    "DestinatarioId": "USR-11",
+    "Mensaje": "Recuerde pagar su mensualidad de \u20A120,000 antes del 28/12/2026.",
+    "Fecha": "2026-12-10T00:00:00-06:00",
+    "EsAlertaNegativa": true
+  },
+  {
+    "Id": "PAGO-FAC-0012",
+    "DestinatarioId": "USR-12",
+    "Mensaje": "Recuerde pagar su mensualidad de \u20A120,000 antes del 28/12/2026.",
+    "Fecha": "2026-12-10T00:00:00-06:00",
+    "EsAlertaNegativa": true
+  },
+  {
+    "Id": "PAGO-FAC-0013",
+    "DestinatarioId": "USR-13",
+    "Mensaje": "Recuerde pagar su mensualidad de \u20A120,000 antes del 28/12/2026.",
+    "Fecha": "2026-12-10T00:00:00-06:00",
+    "EsAlertaNegativa": true
+  },
+  {
+    "Id": "PAGO-FAC-0014",
+    "DestinatarioId": "USR-14",
+    "Mensaje": "Recuerde pagar su mensualidad de \u20A120,000 antes del 28/12/2026.",
+    "Fecha": "2026-12-10T00:00:00-06:00",
+    "EsAlertaNegativa": true
+  },
+  {
+    "Id": "PAGO-FAC-0015",
+    "DestinatarioId": "USR-15",
+    "Mensaje": "Recuerde pagar su mensualidad de \u20A120,000 antes del 28/12/2026.",
+    "Fecha": "2026-12-10T00:00:00-06:00",
+    "EsAlertaNegativa": true
+  },
+  {
+    "Id": "PAGO-FAC-0016",
+    "DestinatarioId": "USR-16",
+    "Mensaje": "Recuerde pagar su mensualidad de \u20A120,000 antes del 28/12/2026.",
+    "Fecha": "2026-12-10T00:00:00-06:00",
+    "EsAlertaNegativa": true
+  },
+  {
+    "Id": "PAGO-FAC-0017",
+    "DestinatarioId": "USR-17",
+    "Mensaje": "Recuerde pagar su mensualidad de \u20A120,000 antes del 28/12/2026.",
+    "Fecha": "2026-12-10T00:00:00-06:00",
+    "EsAlertaNegativa": true
+  },
+  {
+    "Id": "PAGO-FAC-0018",
+    "DestinatarioId": "USR-18",
+    "Mensaje": "Recuerde pagar su mensualidad de \u20A120,000 antes del 28/12/2026.",
+    "Fecha": "2026-12-10T00:00:00-06:00",
+    "EsAlertaNegativa": true
+  },
+  {
+    "Id": "PAGO-FAC-0019",
+    "DestinatarioId": "USR-19",
+    "Mensaje": "Recuerde pagar su mensualidad de \u20A120,000 antes del 28/12/2026.",
+    "Fecha": "2026-12-10T00:00:00-06:00",
+    "EsAlertaNegativa": true
+  },
+  {
+    "Id": "PAGO-FAC-0020",
+    "DestinatarioId": "USR-20",
+    "Mensaje": "Recuerde pagar su mensualidad de \u20A120,000 antes del 28/12/2026.",
+    "Fecha": "2026-12-10T00:00:00-06:00",
+    "EsAlertaNegativa": true
+  },
+  {
+    "Id": "PAGO-FAC-0021",
+    "DestinatarioId": "USR-21",
+    "Mensaje": "Recuerde pagar su mensualidad de \u20A120,000 antes del 28/12/2026.",
+    "Fecha": "2026-12-10T00:00:00-06:00",
+    "EsAlertaNegativa": true
+  },
+  {
+    "Id": "PAGO-FAC-0022",
+    "DestinatarioId": "USR-22",
+    "Mensaje": "Recuerde pagar su mensualidad de \u20A120,000 antes del 28/12/2026.",
+    "Fecha": "2026-12-10T00:00:00-06:00",
+    "EsAlertaNegativa": true
+  },
+  {
+    "Id": "PAGO-FAC-0023",
+    "DestinatarioId": "USR-23",
+    "Mensaje": "Recuerde pagar su mensualidad de \u20A120,000 antes del 28/12/2026.",
+    "Fecha": "2026-12-10T00:00:00-06:00",
+    "EsAlertaNegativa": true
+  },
+  {
+    "Id": "PAGO-FAC-0024",
+    "DestinatarioId": "USR-24",
+    "Mensaje": "Recuerde pagar su mensualidad de \u20A120,000 antes del 28/12/2026.",
+    "Fecha": "2026-12-10T00:00:00-06:00",
+    "EsAlertaNegativa": true
+  },
+  {
+    "Id": "PAGO-FAC-0025",
+    "DestinatarioId": "USR-25",
+    "Mensaje": "Recuerde pagar su mensualidad de \u20A120,000 antes del 28/12/2026.",
+    "Fecha": "2026-12-10T00:00:00-06:00",
+    "EsAlertaNegativa": true
+  },
+  {
+    "Id": "PAGO-FAC-0026",
+    "DestinatarioId": "USR-26",
+    "Mensaje": "Recuerde pagar su mensualidad de \u20A120,000 antes del 28/12/2026.",
+    "Fecha": "2026-12-10T00:00:00-06:00",
+    "EsAlertaNegativa": true
+  },
+  {
+    "Id": "PAGO-FAC-0027",
+    "DestinatarioId": "USR-27",
+    "Mensaje": "Recuerde pagar su mensualidad de \u20A120,000 antes del 28/12/2026.",
+    "Fecha": "2026-12-10T00:00:00-06:00",
+    "EsAlertaNegativa": true
+  },
+  {
+    "Id": "PAGO-FAC-0028",
+    "DestinatarioId": "USR-28",
+    "Mensaje": "Recuerde pagar su mensualidad de \u20A120,000 antes del 28/12/2026.",
+    "Fecha": "2026-12-10T00:00:00-06:00",
+    "EsAlertaNegativa": true
+  },
+  {
+    "Id": "PAGO-FAC-0029",
+    "DestinatarioId": "USR-29",
+    "Mensaje": "Recuerde pagar su mensualidad de \u20A120,000 antes del 28/12/2026.",
+    "Fecha": "2026-12-10T00:00:00-06:00",
+    "EsAlertaNegativa": true
+  },
+  {
+    "Id": "PAGO-FAC-0030",
+    "DestinatarioId": "USR-30",
+    "Mensaje": "Recuerde pagar su mensualidad de \u20A120,000 antes del 28/12/2026.",
+    "Fecha": "2026-12-10T00:00:00-06:00",
+    "EsAlertaNegativa": true
+  },
+  {
+    "Id": "PAGO-FAC-0031",
+    "DestinatarioId": "USR-31",
+    "Mensaje": "Recuerde pagar su mensualidad de \u20A120,000 antes del 28/12/2026.",
+    "Fecha": "2026-12-10T00:00:00-06:00",
+    "EsAlertaNegativa": true
+  },
+  {
+    "Id": "PAGO-FAC-0032",
+    "DestinatarioId": "USR-32",
+    "Mensaje": "Recuerde pagar su mensualidad de \u20A120,000 antes del 28/12/2026.",
+    "Fecha": "2026-12-10T00:00:00-06:00",
+    "EsAlertaNegativa": true
+  },
+  {
+    "Id": "PAGO-FAC-0033",
+    "DestinatarioId": "USR-33",
+    "Mensaje": "Recuerde pagar su mensualidad de \u20A120,000 antes del 28/12/2026.",
+    "Fecha": "2026-12-10T00:00:00-06:00",
+    "EsAlertaNegativa": true
+  },
+  {
+    "Id": "PAGO-FAC-0034",
+    "DestinatarioId": "USR-34",
+    "Mensaje": "Recuerde pagar su mensualidad de \u20A120,000 antes del 28/12/2026.",
+    "Fecha": "2026-12-10T00:00:00-06:00",
+    "EsAlertaNegativa": true
+  },
+  {
+    "Id": "PAGO-FAC-0035",
+    "DestinatarioId": "USR-35",
+    "Mensaje": "Recuerde pagar su mensualidad de \u20A120,000 antes del 28/12/2026.",
+    "Fecha": "2026-12-10T00:00:00-06:00",
+    "EsAlertaNegativa": true
+  },
+  {
+    "Id": "PAGO-FAC-0036",
+    "DestinatarioId": "USR-36",
+    "Mensaje": "Recuerde pagar su mensualidad de \u20A120,000 antes del 28/12/2026.",
+    "Fecha": "2026-12-10T00:00:00-06:00",
+    "EsAlertaNegativa": true
+  },
+  {
+    "Id": "PAGO-FAC-0037",
+    "DestinatarioId": "USR-37",
+    "Mensaje": "Recuerde pagar su mensualidad de \u20A120,000 antes del 28/12/2026.",
+    "Fecha": "2026-12-10T00:00:00-06:00",
+    "EsAlertaNegativa": true
+  },
+  {
+    "Id": "PAGO-FAC-0038",
+    "DestinatarioId": "USR-38",
+    "Mensaje": "Recuerde pagar su mensualidad de \u20A120,000 antes del 28/12/2026.",
+    "Fecha": "2026-12-10T00:00:00-06:00",
+    "EsAlertaNegativa": true
+  },
+  {
+    "Id": "PAGO-FAC-0039",
+    "DestinatarioId": "USR-39",
+    "Mensaje": "Recuerde pagar su mensualidad de \u20A120,000 antes del 28/12/2026.",
+    "Fecha": "2026-12-10T00:00:00-06:00",
+    "EsAlertaNegativa": true
+  },
+  {
+    "Id": "PAGO-FAC-0040",
+    "DestinatarioId": "USR-40",
+    "Mensaje": "Recuerde pagar su mensualidad de \u20A120,000 antes del 28/12/2026.",
+    "Fecha": "2026-12-10T00:00:00-06:00",
+    "EsAlertaNegativa": true
+  },
+  {
+    "Id": "PAGO-FAC-0041",
+    "DestinatarioId": "USR-41",
+    "Mensaje": "Recuerde pagar su mensualidad de \u20A120,000 antes del 28/12/2026.",
+    "Fecha": "2026-12-10T00:00:00-06:00",
+    "EsAlertaNegativa": true
+  },
+  {
+    "Id": "PAGO-FAC-0042",
+    "DestinatarioId": "USR-44",
+    "Mensaje": "Recuerde pagar su mensualidad de \u20A120,000 antes del 28/12/2026.",
+    "Fecha": "2026-12-10T00:00:00-06:00",
+    "EsAlertaNegativa": true
+  }
+]
