@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <PendingCommit>
-  <CommitComment>Implementar pantalla de notificaciones en Blazor</CommitComment>
+  <CommitComment>Crear proyecto MSTest y primera prueba unitaria de IMC</CommitComment>
   <PinnedBranches />
   <PublishPrompt Enabled="True" />
   <ActiveAccountPrompt Enabled="True" />
