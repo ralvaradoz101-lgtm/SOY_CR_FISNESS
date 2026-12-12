@@ -1,9 +1,0 @@
-<?xml version="1.0" encoding="utf-8"?>
-<PendingCommit>
-  <CommitComment>test: agregar pruebas unitarias de registro de pagos</CommitComment>
-  <PinnedBranches />
-  <PublishPrompt Enabled="True" />
-  <ActiveAccountPrompt Enabled="True" />
-  <RepositorySorts />
-  <CreatePullRequest_DefaultTargetBranch />
-</PendingCommit>

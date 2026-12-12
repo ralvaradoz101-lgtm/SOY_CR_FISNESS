@@ -12,6 +12,8 @@ namespace SoyCrFisness.Tests
         private string carpetaPruebas = "";
         private GimnasioController gimnasio = null!;
         private JsonRepository<Factura> repoFacturas = null!;
+        private JsonRepository<Usuario> repoUsuarios = null!;
+        private JsonRepository<Notificacion> repoNotificaciones = null!;
 
         [TestInitialize]
         public void PrepararPrueba()
@@ -33,21 +35,23 @@ namespace SoyCrFisness.Tests
             var insignias = new JsonRepository<Insignia>(
                 Path.Combine(carpetaPruebas, "insignias.json"));
 
-            var notificaciones = new JsonRepository<Notificacion>(
-                Path.Combine(carpetaPruebas, "notificaciones.json"));
+           
 
             var mediciones = new JsonRepository<Medicion>(
                 Path.Combine(carpetaPruebas, "mediciones.json"));
 
-            var usuarios = new JsonRepository<Usuario>(
-                Path.Combine(carpetaPruebas, "usuarios.json"));
+            repoUsuarios = new JsonRepository<Usuario>(
+     Path.Combine(carpetaPruebas, "usuarios.json"));
+
+            repoNotificaciones = new JsonRepository<Notificacion>(
+                Path.Combine(carpetaPruebas, "notificaciones.json"));
 
             repoFacturas = new JsonRepository<Factura>(
                 Path.Combine(carpetaPruebas, "facturas.json"));
 
             gimnasio = new GimnasioController(
-                rutinas, asistencias, insignias,
-                notificaciones, mediciones, usuarios, repoFacturas);
+     rutinas, asistencias, insignias,
+     repoNotificaciones, mediciones, repoUsuarios, repoFacturas);
         }
 
         /// <summary>
@@ -96,6 +100,98 @@ namespace SoyCrFisness.Tests
 
             Assert.IsFalse(resultado);
         }
+
+
+        /// <summary>
+        /// Comprueba que se genera una factura para un usuario activo.
+        /// Resultado esperado: una factura pendiente de 20000 colones.
+        /// </summary>
+        [TestMethod]
+        public void GenerarFacturaUsuarioActivoTest()
+        {
+            repoUsuarios.GuardarTodos(new List<Usuario>
+            {
+                new Usuario { Id = "USR-01", Activo = true }
+            });
+
+            gimnasio.GenerarFacturas();
+
+            var facturas = repoFacturas.ObtenerTodos();
+
+            Assert.HasCount(1, facturas);
+            Assert.AreEqual("USR-01", facturas[0].UsuarioId);
+            Assert.AreEqual(20000m, facturas[0].Monto);
+            Assert.IsFalse(facturas[0].Pagada);
+        }
+
+        /// <summary>
+        /// Comprueba que no se generan facturas para usuarios inactivos.
+        /// Resultado esperado: ninguna factura.
+        /// </summary>
+        [TestMethod]
+        public void GenerarFacturaUsuarioInactivoTest()
+        {
+            repoUsuarios.GuardarTodos(new List<Usuario>
+            {
+                new Usuario { Id = "USR-02", Activo = false }
+            });
+
+            gimnasio.GenerarFacturas();
+
+            Assert.IsEmpty(repoFacturas.ObtenerTodos());
+        }
+
+        /// <summary>
+        /// Comprueba que no se duplica una factura del mismo mes.
+        /// Resultado esperado: solamente una factura.
+        /// </summary>
+        [TestMethod]
+        public void GenerarFacturaDuplicadaTest()
+        {
+            repoUsuarios.GuardarTodos(new List<Usuario>
+            {
+                new Usuario { Id = "USR-01", Activo = true }
+            });
+
+            gimnasio.GenerarFacturas();
+            gimnasio.GenerarFacturas();
+
+            Assert.HasCount(1, repoFacturas.ObtenerTodos());
+        }
+
+        /// <summary>
+        /// Comprueba que no se notifican facturas pagadas.
+        /// Resultado esperado: ninguna notificación.
+        /// </summary>
+        [TestMethod]
+        public void NoNotificarFacturaPagadaTest()
+        {
+            repoFacturas.GuardarTodos(new List<Factura>
+            {
+                new Factura
+                {
+                    Id = "FAC-001",
+                    UsuarioId = "USR-01",
+                    Pagada = true,
+                    FechaVencimiento = new DateTime(
+                        DateTime.Today.Year,
+                        DateTime.Today.Month,
+                        28)
+                }
+            });
+
+            gimnasio.NotificarPagosPendientes();
+
+            Assert.IsEmpty(repoNotificaciones.ObtenerTodos());
+        }
+
+
+
+
+
+
+
+
 
         [TestCleanup]
         public void LimpiarPrueba()
