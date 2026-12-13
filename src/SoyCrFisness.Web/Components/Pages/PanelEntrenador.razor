@@ -12,59 +12,62 @@
     padding: 60px 20px;
     font-family: Arial;">
 
-    <h1 style="color: darkorange;">SoyCrFisness</h1>
+    <h1 style="color: darkorange;">
+        SoyCrFisness
+    </h1>
 
     <h2>Panel del entrenador</h2>
 
     <p>Bienvenido al sistema del gimnasio.</p>
 
-    <h3 style="color: darkorange;">Menú principal</h3>
+    <div style="max-width: 550px;
+        margin: 35px auto;
+        background-color: #1B1B1B;
+        padding: 35px;
+        border: 1px solid #383838;
+        border-radius: 15px;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.7);">
 
-    <div style="display: flex;
-        justify-content: center;
-        flex-wrap: wrap;
-        gap: 15px;
-        margin-top: 30px;">
+        <h3 style="color: darkorange;">
+            Menú principal
+        </h3>
 
-        <button class="btn btn-warning"
-                @onclick="AbrirRutinas">
-            Rutinas
-        </button>
+        <div style="display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 15px;
+            margin-top: 30px;">
 
-        <button class="btn btn-warning"
-                @onclick="AbrirInsignias">
-            Insignias
-        </button>
+            <button class="btn btn-warning"
+                    @onclick="AbrirRutinas">
+                Rutinas
+            </button>
 
-        <button class="btn btn-warning"
-                @onclick="AbrirAsistencias">
-            Asistencias
-        </button>
+            <button class="btn btn-warning"
+                    @onclick="AbrirInsignias">
+                Insignias
+            </button>
 
+            <button class="btn btn-warning"
+                    @onclick="AbrirAsistencias">
+                Asistencias
+            </button>
+
+            <button class="btn btn-warning"
+                    @onclick="AbrirMediciones">
+                Mediciones físicas
+            </button>
+
+        </div>
     </div>
 
-    <hr style="margin-top: 40px;" />
-
-    <button @onclick="CerrarSesion"
-            style="background-color: darkorange;
-        color: black;
-        padding: 10px 30px;
-        border: none;
-        border-radius: 5px;">
+    <button class="btn btn-secondary"
+            @onclick="CerrarSesion">
         Cerrar sesión
     </button>
 
 </div>
 
 @code {
-    protected override void OnAfterRender(bool firstRender)
-    {
-        if (firstRender && Sesion.Rol != "Entrenador")
-        {
-            Navegacion.NavigateTo("/login");
-        }
-    }
-
     private void AbrirRutinas()
     {
         Navegacion.NavigateTo("/administrarrutinas");
@@ -80,10 +83,16 @@
         Navegacion.NavigateTo("/administrarasistencias");
     }
 
+    private void AbrirMediciones()
+    {
+        Navegacion.NavigateTo("/administrarmediciones");
+    }
+
     private void CerrarSesion()
     {
         Sesion.Rol = "";
         Sesion.UsuarioId = "";
+
         Navegacion.NavigateTo("/");
     }
 }

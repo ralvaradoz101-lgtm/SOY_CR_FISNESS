@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <PendingCommit>
-  <CommitComment>Unificar diseño de rutinas y asistencias con tarjetas centradas</CommitComment>
+  <CommitComment>Implementar registro y consulta de mediciones fisicas</CommitComment>
   <PinnedBranches />
   <PublishPrompt Enabled="True" />
   <ActiveAccountPrompt Enabled="True" />

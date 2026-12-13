@@ -1,0 +1,259 @@
+﻿@page "/administrarmediciones"
+@rendermode InteractiveServer
+@using SoyCrFisness.Web.Controllers
+@using SoyCrFisness.Web.Models
+@inject GimnasioController Gimnasio
+@inject SoyCrFisness.Web.Services.SesionUsuario Sesion
+
+<PageTitle>Administrar mediciones - SoyCrFisness</PageTitle>
+
+<div style="background-color: black;
+    color: white;
+    min-height: 100vh;
+    padding: 40px 20px;
+    font-family: Arial;">
+
+    <h1 style="color: darkorange; text-align: center;">
+        Administrar mediciones
+    </h1>
+
+    @if (Sesion.Rol == "Entrenador")
+    {
+        <!-- Tarjeta para registrar mediciones -->
+
+        <div style="max-width: 450px;
+            margin: 30px auto;
+            background-color: #1B1B1B;
+            padding: 30px;
+            border: 1px solid #383838;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.7);">
+
+            <h3 style="color: darkorange;">
+                Registrar medición
+            </h3>
+
+            <p>Usuario</p>
+
+            <select class="form-select" @bind="usuarioId">
+                <option value="">Seleccione un usuario</option>
+
+                @foreach (var usuario in usuarios)
+                {
+                    <option value="@usuario.Id">
+                        @usuario.NombreUsuario (@usuario.Id)
+                    </option>
+                }
+            </select>
+
+            <p style="margin-top: 15px;">Peso (kg)</p>
+
+            <input type="number"
+                   step="0.1"
+                   min="0"
+                   class="form-control"
+                   @bind="pesoKg" />
+
+            <p style="margin-top: 15px;">
+                Grasa corporal (%)
+            </p>
+
+            <input type="number"
+                   step="0.1"
+                   min="0"
+                   max="100"
+                   class="form-control"
+                   @bind="porcentajeGrasa" />
+
+            <p style="margin-top: 15px;">
+                Masa muscular (kg)
+            </p>
+
+            <input type="number"
+                   step="0.1"
+                   min="0"
+                   class="form-control"
+                   @bind="masaMuscularKg" />
+
+            <div style="margin-top: 25px;">
+                <button class="btn btn-warning"
+                        @onclick="Registrar">
+                    Registrar medición
+                </button>
+            </div>
+
+            @if (!string.IsNullOrEmpty(mensaje))
+            {
+                <p style="color: orange; margin-top: 20px;">
+                    @mensaje
+                </p>
+            }
+        </div>
+
+        <!-- Tarjeta para consultar mediciones -->
+
+        <div style="max-width: 900px;
+            margin: 30px auto;
+            background-color: #1B1B1B;
+            padding: 30px;
+            border: 1px solid #383838;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.7);">
+
+            <h3 style="color: darkorange;">
+                Historial de mediciones
+            </h3>
+
+            <p>Selecciona un usuario para consultar su progreso.</p>
+
+            <div style="max-width: 390px;">
+
+                <select class="form-select" @bind="usuarioConsulta">
+                    <option value="">Seleccione un usuario</option>
+
+                    @foreach (var usuario in usuarios)
+                    {
+                        <option value="@usuario.Id">
+                            @usuario.NombreUsuario (@usuario.Id)
+                        </option>
+                    }
+                </select>
+
+                <button class="btn btn-warning"
+                        style="margin-top: 20px;"
+                        @onclick="Consultar">
+                    Consultar mediciones
+                </button>
+            </div>
+
+            @if (mediciones.Count > 0)
+            {
+                <div class="table-responsive"
+                     style="margin-top: 25px;">
+
+                    <table class="table table-dark table-striped">
+                        <thead>
+                            <tr>
+                                <th>Fecha</th>
+                                <th>Peso (kg)</th>
+                                <th>Grasa (%)</th>
+                                <th>Masa muscular (kg)</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+                            @foreach (var medicion in mediciones)
+                            {
+                                <tr>
+                                    <td>
+                                        @medicion.FechaRegistro.ToString("dd/MM/yyyy HH:mm")
+                                    </td>
+                                    <td>@medicion.PesoKg</td>
+                                    <td>@medicion.PorcentajeGrasa</td>
+                                    <td>@medicion.MasaMuscularKg</td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            }
+            else if (consultaRealizada)
+            {
+                <p style="margin-top: 20px;">
+                    Este usuario no tiene mediciones registradas.
+                </p>
+            }
+        </div>
+
+        <div style="text-align: center; margin-top: 30px;">
+            <a href="/panelentrenador"
+               class="btn btn-secondary">
+                Volver al panel
+            </a>
+        </div>
+    }
+    else
+    {
+        <p style="text-align: center;">
+            Acceso no permitido.
+        </p>
+    }
+</div>
+
+@code {
+    private List<Usuario> usuarios = new();
+    private List<Medicion> mediciones = new();
+
+    private string usuarioId = "";
+    private string usuarioConsulta = "";
+    private string mensaje = "";
+
+    private double pesoKg = 0;
+    private double porcentajeGrasa = 0;
+    private double masaMuscularKg = 0;
+
+    private bool consultaRealizada = false;
+
+    protected override void OnInitialized()
+    {
+        if (Sesion.Rol == "Entrenador")
+        {
+            usuarios = Gimnasio.ObtenerUsuarios();
+        }
+    }
+
+    private void Registrar()
+    {
+        if (Sesion.Rol != "Entrenador")
+        {
+            return;
+        }
+
+        if (string.IsNullOrWhiteSpace(usuarioId) ||
+            pesoKg <= 0 ||
+            porcentajeGrasa < 0 ||
+            porcentajeGrasa > 100 ||
+            masaMuscularKg <= 0 ||
+            masaMuscularKg > pesoKg)
+        {
+            mensaje = "Revise los datos de la medición.";
+            return;
+        }
+
+        var medicion = new Medicion
+        {
+            UsuarioId = usuarioId,
+            PesoKg = pesoKg,
+            PorcentajeGrasa = porcentajeGrasa,
+            MasaMuscularKg = masaMuscularKg
+        };
+
+        Gimnasio.RegistrarMedicion(medicion);
+
+        mensaje = "Medición registrada correctamente.";
+
+        if (usuarioConsulta == usuarioId)
+        {
+            mediciones = Gimnasio.ObtenerMedicionesPorUsuario(usuarioId);
+            consultaRealizada = true;
+        }
+
+        pesoKg = 0;
+        porcentajeGrasa = 0;
+        masaMuscularKg = 0;
+    }
+
+    private void Consultar()
+    {
+        if (Sesion.Rol != "Entrenador" ||
+            string.IsNullOrWhiteSpace(usuarioConsulta))
+        {
+            mediciones.Clear();
+            consultaRealizada = false;
+            return;
+        }
+
+        mediciones = Gimnasio.ObtenerMedicionesPorUsuario(usuarioConsulta);
+        consultaRealizada = true;
+    }
+}
