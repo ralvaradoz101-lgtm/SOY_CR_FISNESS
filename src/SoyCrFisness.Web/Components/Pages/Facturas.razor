@@ -3,6 +3,7 @@
 
 @using SoyCrFisness.Web.Models
 @using SoyCrFisness.Web.Controllers
+
 @inject GimnasioController Gimnasio
 @inject SoyCrFisness.Web.Services.SesionUsuario Sesion
 
@@ -34,7 +35,9 @@
                     text-align: center;">
 
                     <h5>Total de facturas</h5>
-                    <h2 style="color: darkorange;">@facturas.Count</h2>
+                    <h2 style="color: darkorange;">
+                        @facturas.Count
+                    </h2>
                 </div>
             </div>
 
@@ -67,6 +70,37 @@
             </div>
         </div>
 
+        <!-- RECORDATORIOS DE PAGO -->
+
+        <div style="max-width: 1100px;
+            margin: 20px auto;
+            background-color: #1B1B1B;
+            padding: 25px;
+            border: 1px solid #383838;
+            border-radius: 15px;">
+
+            <h3 style="color: darkorange;">
+                Recordatorios de pago
+            </h3>
+
+            <p>
+                Envía un aviso a los usuarios con mensualidades
+                pendientes, al menos 5 días antes del vencimiento.
+            </p>
+
+            <button class="btn btn-warning"
+                    @onclick="EnviarRecordatorios">
+                Enviar recordatorios
+            </button>
+
+            @if (!string.IsNullOrEmpty(mensaje))
+            {
+                <p style="color: lightgreen; margin-top: 15px;">
+                    @mensaje
+                </p>
+            }
+        </div>
+
         <!-- LISTADO DE FACTURAS -->
 
         <div style="max-width: 1100px;
@@ -76,7 +110,9 @@
             border: 1px solid #383838;
             border-radius: 15px;">
 
-            <h3 style="color: darkorange;">Listado de facturas</h3>
+            <h3 style="color: darkorange;">
+                Listado de facturas
+            </h3>
 
             @if (facturas.Count == 0)
             {
@@ -97,6 +133,7 @@
                                 <th>Acción</th>
                             </tr>
                         </thead>
+
                         <tbody>
                             @foreach (var factura in facturas.OrderByDescending(f => f.FechaEmision))
                             {
@@ -106,16 +143,22 @@
                                     <td>₡@factura.Monto.ToString("N0")</td>
                                     <td>@factura.FechaEmision.ToString("dd/MM/yyyy")</td>
                                     <td>@factura.FechaVencimiento.ToString("dd/MM/yyyy")</td>
+
                                     <td>
                                         @if (factura.Pagada)
                                         {
-                                            <span style="color: lightgreen;">Pagada</span>
+                                            <span style="color: lightgreen;">
+                                                Pagada
+                                            </span>
                                         }
                                         else
                                         {
-                                            <span style="color: salmon;">Pendiente</span>
+                                            <span style="color: salmon;">
+                                                Pendiente
+                                            </span>
                                         }
                                     </td>
+
                                     <td>
                                         @if (!factura.Pagada)
                                         {
@@ -139,12 +182,16 @@
     }
     else
     {
-        <p style="text-align: center;">Acceso no permitido.</p>
+        <p style="text-align: center;">
+            Acceso no permitido.
+        </p>
     }
 </div>
 
 @code {
     private List<Factura> facturas = new();
+
+    private string mensaje = "";
 
     protected override void OnInitialized()
     {
@@ -166,11 +213,39 @@
 
     private void RegistrarPago(string facturaId)
     {
+        if (!Sesion.EsAdministrador())
+        {
+            return;
+        }
+
         bool registrado = Gimnasio.RegistrarPago(facturaId);
 
         if (registrado)
         {
             CargarFacturas();
+            mensaje = "Pago registrado correctamente.";
         }
+    }
+
+    private void EnviarRecordatorios()
+    {
+        if (!Sesion.EsAdministrador())
+        {
+            return;
+        }
+
+        DateTime hoy = DateTime.Today;
+
+        // Las mensualidades vencen el día 28.
+        // El último día para avisar con 5 días es el 23.
+        if (hoy.Day < 10 || hoy.Day > 23)
+        {
+            mensaje = "Los recordatorios se envían del día 10 al 23 de cada mes.";
+            return;
+        }
+
+        Gimnasio.NotificarPagosPendientes();
+
+        mensaje = "Se revisaron las facturas pendientes. Los recordatorios nuevos fueron registrados.";
     }
 }

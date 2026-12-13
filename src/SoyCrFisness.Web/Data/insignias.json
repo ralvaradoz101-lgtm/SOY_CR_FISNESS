@@ -390,5 +390,21 @@
     "Descripcion": "Bienvenido al gimnasio",
     "EsDeVerguenza": false,
     "FechaObtencion": "2026-12-13T17:32:22.6285447-06:00"
+  },
+  {
+    "Id": "INS-50",
+    "UsuarioId": "USR-01",
+    "Titulo": "Primeros pasos",
+    "Descripcion": "Registr\u00F3 su primera asistencia",
+    "EsDeVerguenza": false,
+    "FechaObtencion": "2026-12-13T17:46:06.6947944-06:00"
+  },
+  {
+    "Id": "INS-51",
+    "UsuarioId": "USR-01",
+    "Titulo": "Constante",
+    "Descripcion": "Complet\u00F3 4 asistencias",
+    "EsDeVerguenza": false,
+    "FechaObtencion": "2026-12-13T17:46:06.7052366-06:00"
   }
 ]
