@@ -1,105 +1,176 @@
-﻿
-@page "/facturas"
+﻿@page "/facturas"
 @rendermode InteractiveServer
+
 @using SoyCrFisness.Web.Models
-@using SoyCrFisness.Repositories
-@inject IRepository<Factura> RepositorioFacturas
+@using SoyCrFisness.Web.Controllers
+@inject GimnasioController Gimnasio
+@inject SoyCrFisness.Web.Services.SesionUsuario Sesion
 
 <PageTitle>Facturas - SoyCrFisness</PageTitle>
 
-<h1>Administración de facturas</h1>
+<div style="background-color: black;
+    color: white;
+    min-height: 100vh;
+    padding: 40px 20px;
+    font-family: Arial;">
 
-
-<div class="row g-3 mb-4">
-    <div class="col-md-4">
-        <div class="card shadow-sm">
-            <div class="card-body">
-                <h6 class="text-muted">Total de facturas</h6>
-                <h2>@facturas.Count</h2>
-            </div>
-        </div>
+    <div style="text-align: center;">
+        <h1 style="color: darkorange;">SoyCrFisness</h1>
+        <h2>Administración de facturas</h2>
     </div>
 
-    <div class="col-md-4">
-        <div class="card shadow-sm border-success">
-            <div class="card-body">
-                <h6 class="text-success">Pagadas</h6>
-                <h2 class="text-success">@facturas.Count(f => f.Pagada)</h2>
-            </div>
-        </div>
-    </div>
+    @if (Sesion.EsAdministrador())
+    {
+        <!-- RESUMEN DE FACTURAS -->
 
-    <div class="col-md-4">
-        <div class="card shadow-sm border-danger">
-            <div class="card-body">
-                <h6 class="text-danger">Pendientes</h6>
-                <h2 class="text-danger">@facturas.Count(f => !f.Pagada)</h2>
+        <div class="row g-3"
+             style="max-width: 1100px; margin: 30px auto;">
+
+            <div class="col-md-4">
+                <div style="background-color: #1B1B1B;
+                    padding: 25px;
+                    border: 1px solid #383838;
+                    border-radius: 15px;
+                    text-align: center;">
+
+                    <h5>Total de facturas</h5>
+                    <h2 style="color: darkorange;">@facturas.Count</h2>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div style="background-color: #1B1B1B;
+                    padding: 25px;
+                    border: 1px solid #383838;
+                    border-radius: 15px;
+                    text-align: center;">
+
+                    <h5>Pagadas</h5>
+                    <h2 style="color: lightgreen;">
+                        @facturas.Count(f => f.Pagada)
+                    </h2>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div style="background-color: #1B1B1B;
+                    padding: 25px;
+                    border: 1px solid #383838;
+                    border-radius: 15px;
+                    text-align: center;">
+
+                    <h5>Pendientes</h5>
+                    <h2 style="color: salmon;">
+                        @facturas.Count(f => !f.Pagada)
+                    </h2>
+                </div>
             </div>
         </div>
-    </div>
+
+        <!-- LISTADO DE FACTURAS -->
+
+        <div style="max-width: 1100px;
+            margin: 30px auto;
+            background-color: #1B1B1B;
+            padding: 30px;
+            border: 1px solid #383838;
+            border-radius: 15px;">
+
+            <h3 style="color: darkorange;">Listado de facturas</h3>
+
+            @if (facturas.Count == 0)
+            {
+                <p>No existen facturas registradas.</p>
+            }
+            else
+            {
+                <div class="table-responsive">
+                    <table class="table table-dark table-striped">
+                        <thead>
+                            <tr>
+                                <th>Factura</th>
+                                <th>Usuario</th>
+                                <th>Monto</th>
+                                <th>Emisión</th>
+                                <th>Vencimiento</th>
+                                <th>Estado</th>
+                                <th>Acción</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var factura in facturas.OrderByDescending(f => f.FechaEmision))
+                            {
+                                <tr>
+                                    <td>@factura.Id</td>
+                                    <td>@factura.UsuarioId</td>
+                                    <td>₡@factura.Monto.ToString("N0")</td>
+                                    <td>@factura.FechaEmision.ToString("dd/MM/yyyy")</td>
+                                    <td>@factura.FechaVencimiento.ToString("dd/MM/yyyy")</td>
+                                    <td>
+                                        @if (factura.Pagada)
+                                        {
+                                            <span style="color: lightgreen;">Pagada</span>
+                                        }
+                                        else
+                                        {
+                                            <span style="color: salmon;">Pendiente</span>
+                                        }
+                                    </td>
+                                    <td>
+                                        @if (!factura.Pagada)
+                                        {
+                                            <button class="btn btn-success btn-sm"
+                                                    @onclick="() => RegistrarPago(factura.Id)">
+                                                Registrar pago
+                                            </button>
+                                        }
+                                        else
+                                        {
+                                            <span>Pago registrado</span>
+                                        }
+                                    </td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            }
+        </div>
+    }
+    else
+    {
+        <p style="text-align: center;">Acceso no permitido.</p>
+    }
 </div>
-
-
-<table class="table table-striped">
-    <thead>
-        <tr>
-            <th>Factura</th>
-            <th>Usuario</th>
-            <th>Monto</th>
-            <th>Emisión</th>
-            <th>Vencimiento</th>
-            <th>Estado</th>
-            <th>Acción</th>
-        </tr>
-    </thead>
-    <tbody>
-        @foreach (var factura in facturas)
-        {
-            <tr>
-                <td>@factura.Id</td>
-                <td>@factura.UsuarioId</td>
-                <td>₡@factura.Monto.ToString("N2")</td>
-                <td>@factura.FechaEmision.ToString("dd/MM/yyyy")</td>
-                <td>@factura.FechaVencimiento.ToString("dd/MM/yyyy")</td>
-                <td>
-                    @if (factura.Pagada)
-                    {
-                        <span class="badge bg-success">Pagada</span>
-                    }
-                    else
-                    {
-                        <span class="badge bg-danger">Pendiente</span>
-                    }
-                </td>
-                <td>
-                    @if (!factura.Pagada)
-                    {
-                        <button class="btn btn-success btn-sm"
-                                @onclick="() => RegistrarPago(factura)">
-                            Registrar pago
-                        </button>
-                    }
-                    else
-                    {
-                        <span>Pago registrado</span>
-                    }
-                </td>
-            </tr>
-        }
-    </tbody>
-</table>
 
 @code {
     private List<Factura> facturas = new();
 
     protected override void OnInitialized()
     {
-        facturas = RepositorioFacturas.ObtenerTodos();
+        if (Sesion.EsAdministrador())
+        {
+            CargarFacturas();
+        }
     }
 
-    private void RegistrarPago(Factura factura)
+    private void CargarFacturas()
     {
-        factura.Pagada = true;
-        RepositorioFacturas.GuardarTodos(facturas);
+        facturas = new List<Factura>();
+
+        foreach (var usuario in Gimnasio.ObtenerUsuarios())
+        {
+            facturas.AddRange(Gimnasio.ObtenerFacturas(usuario.Id));
+        }
+    }
+
+    private void RegistrarPago(string facturaId)
+    {
+        bool registrado = Gimnasio.RegistrarPago(facturaId);
+
+        if (registrado)
+        {
+            CargarFacturas();
+        }
     }
 }
