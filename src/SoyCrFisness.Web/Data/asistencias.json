@@ -514,5 +514,11 @@
     "UsuarioId": "USR-45",
     "TipoClase": "entrenamiento de sue\u00F1o",
     "Fecha": "2026-12-13T13:20:29.6364805-06:00"
+  },
+  {
+    "Id": "ASI-87",
+    "UsuarioId": "USR-45",
+    "TipoClase": "Yoga Flex",
+    "Fecha": "2026-12-13T16:43:40.9388071-06:00"
   }
 ]
