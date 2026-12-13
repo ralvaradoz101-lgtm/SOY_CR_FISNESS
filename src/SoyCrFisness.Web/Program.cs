@@ -20,6 +20,8 @@ builder.Services.AddScoped<IRepository<Usuario>>(
     sp => new JsonRepository<Usuario>(
         Path.Combine(carpetaDatos, "usuarios.json")));
 builder.Services.AddScoped<GimnasioController>();
+builder.Services.AddScoped<AuthController>();
+builder.Services.AddScoped<SoyCrFisness.Web.Services.SesionUsuario>();
 
 builder.Services.AddScoped<IRepository<Entrenador>>(
     sp => new JsonRepository<Entrenador>(

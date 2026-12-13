@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <PendingCommit>
-  <CommitComment>Agregar pruebas automatizadas de usuarios y facturas</CommitComment>
+  <CommitComment>Implementar login, paneles de administrador y usuario, y cierre de sesión</CommitComment>
   <PinnedBranches />
   <PublishPrompt Enabled="True" />
   <ActiveAccountPrompt Enabled="True" />

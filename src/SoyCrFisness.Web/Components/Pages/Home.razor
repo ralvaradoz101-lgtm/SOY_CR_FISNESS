@@ -1,17 +1,60 @@
 ﻿@page "/"
 
-<PageTitle>Inicio - SoyCrFisness</PageTitle>
+<PageTitle>SoyCrFisness - Inicio</PageTitle>
 
-<h1>SoyCrFisness</h1>
+<div style="background-image: url('/images/fondo.jpg');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
 
-<p>Sistema de administración del gimnasio.</p>
+    color: white;
+    min-height: 100vh;
+    text-align: center;
+    padding: 100px 20px;
+    font-family: Arial;">
 
-<h3>Menú principal</h3>
+    <h1 style="color: darkorange; font-size: 48px;">
+        SoyCrFisness
+    </h1>
 
-<ul>
-    <li>Administración de usuarios</li>
-    <li>Rutinas y entrenadores</li>
-    <li>Asistencias y mediciones</li>
-    <li>Facturas y pagos</li>
-    <li>Notificaciones</li>
-</ul>
+    <h2>Bienvenido a tu gimnasio</h2>
+
+    <p>
+        Tu espacio para consultar rutinas,
+        asistencias y progreso físico.
+    </p>
+
+    
+    <button onclick="window.location.href='/login'"
+            style="background-color: darkorange;
+        color: black;
+        padding: 12px 30px;
+        border: none;
+        border-radius: 5px;">
+
+        Iniciar sesión
+    </button>
+
+    
+    <button style="background-color: darkorange;
+        color: black;
+        padding: 12px 30px;
+        border: none;
+        border-radius: 5px;
+        margin-left: 10px;">
+        Registrarse
+    </button>
+    
+    
+    <p style="position: fixed;
+        bottom: 30px;
+        right: 40px;
+        font-family: 'Courier New', monospace;
+        font-size: 12px;
+        color: darkorange;
+        letter-spacing: 1px;">
+        Desarrollado por Alexander Alvarado Zamora
+    </p>
+
+
+</div>

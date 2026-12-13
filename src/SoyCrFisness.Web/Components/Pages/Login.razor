@@ -1,0 +1,78 @@
+﻿
+@page "/login"
+@rendermode InteractiveServer
+@using SoyCrFisness.Web.Controllers
+@inject AuthController Auth
+@inject SoyCrFisness.Web.Services.SesionUsuario Sesion
+@inject NavigationManager Navegacion
+
+<PageTitle>Iniciar sesión - SoyCrFisness</PageTitle>
+
+<div style="background-color: black;
+            color: white;
+            min-height: 100vh;
+            text-align: center;
+            padding: 80px 20px;
+            font-family: Arial;">
+
+    <h1 style="color: darkorange;">SoyCrFisness</h1>
+    <h2>Iniciar sesión</h2>
+
+    <p>Identificador</p>
+    <input type="text"
+           @bind="identificador"
+           @bind:event="oninput" />
+
+    <p>Contraseña</p>
+    <input type="password"
+           @bind="password"
+           @bind:event="oninput" />
+
+    <br />
+    <br />
+
+    <button @onclick="Ingresar"
+            style="background-color: darkorange;
+                   color: black;
+                   padding: 10px 30px;
+                   border: none;
+                   border-radius: 5px;">
+        Ingresar
+    </button>
+
+    <p style="color: orange;">@mensaje</p>
+
+    <p style="margin-top: 30px;">
+        <a href="/" style="color: darkorange;">
+            Volver al inicio
+        </a>
+    </p>
+</div>
+
+@code {
+    private string identificador = "";
+    private string password = "";
+    private string mensaje = "";
+
+    private void Ingresar()
+    {
+        if (Auth.IniciarSesionAdministrador(identificador, password))
+{
+    Sesion.Rol = "Administrador";
+    Navegacion.NavigateTo("/administrador");
+}
+        else if (Auth.IniciarSesionUsuario(identificador, password) != null)
+{
+    Sesion.Rol = "Usuario";
+    Navegacion.NavigateTo("/panelusuario");
+}
+        else if (Auth.IniciarSesionEntrenador(identificador, password) != null)
+        {
+            mensaje = "Entrenador identificado correctamente.";
+        }
+        else
+        {
+            mensaje = "Identificador o contraseña incorrectos.";
+        }
+    }
+}
