@@ -21,23 +21,25 @@
 
     <h3 style="color: darkorange;">Menú principal</h3>
 
-    <p>
-        <a href="/usuarios" style="color: white;">
+    <div style="display: flex;
+                justify-content: center;
+                flex-wrap: wrap;
+                gap: 15px;
+                margin-top: 30px;">
+
+        <a href="/usuarios" class="btn btn-warning">
             Administrar usuarios
         </a>
-    </p>
 
-    <p>
-        <a href="/facturas" style="color: white;">
+        <a href="/facturas" class="btn btn-warning">
             Facturas y pagos
         </a>
-    </p>
 
-    <p>
-        <a href="/notificaciones" style="color: white;">
+        <a href="/notificaciones" class="btn btn-warning">
             Notificaciones
         </a>
-    </p>
+
+    </div>
 
     <hr style="margin-top: 40px;" />
 
@@ -46,8 +48,7 @@
                    color: black;
                    padding: 10px 30px;
                    border: none;
-                   border-radius: 5px;
-                   cursor: pointer;">
+                   border-radius: 5px;">
         Cerrar sesión
     </button>
 
@@ -68,5 +69,3 @@
         Navegacion.NavigateTo("/");
     }
 }
-
-

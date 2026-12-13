@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <PendingCommit>
-  <CommitComment>Implementar login, paneles de administrador y usuario, y cierre de sesión</CommitComment>
+  <CommitComment>Implementar paneles por rol y navegación del login</CommitComment>
   <PinnedBranches />
   <PublishPrompt Enabled="True" />
   <ActiveAccountPrompt Enabled="True" />

@@ -65,11 +65,11 @@
 {
     Sesion.Rol = "Usuario";
     Navegacion.NavigateTo("/panelusuario");
+}else if (Auth.IniciarSesionEntrenador(identificador, password) != null)
+{
+    Sesion.Rol = "Entrenador";
+    Navegacion.NavigateTo("/panelentrenador");
 }
-        else if (Auth.IniciarSesionEntrenador(identificador, password) != null)
-        {
-            mensaje = "Entrenador identificado correctamente.";
-        }
         else
         {
             mensaje = "Identificador o contraseña incorrectos.";
