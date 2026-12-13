@@ -502,5 +502,17 @@
     "UsuarioId": "USR-43",
     "TipoClase": "Yoga",
     "Fecha": "2026-11-26T00:15:56.511849-06:00"
+  },
+  {
+    "Id": "ASI-85",
+    "UsuarioId": "USR-01",
+    "TipoClase": "Entrenamiento de Velocidad",
+    "Fecha": "2026-12-13T13:19:43.1782332-06:00"
+  },
+  {
+    "Id": "ASI-86",
+    "UsuarioId": "USR-45",
+    "TipoClase": "entrenamiento de sue\u00F1o",
+    "Fecha": "2026-12-13T13:20:29.6364805-06:00"
   }
 ]

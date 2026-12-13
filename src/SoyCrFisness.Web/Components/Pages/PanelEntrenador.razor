@@ -1,5 +1,4 @@
-﻿
-@page "/panelentrenador"
+﻿@page "/panelentrenador"
 @rendermode InteractiveServer
 @inject SoyCrFisness.Web.Services.SesionUsuario Sesion
 @inject NavigationManager Navegacion
@@ -7,11 +6,11 @@
 <PageTitle>Panel del entrenador - SoyCrFisness</PageTitle>
 
 <div style="background-color: black;
-            color: white;
-            min-height: 100vh;
-            text-align: center;
-            padding: 60px 20px;
-            font-family: Arial;">
+    color: white;
+    min-height: 100vh;
+    text-align: center;
+    padding: 60px 20px;
+    font-family: Arial;">
 
     <h1 style="color: darkorange;">SoyCrFisness</h1>
 
@@ -22,14 +21,10 @@
     <h3 style="color: darkorange;">Menú principal</h3>
 
     <div style="display: flex;
-                justify-content: center;
-                flex-wrap: wrap;
-                gap: 15px;
-                margin-top: 30px;">
-
-        <button class="btn btn-warning">
-            Mis usuarios
-        </button>
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 15px;
+        margin-top: 30px;">
 
         <button class="btn btn-warning"
                 @onclick="AbrirRutinas">
@@ -41,7 +36,8 @@
             Insignias
         </button>
 
-        <button class="btn btn-warning">
+        <button class="btn btn-warning"
+                @onclick="AbrirAsistencias">
             Asistencias
         </button>
 
@@ -51,10 +47,10 @@
 
     <button @onclick="CerrarSesion"
             style="background-color: darkorange;
-                   color: black;
-                   padding: 10px 30px;
-                   border: none;
-                   border-radius: 5px;">
+        color: black;
+        padding: 10px 30px;
+        border: none;
+        border-radius: 5px;">
         Cerrar sesión
     </button>
 
@@ -77,6 +73,11 @@
     private void AbrirInsignias()
     {
         Navegacion.NavigateTo("/administrarinsignias");
+    }
+
+    private void AbrirAsistencias()
+    {
+        Navegacion.NavigateTo("/administrarasistencias");
     }
 
     private void CerrarSesion()
