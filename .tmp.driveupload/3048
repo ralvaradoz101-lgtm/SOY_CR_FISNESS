@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <PendingCommit>
-  <CommitComment>Conectar y validar modulo de asistencias del entrenador</CommitComment>
+  <CommitComment>Implementar consulta de asistencias y progreso fisico del usuario</CommitComment>
   <PinnedBranches />
   <PublishPrompt Enabled="True" />
   <ActiveAccountPrompt Enabled="True" />

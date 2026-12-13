@@ -1,0 +1,78 @@
+﻿@page "/miprogreso"
+@rendermode InteractiveServer
+@using SoyCrFisness.Web.Controllers
+@using SoyCrFisness.Web.Models
+@inject GimnasioController Gimnasio
+@inject SoyCrFisness.Web.Services.SesionUsuario Sesion
+
+<PageTitle>Mi progreso físico - SoyCrFisness</PageTitle>
+
+<div style="background-color: black;
+    color: white;
+    min-height: 100vh;
+    padding: 40px;
+    font-family: Arial;">
+
+    <h1 style="color: darkorange;">Mi progreso físico</h1>
+
+    @if (Sesion.Rol == "Usuario")
+    {
+        <p>Consulta tus mediciones físicas registradas.</p>
+
+        @if (mediciones.Count == 0)
+        {
+            <p>No tienes mediciones registradas.</p>
+        }
+        else
+        {
+            <table class="table table-dark table-striped">
+                <thead>
+                    <tr>
+                        <th>Fecha</th>
+                        <th>Peso (kg)</th>
+                        <th>Grasa (%)</th>
+                        <th>Masa muscular (kg)</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var medicion in mediciones)
+                    {
+                        <tr>
+                            <td>@medicion.FechaRegistro.ToString("dd/MM/yyyy")</td>
+                            <td>@medicion.PesoKg</td>
+                            <td>@medicion.PorcentajeGrasa</td>
+                            <td>@medicion.MasaMuscularKg</td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        }
+
+        <a href="/panelusuario" class="btn btn-warning">
+            Volver al panel
+        </a>
+    }
+    else
+    {
+        <p>Acceso no permitido.</p>
+
+        <a href="/login" class="btn btn-warning">
+            Iniciar sesión
+        </a>
+    }
+
+</div>
+
+@code {
+    private List<Medicion> mediciones = new();
+
+    protected override void OnInitialized()
+    {
+        if (Sesion.Rol == "Usuario" &&
+            !string.IsNullOrEmpty(Sesion.UsuarioId))
+        {
+            mediciones = Gimnasio.ObtenerMedicionesPorUsuario(
+                Sesion.UsuarioId);
+        }
+    }
+}

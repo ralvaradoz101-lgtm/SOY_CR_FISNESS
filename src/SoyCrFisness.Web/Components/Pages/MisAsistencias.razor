@@ -1,0 +1,74 @@
+﻿@page "/misasistencias"
+@rendermode InteractiveServer
+@using SoyCrFisness.Web.Controllers
+@using SoyCrFisness.Web.Models
+@inject GimnasioController Gimnasio
+@inject SoyCrFisness.Web.Services.SesionUsuario Sesion
+
+<PageTitle>Mis asistencias - SoyCrFisness</PageTitle>
+
+<div style="background-color: black;
+    color: white;
+    min-height: 100vh;
+    padding: 40px;
+    font-family: Arial;">
+
+    <h1 style="color: darkorange;">Mis asistencias</h1>
+
+    @if (Sesion.Rol == "Usuario")
+    {
+        <p>Historial de asistencias al gimnasio.</p>
+
+        @if (asistencias.Count == 0)
+        {
+            <p>No tienes asistencias registradas.</p>
+        }
+        else
+        {
+            <table class="table table-dark table-striped">
+                <thead>
+                    <tr>
+                        <th>Fecha</th>
+                        <th>Actividad</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var asistencia in asistencias)
+                    {
+                        <tr>
+                            <td>@asistencia.Fecha.ToString("dd/MM/yyyy")</td>
+                            <td>@asistencia.TipoClase</td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        }
+
+        <a href="/panelusuario" class="btn btn-warning">
+            Volver al panel
+        </a>
+    }
+    else
+    {
+        <p>Acceso no permitido.</p>
+
+        <a href="/login" class="btn btn-warning">
+            Iniciar sesión
+        </a>
+    }
+
+</div>
+
+@code {
+    private List<Asistencia> asistencias = new();
+
+    protected override void OnInitialized()
+    {
+        if (Sesion.Rol == "Usuario" &&
+            !string.IsNullOrEmpty(Sesion.UsuarioId))
+        {
+            asistencias = Gimnasio.ObtenerAsistenciasPorUsuario(
+                Sesion.UsuarioId);
+        }
+    }
+}
