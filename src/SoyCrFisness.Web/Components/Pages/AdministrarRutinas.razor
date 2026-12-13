@@ -1,0 +1,307 @@
+﻿
+@page "/administrarrutinas"
+@rendermode InteractiveServer
+@using SoyCrFisness.Web.Controllers
+@using SoyCrFisness.Web.Models
+@inject GimnasioController Gimnasio
+@inject SoyCrFisness.Web.Services.SesionUsuario Sesion
+
+<PageTitle>Administrar rutinas - SoyCrFisness</PageTitle>
+
+<div style="background-color: black;
+            color: white;
+            min-height: 100vh;
+            padding: 40px;
+            font-family: Arial;">
+
+    <h1 style="color: darkorange;">Administrar rutinas</h1>
+
+    @if (Sesion.Rol == "Entrenador")
+    {
+        <h3>
+            @(string.IsNullOrEmpty(rutinaIdEditar)
+                ? "Asignar nueva rutina"
+                : "Editar rutina")
+        </h3>
+
+        <p>Usuario</p>
+        <select class="form-select"
+                @bind="usuarioId"
+                disabled="@(!string.IsNullOrEmpty(rutinaIdEditar))">
+
+            <option value="">Seleccione un usuario</option>
+
+            @foreach (var usuario in usuarios)
+            {
+                <option value="@usuario.Id">
+                    @usuario.NombreUsuario (@usuario.Id)
+                </option>
+            }
+        </select>
+
+        <p>Nombre de la rutina</p>
+        <input class="form-control" @bind="nombre" />
+
+        <p>Ejercicios</p>
+        <input class="form-control" @bind="ejercicios" />
+
+        <p>Peso de carga (kg)</p>
+        <input type="number"
+               class="form-control"
+               @bind="pesoCarga" />
+
+        <p>Fecha de vencimiento</p>
+        <input type="date"
+               class="form-control"
+               @bind="fechaExpiracion" />
+
+        <br />
+
+        @if (string.IsNullOrEmpty(rutinaIdEditar))
+        {
+            <button class="btn btn-warning" @onclick="Asignar">
+                Asignar rutina
+            </button>
+        }
+        else
+        {
+            <button class="btn btn-success" @onclick="GuardarCambios">
+                Guardar cambios
+            </button>
+
+            <button class="btn btn-secondary"
+                    style="margin-left: 10px;"
+                    @onclick="LimpiarFormulario">
+                Cancelar edición
+            </button>
+        }
+
+        <p style="color: orange; margin-top: 20px;">
+            @mensaje
+        </p>
+
+        <h3 style="color: darkorange; margin-top: 40px;">
+            Rutinas asignadas
+        </h3>
+
+        @if (rutinas.Count == 0)
+        {
+            <p>No hay rutinas registradas.</p>
+        }
+        else
+        {
+            <table class="table table-dark table-striped">
+                <thead>
+                    <tr>
+                        <th>Usuario</th>
+                        <th>Rutina</th>
+                        <th>Ejercicios</th>
+                        <th>Peso (kg)</th>
+                        <th>Vencimiento</th>
+                        <th>Acciones</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    @foreach (var rutina in rutinas)
+                    {
+                        <tr>
+                            <td>
+                                @ObtenerNombreUsuario(rutina.UsuarioId)
+                            </td>
+
+                            <td>@rutina.Nombre</td>
+
+                            <td>@rutina.Ejercicios</td>
+
+                            <td>@rutina.PesoCargaKg</td>
+
+                            <td>
+                                @rutina.FechaExpiracion.ToString("dd/MM/yyyy")
+                            </td>
+
+                            <td>
+                                <button class="btn btn-warning btn-sm"
+                                        @onclick="() => SeleccionarRutina(rutina)">
+                                    Editar
+                                </button>
+
+                                <button class="btn btn-danger btn-sm"
+                                        style="margin-left: 5px;"
+                                        @onclick="() => EliminarRutina(rutina.Id)">
+                                    Eliminar
+                                </button>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        }
+
+        <a href="/panelentrenador" class="btn btn-secondary">
+            Volver al panel
+        </a>
+    }
+    else
+    {
+        <p>Acceso no permitido.</p>
+    }
+</div>
+
+@code {
+    private List<Usuario> usuarios = new();
+    private List<Rutina> rutinas = new();
+
+    private string usuarioId = "";
+    private string nombre = "";
+    private string ejercicios = "";
+    private double pesoCarga = 0;
+    private DateTime fechaExpiracion = DateTime.Today.AddDays(30);
+
+    private string mensaje = "";
+    private string rutinaIdEditar = "";
+
+    protected override void OnInitialized()
+    {
+        if (Sesion.Rol == "Entrenador")
+        {
+            usuarios = Gimnasio.ObtenerUsuarios();
+            rutinas = Gimnasio.ObtenerTodasLasRutinas();
+        }
+    }
+
+    private string ObtenerNombreUsuario(string id)
+    {
+        var usuario = usuarios.Find(u => u.Id == id);
+
+        if (usuario != null)
+        {
+            return usuario.NombreUsuario + " (" + usuario.Id + ")";
+        }
+
+        return id;
+    }
+
+    private bool ValidarFormulario()
+    {
+        if (string.IsNullOrWhiteSpace(usuarioId) ||
+            string.IsNullOrWhiteSpace(nombre) ||
+            string.IsNullOrWhiteSpace(ejercicios) ||
+            pesoCarga < 0 ||
+            fechaExpiracion.Date < DateTime.Today)
+        {
+            mensaje = "Complete correctamente todos los campos.";
+            return false;
+        }
+
+        return true;
+    }
+
+    private void Asignar()
+    {
+        if (Sesion.Rol != "Entrenador" || !ValidarFormulario())
+        {
+            return;
+        }
+
+        var rutina = new Rutina
+        {
+            UsuarioId = usuarioId,
+            Nombre = nombre,
+            Ejercicios = ejercicios,
+            PesoCargaKg = pesoCarga,
+            FechaAsignacion = DateTime.Today,
+            FechaExpiracion = fechaExpiracion
+        };
+
+        Gimnasio.AsignarRutina(rutina);
+
+        rutinas = Gimnasio.ObtenerTodasLasRutinas();
+
+        LimpiarFormulario();
+        mensaje = "Rutina asignada correctamente.";
+    }
+
+    private void SeleccionarRutina(Rutina rutina)
+    {
+        rutinaIdEditar = rutina.Id;
+        usuarioId = rutina.UsuarioId;
+        nombre = rutina.Nombre;
+        ejercicios = rutina.Ejercicios;
+        pesoCarga = rutina.PesoCargaKg;
+        fechaExpiracion = rutina.FechaExpiracion;
+
+        mensaje = "Modifique los datos y guarde los cambios.";
+    }
+
+    private void GuardarCambios()
+    {
+        if (Sesion.Rol != "Entrenador" ||
+            string.IsNullOrEmpty(rutinaIdEditar) ||
+            !ValidarFormulario())
+        {
+            return;
+        }
+
+        var rutina = new Rutina
+        {
+            Id = rutinaIdEditar,
+            UsuarioId = usuarioId,
+            Nombre = nombre,
+            Ejercicios = ejercicios,
+            PesoCargaKg = pesoCarga,
+            FechaExpiracion = fechaExpiracion
+        };
+
+        bool actualizada = Gimnasio.EditarRutina(rutina);
+
+        if (actualizada)
+        {
+            rutinas = Gimnasio.ObtenerTodasLasRutinas();
+
+            LimpiarFormulario();
+            mensaje = "Rutina actualizada correctamente.";
+        }
+        else
+        {
+            mensaje = "No se encontró la rutina.";
+        }
+    }
+
+    private void EliminarRutina(string rutinaId)
+    {
+        if (Sesion.Rol != "Entrenador")
+        {
+            return;
+        }
+
+        bool eliminada = Gimnasio.EliminarRutina(rutinaId);
+
+        if (eliminada)
+        {
+            rutinas = Gimnasio.ObtenerTodasLasRutinas();
+
+            if (rutinaIdEditar == rutinaId)
+            {
+                LimpiarFormulario();
+            }
+
+            mensaje = "Rutina eliminada correctamente.";
+        }
+        else
+        {
+            mensaje = "No se encontró la rutina.";
+        }
+    }
+
+    private void LimpiarFormulario()
+    {
+        rutinaIdEditar = "";
+        usuarioId = "";
+        nombre = "";
+        ejercicios = "";
+        pesoCarga = 0;
+        fechaExpiracion = DateTime.Today.AddDays(30);
+        mensaje = "";
+    }
+}

@@ -185,6 +185,16 @@ namespace SoyCrFisness.Web.Controllers
         /// </summary>
         /// <param name="usuarioId">Identificador del usuario.</param>
         /// <returns>Lista de rutinas del usuario.</returns>
+        /// 
+
+        // Obtiene todas las rutinas registradas.
+        public List<Rutina> ObtenerTodasLasRutinas()
+        {
+            return _repoRutinas.ObtenerTodos();
+        }
+
+
+
         public List<Rutina> ObtenerRutinasPorUsuario(string usuarioId)
         {
             return _repoRutinas.ObtenerTodos()

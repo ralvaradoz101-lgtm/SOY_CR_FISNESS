@@ -698,5 +698,12 @@
     "Mensaje": "Recuerde pagar su mensualidad de \u20A120,000 antes del 28/12/2026.",
     "Fecha": "2026-12-10T00:00:00-06:00",
     "EsAlertaNegativa": true
+  },
+  {
+    "Id": "NOT-5513",
+    "DestinatarioId": "USR-45",
+    "Mensaje": "Se te asign\u00F3 la rutina \u0027Press de Cara\u0027 hasta el 12/01/2027.",
+    "Fecha": "2026-12-13T12:09:46.5124013-06:00",
+    "EsAlertaNegativa": false
   }
 ]

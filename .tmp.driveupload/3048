@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <PendingCommit>
-  <CommitComment>Implementar paneles por rol y navegación del login</CommitComment>
+  <CommitComment>2. Implementar gestión de rutinas, insignias y asistencias del entrenador</CommitComment>
   <PinnedBranches />
   <PublishPrompt Enabled="True" />
   <ActiveAccountPrompt Enabled="True" />

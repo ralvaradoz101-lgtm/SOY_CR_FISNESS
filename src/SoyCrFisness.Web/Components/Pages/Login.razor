@@ -61,11 +61,17 @@
     Sesion.Rol = "Administrador";
     Navegacion.NavigateTo("/administrador");
 }
-        else if (Auth.IniciarSesionUsuario(identificador, password) != null)
+        
+
+else if (Auth.IniciarSesionUsuario(identificador, password) is var usuario && usuario != null)
 {
     Sesion.Rol = "Usuario";
+    Sesion.UsuarioId = usuario.Id;
     Navegacion.NavigateTo("/panelusuario");
-}else if (Auth.IniciarSesionEntrenador(identificador, password) != null)
+}
+
+
+else if (Auth.IniciarSesionEntrenador(identificador, password) != null)
 {
     Sesion.Rol = "Entrenador";
     Navegacion.NavigateTo("/panelentrenador");

@@ -31,8 +31,14 @@
             Mis usuarios
         </button>
 
-        <button class="btn btn-warning">
+        <button class="btn btn-warning"
+                @onclick="AbrirRutinas">
             Rutinas
+        </button>
+
+        <button class="btn btn-warning"
+                @onclick="AbrirInsignias">
+            Insignias
         </button>
 
         <button class="btn btn-warning">
@@ -63,9 +69,20 @@
         }
     }
 
+    private void AbrirRutinas()
+    {
+        Navegacion.NavigateTo("/administrarrutinas");
+    }
+
+    private void AbrirInsignias()
+    {
+        Navegacion.NavigateTo("/administrarinsignias");
+    }
+
     private void CerrarSesion()
     {
         Sesion.Rol = "";
+        Sesion.UsuarioId = "";
         Navegacion.NavigateTo("/");
     }
 }

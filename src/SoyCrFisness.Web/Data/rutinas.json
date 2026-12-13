@@ -1970,33 +1970,13 @@
     "FechaExpiracion": "2026-12-10T19:07:08.7471206-06:00"
   },
   {
-    "Id": "RUT-201",
-    "UsuarioId": "USR-41",
-    "EntrenadorId": "ENT-01",
-    "Nombre": "SuperFuerte",
-    "Ejercicios": "Sentadilla Bulgara 4x8",
-    "PesoCargaKg": 100,
-    "FechaAsignacion": "2026-11-25T19:45:05.5985484-06:00",
-    "FechaExpiracion": "2026-12-10T19:45:05.5985507-06:00"
-  },
-  {
-    "Id": "RUT-2011",
-    "UsuarioId": "USR-01",
-    "EntrenadorId": "ENT-01",
-    "Nombre": "Hombros Plus",
-    "Ejercicios": "Militar Mancuerna 8*3",
-    "PesoCargaKg": 22,
-    "FechaAsignacion": "2026-12-06T16:06:24.7761266-06:00",
-    "FechaExpiracion": "2026-12-21T16:06:24.7761304-06:00"
-  },
-  {
-    "Id": "RUT-2012",
-    "UsuarioId": "USR-01",
-    "EntrenadorId": "ENT-01",
-    "Nombre": "Hombros de Acero",
-    "Ejercicios": "Press Militar 3*4",
-    "PesoCargaKg": 25,
-    "FechaAsignacion": "2026-12-06T16:14:06.5454116-06:00",
-    "FechaExpiracion": "2026-12-21T16:14:06.5455016-06:00"
+    "Id": "RUT-2013",
+    "UsuarioId": "USR-45",
+    "EntrenadorId": "",
+    "Nombre": "Press de Cara y mejilla",
+    "Ejercicios": "Repeticion con barra en el rostro",
+    "PesoCargaKg": 50,
+    "FechaAsignacion": "2026-12-13T00:00:00-06:00",
+    "FechaExpiracion": "2027-01-12T00:00:00-06:00"
   }
 ]

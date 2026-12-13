@@ -5,6 +5,8 @@ namespace SoyCrFisness.Web.Services
     {
         public string Rol { get; set; } = "";
 
+        public string UsuarioId { get; set; } = "";
+
         public bool EsAdministrador()
         {
             return Rol == "Administrador";
