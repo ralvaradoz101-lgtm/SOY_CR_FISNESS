@@ -1,5 +1,4 @@
-﻿
-@page "/administrarrutinas"
+﻿@page "/administrarrutinas"
 @rendermode InteractiveServer
 @using SoyCrFisness.Web.Controllers
 @using SoyCrFisness.Web.Models
@@ -9,143 +8,198 @@
 <PageTitle>Administrar rutinas - SoyCrFisness</PageTitle>
 
 <div style="background-color: black;
-            color: white;
-            min-height: 100vh;
-            padding: 40px;
-            font-family: Arial;">
+    color: white;
+    min-height: 100vh;
+    padding: 40px 20px;
+    font-family: Arial;">
 
-    <h1 style="color: darkorange;">Administrar rutinas</h1>
+    <h1 style="color: darkorange; text-align: center;">
+        Administrar rutinas
+    </h1>
 
     @if (Sesion.Rol == "Entrenador")
     {
-        <h3>
-            @(string.IsNullOrEmpty(rutinaIdEditar)
-                ? "Asignar nueva rutina"
-                : "Editar rutina")
-        </h3>
+        <!-- Tarjeta para asignar y editar rutinas -->
 
-        <p>Usuario</p>
-        <select class="form-select"
-                @bind="usuarioId"
-                disabled="@(!string.IsNullOrEmpty(rutinaIdEditar))">
+        <div style="max-width: 450px;
+            margin: 30px auto;
+            background-color: #1B1B1B;
+            padding: 30px;
+            border: 1px solid #383838;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.7);">
 
-            <option value="">Seleccione un usuario</option>
+            <h3 style="color: darkorange;">
+                @(string.IsNullOrEmpty(rutinaIdEditar)
+                    ? "Asignar nueva rutina"
+                    : "Editar rutina")
+            </h3>
 
-            @foreach (var usuario in usuarios)
+            <p>Usuario</p>
+
+            <select class="form-select"
+                    @bind="usuarioId"
+                    disabled="@(!string.IsNullOrEmpty(rutinaIdEditar))">
+
+                <option value="">Seleccione un usuario</option>
+
+                @foreach (var usuario in usuarios)
+                {
+                    <option value="@usuario.Id">
+                        @usuario.NombreUsuario (@usuario.Id)
+                    </option>
+                }
+            </select>
+
+            <p style="margin-top: 15px;">
+                Nombre de la rutina
+            </p>
+
+            <input class="form-control" @bind="nombre" />
+
+            <p style="margin-top: 15px;">Ejercicios</p>
+
+            <input class="form-control" @bind="ejercicios" />
+
+            <p style="margin-top: 15px;">Peso de carga (kg)</p>
+
+            <input type="number"
+                   class="form-control"
+                   @bind="pesoCarga" />
+
+            <p style="margin-top: 15px;">Fecha de vencimiento</p>
+
+            <input type="date"
+                   class="form-control"
+                   @bind="fechaExpiracion" />
+
+            <div style="margin-top: 25px;">
+
+                @if (string.IsNullOrEmpty(rutinaIdEditar))
+                {
+                    <button class="btn btn-warning"
+                            @onclick="Asignar">
+                        Asignar rutina
+                    </button>
+                }
+                else
+                {
+                    <button class="btn btn-success"
+                            @onclick="GuardarCambios">
+                        Guardar cambios
+                    </button>
+
+                    <button class="btn btn-secondary"
+                            style="margin-left: 10px;"
+                            @onclick="LimpiarFormulario">
+                        Cancelar edición
+                    </button>
+                }
+
+            </div>
+
+            @if (!string.IsNullOrEmpty(mensaje))
             {
-                <option value="@usuario.Id">
-                    @usuario.NombreUsuario (@usuario.Id)
-                </option>
+                <p style="color: orange; margin-top: 20px;">
+                    @mensaje
+                </p>
             }
-        </select>
 
-        <p>Nombre de la rutina</p>
-        <input class="form-control" @bind="nombre" />
+        </div>
 
-        <p>Ejercicios</p>
-        <input class="form-control" @bind="ejercicios" />
+        <!-- Tarjeta para consultar rutinas -->
 
-        <p>Peso de carga (kg)</p>
-        <input type="number"
-               class="form-control"
-               @bind="pesoCarga" />
+        <div style="max-width: 1100px;
+            margin: 30px auto;
+            background-color: #1B1B1B;
+            padding: 30px;
+            border: 1px solid #383838;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.7);">
 
-        <p>Fecha de vencimiento</p>
-        <input type="date"
-               class="form-control"
-               @bind="fechaExpiracion" />
+            <h3 style="color: darkorange;">
+                Rutinas asignadas
+            </h3>
 
-        <br />
+            @if (rutinas.Count == 0)
+            {
+                <p>No hay rutinas registradas.</p>
+            }
+            else
+            {
+                <div class="table-responsive"
+                     style="margin-top: 20px;">
 
-        @if (string.IsNullOrEmpty(rutinaIdEditar))
-        {
-            <button class="btn btn-warning" @onclick="Asignar">
-                Asignar rutina
-            </button>
-        }
-        else
-        {
-            <button class="btn btn-success" @onclick="GuardarCambios">
-                Guardar cambios
-            </button>
+                    <table class="table table-dark table-striped">
+                        <thead>
+                            <tr>
+                                <th>Usuario</th>
+                                <th>Rutina</th>
+                                <th>Ejercicios</th>
+                                <th>Peso (kg)</th>
+                                <th>Vencimiento</th>
+                                <th>Acciones</th>
+                            </tr>
+                        </thead>
 
-            <button class="btn btn-secondary"
-                    style="margin-left: 10px;"
-                    @onclick="LimpiarFormulario">
-                Cancelar edición
-            </button>
-        }
+                        <tbody>
+                            @foreach (var rutina in rutinas)
+                            {
+                                <tr>
+                                    <td>
+                                        @ObtenerNombreUsuario(rutina.UsuarioId)
+                                    </td>
 
-        <p style="color: orange; margin-top: 20px;">
-            @mensaje
-        </p>
+                                    <td>@rutina.Nombre</td>
 
-        <h3 style="color: darkorange; margin-top: 40px;">
-            Rutinas asignadas
-        </h3>
+                                    <td>@rutina.Ejercicios</td>
 
-        @if (rutinas.Count == 0)
-        {
-            <p>No hay rutinas registradas.</p>
-        }
-        else
-        {
-            <table class="table table-dark table-striped">
-                <thead>
-                    <tr>
-                        <th>Usuario</th>
-                        <th>Rutina</th>
-                        <th>Ejercicios</th>
-                        <th>Peso (kg)</th>
-                        <th>Vencimiento</th>
-                        <th>Acciones</th>
-                    </tr>
-                </thead>
+                                    <td>@rutina.PesoCargaKg</td>
 
-                <tbody>
-                    @foreach (var rutina in rutinas)
-                    {
-                        <tr>
-                            <td>
-                                @ObtenerNombreUsuario(rutina.UsuarioId)
-                            </td>
+                                    <td>
+                                        @rutina.FechaExpiracion.ToString("dd/MM/yyyy")
+                                    </td>
 
-                            <td>@rutina.Nombre</td>
+                                    <td>
+                                        <div style="display: flex;
+                                            gap: 5px;">
 
-                            <td>@rutina.Ejercicios</td>
+                                            <button class="btn btn-warning btn-sm"
+                                                    @onclick="() => SeleccionarRutina(rutina)">
+                                                Editar
+                                            </button>
 
-                            <td>@rutina.PesoCargaKg</td>
+                                            <button class="btn btn-danger btn-sm"
+                                                    @onclick="() => EliminarRutina(rutina.Id)">
+                                                Eliminar
+                                            </button>
 
-                            <td>
-                                @rutina.FechaExpiracion.ToString("dd/MM/yyyy")
-                            </td>
+                                        </div>
+                                    </td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
 
-                            <td>
-                                <button class="btn btn-warning btn-sm"
-                                        @onclick="() => SeleccionarRutina(rutina)">
-                                    Editar
-                                </button>
+                </div>
+            }
 
-                                <button class="btn btn-danger btn-sm"
-                                        style="margin-left: 5px;"
-                                        @onclick="() => EliminarRutina(rutina.Id)">
-                                    Eliminar
-                                </button>
-                            </td>
-                        </tr>
-                    }
-                </tbody>
-            </table>
-        }
+        </div>
 
-        <a href="/panelentrenador" class="btn btn-secondary">
-            Volver al panel
-        </a>
+        <div style="text-align: center; margin-top: 30px;">
+            <a href="/panelentrenador"
+               class="btn btn-secondary">
+                Volver al panel
+            </a>
+        </div>
     }
     else
     {
-        <p>Acceso no permitido.</p>
+        <p style="text-align: center;">
+            Acceso no permitido.
+        </p>
     }
+
 </div>
 
 @code {
