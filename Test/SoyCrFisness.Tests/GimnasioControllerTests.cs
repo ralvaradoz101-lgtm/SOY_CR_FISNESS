@@ -35,13 +35,11 @@ namespace SoyCrFisness.Tests
             var insignias = new JsonRepository<Insignia>(
                 Path.Combine(carpetaPruebas, "insignias.json"));
 
-           
-
             var mediciones = new JsonRepository<Medicion>(
                 Path.Combine(carpetaPruebas, "mediciones.json"));
 
             repoUsuarios = new JsonRepository<Usuario>(
-     Path.Combine(carpetaPruebas, "usuarios.json"));
+                Path.Combine(carpetaPruebas, "usuarios.json"));
 
             repoNotificaciones = new JsonRepository<Notificacion>(
                 Path.Combine(carpetaPruebas, "notificaciones.json"));
@@ -50,8 +48,13 @@ namespace SoyCrFisness.Tests
                 Path.Combine(carpetaPruebas, "facturas.json"));
 
             gimnasio = new GimnasioController(
-     rutinas, asistencias, insignias,
-     repoNotificaciones, mediciones, repoUsuarios, repoFacturas);
+                rutinas,
+                asistencias,
+                insignias,
+                repoNotificaciones,
+                mediciones,
+                repoUsuarios,
+                repoFacturas);
         }
 
         /// <summary>
@@ -100,6 +103,27 @@ namespace SoyCrFisness.Tests
 
             Assert.IsFalse(resultado);
         }
+
+
+        /// <summary>
+        /// Comprueba que solamente se obtienen las facturas del usuario indicado.
+        /// Resultado esperado: una factura.
+        /// </summary>
+        [TestMethod]
+        public void ObtenerFacturasUsuarioTest()
+        {
+            repoFacturas.GuardarTodos(new List<Factura>
+    {
+        new Factura { Id = "FAC-001", UsuarioId = "USR-01" },
+        new Factura { Id = "FAC-002", UsuarioId = "USR-02" }
+    });
+
+            var resultado = gimnasio.ObtenerFacturas("USR-01");
+
+            Assert.HasCount(1, resultado);
+            Assert.AreEqual("FAC-001", resultado[0].Id);
+        }
+
 
 
         /// <summary>
@@ -187,10 +211,148 @@ namespace SoyCrFisness.Tests
 
 
 
+        /// <summary>
+        /// Comprueba que se puede desactivar un usuario activo.
+        /// Resultado esperado: usuario inactivo.
+        /// </summary>
+        [TestMethod]
+        public void DesactivarUsuarioTest()
+        {
+            repoUsuarios.GuardarTodos(new List<Usuario>
+    {
+        new Usuario { Id = "USR-01", Activo = true }
+    });
+
+            bool resultado = gimnasio.CambiarEstadoUsuario("USR-01");
+
+            Assert.IsTrue(resultado);
+            Assert.IsFalse(repoUsuarios.ObtenerTodos()[0].Activo);
+        }
+
+        /// <summary>
+        /// Comprueba que se puede activar un usuario inactivo.
+        /// Resultado esperado: usuario activo.
+        /// </summary>
+        [TestMethod]
+        public void ActivarUsuarioTest()
+        {
+            repoUsuarios.GuardarTodos(new List<Usuario>
+    {
+        new Usuario { Id = "USR-01", Activo = false }
+    });
+
+            bool resultado = gimnasio.CambiarEstadoUsuario("USR-01");
+
+            Assert.IsTrue(resultado);
+            Assert.IsTrue(repoUsuarios.ObtenerTodos()[0].Activo);
+        }
+
+        /// <summary>
+        /// Comprueba que no se puede modificar un usuario inexistente.
+        /// Resultado esperado: false.
+        /// </summary>
+        [TestMethod]
+        public void CambiarEstadoUsuarioInexistenteTest()
+        {
+            bool resultado = gimnasio.CambiarEstadoUsuario("USR-999");
+
+            Assert.IsFalse(resultado);
+        }
 
 
 
 
+        /// <summary>
+        /// Comprueba que un usuario puede cambiar su contraseña.
+        /// Resultado esperado: contraseña actualizada.
+        /// </summary>
+        [TestMethod]
+        public void CambiarPasswordCorrectoTest()
+        {
+            repoUsuarios.GuardarTodos(new List<Usuario>
+    {
+        new Usuario
+        {
+            Id = "USR-01",
+            Password = "1234"
+        }
+    });
+
+            bool resultado = gimnasio.CambiarPassword(
+                "USR-01", "1234", "5678");
+
+            Assert.IsTrue(resultado);
+            Assert.AreEqual("5678",
+                repoUsuarios.ObtenerTodos()[0].Password);
+        }
+
+
+        /// <summary>
+        /// Comprueba que no se puede cambiar la contraseña
+        /// cuando la contraseña actual es incorrecta.
+        /// Resultado esperado: false.
+        /// </summary>
+        [TestMethod]
+        public void CambiarPasswordIncorrectoTest()
+        {
+            repoUsuarios.GuardarTodos(new List<Usuario>
+    {
+        new Usuario
+        {
+            Id = "USR-01",
+            Password = "1234"
+        }
+    });
+
+            bool resultado = gimnasio.CambiarPassword(
+                "USR-01", "9999", "5678");
+
+            Assert.IsFalse(resultado);
+            Assert.AreEqual("1234",
+                repoUsuarios.ObtenerTodos()[0].Password);
+        }
+
+
+
+
+        /// <summary>
+        /// Comprueba que no se permite una contraseña nueva vacía.
+        /// Resultado esperado: false.
+        /// </summary>
+        [TestMethod]
+        public void CambiarPasswordVacioTest()
+        {
+            repoUsuarios.GuardarTodos(new List<Usuario>
+    {
+        new Usuario
+        {
+            Id = "USR-01",
+            Password = "1234"
+        }
+    });
+
+            bool resultado = gimnasio.CambiarPassword(
+                "USR-01", "1234", "");
+
+            Assert.IsFalse(resultado);
+            Assert.AreEqual("1234",
+                repoUsuarios.ObtenerTodos()[0].Password);
+        }
+
+
+        /// <summary>
+        /// Comprueba que no se puede cambiar la contraseña
+        /// de un usuario que no existe.
+        /// Resultado esperado: false.
+        /// </summary>
+        [TestMethod]
+        public void CambiarPasswordUsuarioInexistenteTest()
+        {
+            bool resultado = gimnasio.CambiarPassword(
+                "USR-999", "1234", "5678");
+
+            Assert.IsFalse(resultado);
+        }
 
 
         [TestCleanup]
