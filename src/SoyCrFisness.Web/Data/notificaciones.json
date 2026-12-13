@@ -712,5 +712,19 @@
     "Mensaje": "Alerta de verg\u00FCenza: Rey del sue\u00F1o - Va solo a dormir al Gym",
     "Fecha": "2026-12-13T14:21:48.5670146-06:00",
     "EsAlertaNegativa": true
+  },
+  {
+    "Id": "NOT-5515",
+    "DestinatarioId": "USR-45",
+    "Mensaje": "\u00A1Nuevo logro! Novato - Bienvenido al gimnasio",
+    "Fecha": "2026-12-13T17:14:03.5482062-06:00",
+    "EsAlertaNegativa": false
+  },
+  {
+    "Id": "NOT-5516",
+    "DestinatarioId": "USR-45",
+    "Mensaje": "\u00A1Nuevo logro! Primeros pasos - Registr\u00F3 su primera asistencia",
+    "Fecha": "2026-12-13T17:14:03.5603625-06:00",
+    "EsAlertaNegativa": false
   }
 ]

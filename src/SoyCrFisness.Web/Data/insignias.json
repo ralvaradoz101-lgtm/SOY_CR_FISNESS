@@ -366,5 +366,21 @@
     "Descripcion": "Va solo a dormir al Gym",
     "EsDeVerguenza": true,
     "FechaObtencion": "2026-12-13T14:21:48.5585989-06:00"
+  },
+  {
+    "Id": "INS-47",
+    "UsuarioId": "USR-45",
+    "Titulo": "Novato",
+    "Descripcion": "Bienvenido al gimnasio",
+    "EsDeVerguenza": false,
+    "FechaObtencion": "2026-12-13T17:14:03.5429522-06:00"
+  },
+  {
+    "Id": "INS-48",
+    "UsuarioId": "USR-45",
+    "Titulo": "Primeros pasos",
+    "Descripcion": "Registr\u00F3 su primera asistencia",
+    "EsDeVerguenza": false,
+    "FechaObtencion": "2026-12-13T17:14:03.5555124-06:00"
   }
 ]
