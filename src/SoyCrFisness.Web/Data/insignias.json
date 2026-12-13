@@ -382,5 +382,13 @@
     "Descripcion": "Registr\u00F3 su primera asistencia",
     "EsDeVerguenza": false,
     "FechaObtencion": "2026-12-13T17:14:03.5555124-06:00"
+  },
+  {
+    "Id": "INS-49",
+    "UsuarioId": "USR-44",
+    "Titulo": "Novato",
+    "Descripcion": "Bienvenido al gimnasio",
+    "EsDeVerguenza": false,
+    "FechaObtencion": "2026-12-13T17:32:22.6285447-06:00"
   }
 ]

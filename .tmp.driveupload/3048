@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <PendingCommit>
-  <CommitComment>Agregar pruebas automatizadas y validar cobertura</CommitComment>
+  <CommitComment>Agregar restablecimiento de contraseñas desde administración</CommitComment>
   <PinnedBranches />
   <PublishPrompt Enabled="True" />
   <ActiveAccountPrompt Enabled="True" />

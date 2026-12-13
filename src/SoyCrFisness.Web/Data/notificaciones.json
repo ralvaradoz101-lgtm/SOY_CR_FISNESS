@@ -726,5 +726,12 @@
     "Mensaje": "\u00A1Nuevo logro! Primeros pasos - Registr\u00F3 su primera asistencia",
     "Fecha": "2026-12-13T17:14:03.5603625-06:00",
     "EsAlertaNegativa": false
+  },
+  {
+    "Id": "NOT-5517",
+    "DestinatarioId": "USR-44",
+    "Mensaje": "\u00A1Nuevo logro! Novato - Bienvenido al gimnasio",
+    "Fecha": "2026-12-13T17:32:22.6356913-06:00",
+    "EsAlertaNegativa": false
   }
 ]

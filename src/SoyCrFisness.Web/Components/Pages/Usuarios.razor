@@ -33,6 +33,14 @@
 
             <p>Total de usuarios: @usuarios.Count</p>
 
+            @if (!string.IsNullOrEmpty(mensaje))
+            {
+                <div class="alert @(operacionCorrecta ? "alert-success" : "alert-danger")"
+                     role="alert">
+                    @mensaje
+                </div>
+            }
+
             <div class="table-responsive"
                  style="margin-top: 20px;">
 
@@ -44,7 +52,7 @@
                             <th>Altura (m)</th>
                             <th>IMC</th>
                             <th>Estado</th>
-                            <th>Acción</th>
+                            <th>Acciones</th>
                         </tr>
                     </thead>
 
@@ -80,10 +88,20 @@
                                 </td>
 
                                 <td>
-                                    <button class="btn btn-sm @(usuario.Activo ? "btn-danger" : "btn-success")"
-                                            @onclick="() => CambiarEstado(usuario)">
-                                        @(usuario.Activo ? "Desactivar" : "Activar")
-                                    </button>
+                                    <div style="display: flex;
+                                        gap: 8px;
+                                        flex-wrap: wrap;">
+
+                                        <button class="btn btn-sm @(usuario.Activo ? "btn-danger" : "btn-success")"
+                                                @onclick="() => CambiarEstado(usuario)">
+                                            @(usuario.Activo ? "Desactivar" : "Activar")
+                                        </button>
+
+                                        <button class="btn btn-sm btn-warning"
+                                                @onclick="() => SeleccionarUsuario(usuario)">
+                                            Cambiar contraseña
+                                        </button>
+                                    </div>
                                 </td>
                             </tr>
                         }
@@ -91,6 +109,64 @@
                 </table>
 
             </div>
+
+            @if (usuarioSeleccionado != null)
+            {
+                <div style="margin-top: 25px;
+                    padding: 20px;
+                    border: 1px solid darkorange;
+                    border-radius: 10px;
+                    background-color: #252525;">
+
+                    <h4 style="color: darkorange;">
+                        Restablecer contraseña
+                    </h4>
+
+                    <p>
+                        Usuario:
+                        <strong>@usuarioSeleccionado.NombreUsuario</strong>
+                    </p>
+
+                    <label for="nuevaPassword" class="form-label">
+                        Nueva contraseña
+                    </label>
+
+                    <input id="nuevaPassword"
+                           type="password"
+                           class="form-control"
+                           autocomplete="new-password"
+                           style="max-width: 400px;"
+                           @bind="nuevaPassword" />
+
+                    <label for="confirmarPassword"
+                           class="form-label"
+                           style="margin-top: 15px;">
+                        Confirmar contraseña
+                    </label>
+
+                    <input id="confirmarPassword"
+                           type="password"
+                           class="form-control"
+                           autocomplete="new-password"
+                           style="max-width: 400px;"
+                           @bind="confirmarPassword" />
+
+                    <div style="display: flex;
+                        gap: 10px;
+                        margin-top: 20px;">
+
+                        <button class="btn btn-warning"
+                                @onclick="GuardarPassword">
+                            Guardar contraseña
+                        </button>
+
+                        <button class="btn btn-secondary"
+                                @onclick="CancelarCambioPassword">
+                            Cancelar
+                        </button>
+                    </div>
+                </div>
+            }
         </div>
 
         <div style="text-align: center; margin-top: 30px;">
@@ -112,6 +188,13 @@
 @code {
     private List<Usuario> usuarios = new();
 
+    private Usuario? usuarioSeleccionado;
+
+    private string nuevaPassword = "";
+    private string confirmarPassword = "";
+    private string mensaje = "";
+    private bool operacionCorrecta;
+
     protected override void OnInitialized()
     {
         if (Sesion.EsAdministrador())
@@ -130,5 +213,69 @@
         usuario.Activo = !usuario.Activo;
 
         RepositorioUsuarios.GuardarTodos(usuarios);
+    }
+
+    private void SeleccionarUsuario(Usuario usuario)
+    {
+        if (!Sesion.EsAdministrador())
+        {
+            return;
+        }
+
+        usuarioSeleccionado = usuario;
+
+        nuevaPassword = "";
+        confirmarPassword = "";
+        mensaje = "";
+    }
+
+    private void GuardarPassword()
+    {
+        if (!Sesion.EsAdministrador() || usuarioSeleccionado == null)
+        {
+            return;
+        }
+
+        if (string.IsNullOrWhiteSpace(nuevaPassword))
+        {
+            mensaje = "La contraseña no puede estar vacía.";
+            operacionCorrecta = false;
+            return;
+        }
+
+        if (nuevaPassword.Length < 6)
+        {
+            mensaje = "La contraseña debe tener al menos 6 caracteres.";
+            operacionCorrecta = false;
+            return;
+        }
+
+        if (nuevaPassword != confirmarPassword)
+        {
+            mensaje = "Las contraseñas no coinciden.";
+            operacionCorrecta = false;
+            return;
+        }
+
+        // Actualiza la contraseña del usuario seleccionado.
+        usuarioSeleccionado.Password = nuevaPassword;
+
+        // Guarda el cambio en el repositorio.
+        RepositorioUsuarios.GuardarTodos(usuarios);
+
+        mensaje = "Contraseña actualizada correctamente.";
+        operacionCorrecta = true;
+
+        usuarioSeleccionado = null;
+        nuevaPassword = "";
+        confirmarPassword = "";
+    }
+
+    private void CancelarCambioPassword()
+    {
+        usuarioSeleccionado = null;
+        nuevaPassword = "";
+        confirmarPassword = "";
+        mensaje = "";
     }
 }
