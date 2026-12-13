@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <PendingCommit>
-  <CommitComment>Implementar registro y consulta de mediciones fisicas</CommitComment>
+  <CommitComment>Implementar panel de usuario con rutinas asistencias mediciones notificaciones y facturas</CommitComment>
   <PinnedBranches />
   <PublishPrompt Enabled="True" />
   <ActiveAccountPrompt Enabled="True" />

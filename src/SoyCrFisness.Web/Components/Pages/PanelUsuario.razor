@@ -1,93 +1,280 @@
 ﻿@page "/panelusuario"
 @rendermode InteractiveServer
+
+@using SoyCrFisness.Web.Models
+@using SoyCrFisness.Web.Controllers
+
 @inject SoyCrFisness.Web.Services.SesionUsuario Sesion
+@inject GimnasioController Gimnasio
 @inject NavigationManager Navegacion
 
-<PageTitle>Panel de usuario - SoyCrFisness</PageTitle>
+<PageTitle>Mi panel - SoyCrFisness</PageTitle>
 
 <div style="background-color: black;
     color: white;
     min-height: 100vh;
-    text-align: center;
-    padding: 60px 20px;
+    padding: 40px 20px;
     font-family: Arial;">
 
-    <h1 style="color: darkorange;">SoyCrFisness</h1>
-
-    <h2>Panel del usuario</h2>
-
-    <p>Bienvenido a tu gimnasio.</p>
-
-    <h3 style="color: darkorange;">Menú principal</h3>
-
-    <div style="display: flex;
-        justify-content: center;
-        flex-wrap: wrap;
-        gap: 15px;
-        margin-top: 30px;">
-
-        <button class="btn btn-warning"
-                @onclick="AbrirRutinas">
-            Mis rutinas
-        </button>
-
-        <button class="btn btn-warning"
-                @onclick="AbrirAsistencias">
-            Mis asistencias
-        </button>
-
-        <button class="btn btn-warning"
-                @onclick="AbrirProgreso">
-            Mi progreso físico
-        </button>
-
-        <button class="btn btn-warning"
-                @onclick="AbrirNotificaciones">
-            Mis notificaciones
-        </button>
-
+    <div style="text-align: center;">
+        <h1 style="color: darkorange;">SoyCrFisness</h1>
+        <h2>Mi panel personal</h2>
+        <p>Bienvenido a tu gimnasio.</p>
     </div>
 
-    <hr style="margin-top: 40px;" />
+    @if (Sesion.Rol == "Usuario")
+    {
+        <!-- MIS RUTINAS -->
 
-    <button @onclick="CerrarSesion"
-            style="background-color: darkorange;
-        color: black;
-        padding: 10px 30px;
-        border: none;
-        border-radius: 5px;">
-        Cerrar sesión
-    </button>
+        <div style="max-width: 1100px; margin: 30px auto;
+            background-color: #1B1B1B; padding: 30px;
+            border: 1px solid #383838; border-radius: 15px;">
 
+            <h3 style="color: darkorange;">Mis rutinas</h3>
+            <p>Rutinas asignadas: @rutinas.Count</p>
+
+            @if (rutinas.Count == 0)
+            {
+                <p>No tienes rutinas asignadas.</p>
+            }
+            else
+            {
+                <div class="table-responsive">
+                    <table class="table table-dark table-striped">
+                        <thead>
+                            <tr>
+                                <th>Rutina</th>
+                                <th>Ejercicios</th>
+                                <th>Entrenador</th>
+                                <th>Carga</th>
+                                <th>Vencimiento</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var rutina in rutinas)
+                            {
+                                <tr>
+                                    <td>@rutina.Nombre</td>
+                                    <td>@rutina.Ejercicios</td>
+                                    <td>@rutina.EntrenadorId</td>
+                                    <td>@rutina.PesoCargaKg kg</td>
+                                    <td>@rutina.FechaExpiracion.ToString("dd/MM/yyyy")</td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            }
+        </div>
+
+        <!-- MIS ASISTENCIAS -->
+
+        <div style="max-width: 1100px; margin: 30px auto;
+            background-color: #1B1B1B; padding: 30px;
+            border: 1px solid #383838; border-radius: 15px;">
+
+            <h3 style="color: darkorange;">Mis asistencias</h3>
+            <p>Total de asistencias: @asistencias.Count</p>
+
+            @if (asistencias.Count == 0)
+            {
+                <p>No tienes asistencias registradas.</p>
+            }
+            else
+            {
+                <div class="table-responsive">
+                    <table class="table table-dark table-striped">
+                        <thead>
+                            <tr>
+                                <th>Clase</th>
+                                <th>Fecha</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var asistencia in asistencias.OrderByDescending(a => a.Fecha))
+                            {
+                                <tr>
+                                    <td>@asistencia.TipoClase</td>
+                                    <td>@asistencia.Fecha.ToString("dd/MM/yyyy HH:mm")</td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            }
+        </div>
+
+        <!-- MI PROGRESO FÍSICO -->
+
+        <div style="max-width: 1100px; margin: 30px auto;
+            background-color: #1B1B1B; padding: 30px;
+            border: 1px solid #383838; border-radius: 15px;">
+
+            <h3 style="color: darkorange;">Mi progreso físico</h3>
+            <p>Mediciones registradas: @mediciones.Count</p>
+
+            @if (mediciones.Count == 0)
+            {
+                <p>No tienes mediciones físicas registradas.</p>
+            }
+            else
+            {
+                <div class="table-responsive">
+                    <table class="table table-dark table-striped">
+                        <thead>
+                            <tr>
+                                <th>Fecha</th>
+                                <th>Peso (kg)</th>
+                                <th>Grasa corporal (%)</th>
+                                <th>Masa muscular (kg)</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var medicion in mediciones.OrderByDescending(m => m.FechaRegistro))
+                            {
+                                <tr>
+                                    <td>@medicion.FechaRegistro.ToString("dd/MM/yyyy HH:mm")</td>
+                                    <td>@medicion.PesoKg</td>
+                                    <td>@medicion.PorcentajeGrasa</td>
+                                    <td>@medicion.MasaMuscularKg</td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            }
+        </div>
+
+        <!-- MIS NOTIFICACIONES -->
+
+        <div style="max-width: 1100px; margin: 30px auto;
+            background-color: #1B1B1B; padding: 30px;
+            border: 1px solid #383838; border-radius: 15px;">
+
+            <h3 style="color: darkorange;">Mis notificaciones</h3>
+            <p>Notificaciones recibidas: @notificaciones.Count</p>
+
+            @if (notificaciones.Count == 0)
+            {
+                <p>No tienes notificaciones.</p>
+            }
+            else
+            {
+                <div class="table-responsive">
+                    <table class="table table-dark table-striped">
+                        <thead>
+                            <tr>
+                                <th>Fecha</th>
+                                <th>Mensaje</th>
+                                <th>Tipo</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var notificacion in notificaciones.OrderByDescending(n => n.Fecha))
+                            {
+                                <tr>
+                                    <td>@notificacion.Fecha.ToString("dd/MM/yyyy HH:mm")</td>
+                                    <td>@notificacion.Mensaje</td>
+                                    <td>
+                                        @if (notificacion.EsAlertaNegativa)
+                                        {
+                                            <span style="color: salmon;">Alerta</span>
+                                        }
+                                        else
+                                        {
+                                            <span style="color: lightgreen;">Información</span>
+                                        }
+                                    </td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            }
+        </div>
+
+        <!-- MIS FACTURAS Y PAGOS -->
+
+        <div style="max-width: 1100px; margin: 30px auto;
+            background-color: #1B1B1B; padding: 30px;
+            border: 1px solid #383838; border-radius: 15px;">
+
+            <h3 style="color: darkorange;">Mis facturas y pagos</h3>
+            <p>Facturas registradas: @facturas.Count</p>
+
+            @if (facturas.Count == 0)
+            {
+                <p>No tienes facturas registradas.</p>
+            }
+            else
+            {
+                <div class="table-responsive">
+                    <table class="table table-dark table-striped">
+                        <thead>
+                            <tr>
+                                <th>Factura</th>
+                                <th>Emisión</th>
+                                <th>Vencimiento</th>
+                                <th>Monto</th>
+                                <th>Estado</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var factura in facturas.OrderByDescending(f => f.FechaEmision))
+                            {
+                                <tr>
+                                    <td>@factura.Id</td>
+                                    <td>@factura.FechaEmision.ToString("dd/MM/yyyy")</td>
+                                    <td>@factura.FechaVencimiento.ToString("dd/MM/yyyy")</td>
+                                    <td>₡@factura.Monto.ToString("N0")</td>
+                                    <td>
+                                        @if (factura.Pagada)
+                                        {
+                                            <span style="color: lightgreen;">Pagada</span>
+                                        }
+                                        else
+                                        {
+                                            <span style="color: salmon;">Pendiente</span>
+                                        }
+                                    </td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            }
+        </div>
+
+        <div style="text-align: center; margin-top: 30px;">
+            <button class="btn btn-secondary"
+                    @onclick="CerrarSesion">
+                Cerrar sesión
+            </button>
+        </div>
+    }
+    else
+    {
+        <p style="text-align: center;">Acceso no permitido.</p>
+    }
 </div>
 
 @code {
-    protected override void OnAfterRender(bool firstRender)
+    private List<Rutina> rutinas = new();
+    private List<Asistencia> asistencias = new();
+    private List<Medicion> mediciones = new();
+    private List<Notificacion> notificaciones = new();
+    private List<Factura> facturas = new();
+
+    protected override void OnInitialized()
     {
-        if (firstRender && Sesion.Rol != "Usuario")
+        if (Sesion.Rol == "Usuario")
         {
-            Navegacion.NavigateTo("/login");
+            rutinas = Gimnasio.ObtenerRutinasPorUsuario(Sesion.UsuarioId);
+            asistencias = Gimnasio.ObtenerAsistenciasPorUsuario(Sesion.UsuarioId);
+            mediciones = Gimnasio.ObtenerMedicionesPorUsuario(Sesion.UsuarioId);
+            notificaciones = Gimnasio.ObtenerNotificaciones(Sesion.UsuarioId);
+            facturas = Gimnasio.ObtenerFacturas(Sesion.UsuarioId);
         }
-    }
-
-    private void AbrirRutinas()
-    {
-        Navegacion.NavigateTo("/rutinas");
-    }
-
-    private void AbrirAsistencias()
-    {
-        Navegacion.NavigateTo("/misasistencias");
-    }
-
-    private void AbrirProgreso()
-    {
-        Navegacion.NavigateTo("/miprogreso");
-    }
-
-    private void AbrirNotificaciones()
-    {
-        Navegacion.NavigateTo("/misnotificaciones");
     }
 
     private void CerrarSesion()

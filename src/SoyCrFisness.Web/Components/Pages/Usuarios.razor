@@ -1,60 +1,134 @@
-﻿
-@page "/usuarios"
+﻿@page "/usuarios"
 @rendermode InteractiveServer
 @using SoyCrFisness.Web.Models
 @using SoyCrFisness.Repositories
 @inject IRepository<Usuario> RepositorioUsuarios
+@inject SoyCrFisness.Web.Services.SesionUsuario Sesion
 
 <PageTitle>Usuarios - SoyCrFisness</PageTitle>
 
-<h1>Usuarios registrados</h1>
+<div style="background-color: black;
+    color: white;
+    min-height: 100vh;
+    padding: 40px 20px;
+    font-family: Arial;">
 
-<p>Total de usuarios: @usuarios.Count</p>
+    <h1 style="color: darkorange; text-align: center;">
+        Administrar usuarios
+    </h1>
 
-<table class="table table-striped">
-    <thead>
-        <tr>
-            <th>Usuario</th>
-            <th>Peso (kg)</th>
-            <th>Altura (m)</th>
-            <th>IMC</th>
-            <th>Estado</th>
-            <th>Acción</th>
-        </tr>
-    </thead>
-    <tbody>
-        @foreach (var usuario in usuarios)
-        {
-            <tr>
-                <td>@usuario.NombreUsuario</td>
-                <td>@usuario.PesoKg</td>
-                <td>@((usuario.AlturaMetros > 3
-                    ? usuario.AlturaMetros / 100
-                    : usuario.AlturaMetros).ToString("0.00"))</td>
-                <td>@usuario.CalcularImc()</td>
-                <td>@(usuario.Activo ? "Activo" : "Inactivo")</td>
-                <td>
-                    <button class="btn btn-sm @(usuario.Activo ? "btn-danger" : "btn-success")"
-                            @onclick="() => CambiarEstado(usuario)">
-                        @(usuario.Activo ? "Desactivar" : "Activar")
-                    </button>
-                </td>
-            </tr>
-        }
-    </tbody>
-</table>
+    @if (Sesion.EsAdministrador())
+    {
+        <div style="max-width: 1100px;
+            margin: 30px auto;
+            background-color: #1B1B1B;
+            padding: 30px;
+            border: 1px solid #383838;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.7);">
+
+            <h3 style="color: darkorange;">
+                Usuarios registrados
+            </h3>
+
+            <p>Total de usuarios: @usuarios.Count</p>
+
+            <div class="table-responsive"
+                 style="margin-top: 20px;">
+
+                <table class="table table-dark table-striped">
+                    <thead>
+                        <tr>
+                            <th>Usuario</th>
+                            <th>Peso (kg)</th>
+                            <th>Altura (m)</th>
+                            <th>IMC</th>
+                            <th>Estado</th>
+                            <th>Acción</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        @foreach (var usuario in usuarios)
+                        {
+                            <tr>
+                                <td>@usuario.NombreUsuario</td>
+
+                                <td>@usuario.PesoKg</td>
+
+                                <td>
+                                    @((usuario.AlturaMetros > 3
+                                        ? usuario.AlturaMetros / 100
+                                        : usuario.AlturaMetros).ToString("0.00"))
+                                </td>
+
+                                <td>@usuario.CalcularImc()</td>
+
+                                <td>
+                                    @if (usuario.Activo)
+                                    {
+                                        <span style="color: lightgreen;">
+                                            Activo
+                                        </span>
+                                    }
+                                    else
+                                    {
+                                        <span style="color: salmon;">
+                                            Inactivo
+                                        </span>
+                                    }
+                                </td>
+
+                                <td>
+                                    <button class="btn btn-sm @(usuario.Activo ? "btn-danger" : "btn-success")"
+                                            @onclick="() => CambiarEstado(usuario)">
+                                        @(usuario.Activo ? "Desactivar" : "Activar")
+                                    </button>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+
+            </div>
+        </div>
+
+        <div style="text-align: center; margin-top: 30px;">
+            <a href="/administrador"
+               class="btn btn-secondary">
+                Volver al panel
+            </a>
+        </div>
+    }
+    else
+    {
+        <p style="text-align: center;">
+            Acceso no permitido.
+        </p>
+    }
+
+</div>
 
 @code {
     private List<Usuario> usuarios = new();
 
     protected override void OnInitialized()
     {
-        usuarios = RepositorioUsuarios.ObtenerTodos();
+        if (Sesion.EsAdministrador())
+        {
+            usuarios = RepositorioUsuarios.ObtenerTodos();
+        }
     }
 
     private void CambiarEstado(Usuario usuario)
     {
+        if (!Sesion.EsAdministrador())
+        {
+            return;
+        }
+
         usuario.Activo = !usuario.Activo;
+
         RepositorioUsuarios.GuardarTodos(usuarios);
     }
 }
