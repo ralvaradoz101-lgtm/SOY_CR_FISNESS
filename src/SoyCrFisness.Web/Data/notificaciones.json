@@ -705,5 +705,12 @@
     "Mensaje": "Se te asign\u00F3 la rutina \u0027Press de Cara\u0027 hasta el 12/01/2027.",
     "Fecha": "2026-12-13T12:09:46.5124013-06:00",
     "EsAlertaNegativa": false
+  },
+  {
+    "Id": "NOT-5514",
+    "DestinatarioId": "USR-45",
+    "Mensaje": "Alerta de verg\u00FCenza: Rey del sue\u00F1o - Va solo a dormir al Gym",
+    "Fecha": "2026-12-13T14:21:48.5670146-06:00",
+    "EsAlertaNegativa": true
   }
 ]

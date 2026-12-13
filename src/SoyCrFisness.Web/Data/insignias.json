@@ -358,5 +358,13 @@
     "Descripcion": "Eres Nuevo",
     "EsDeVerguenza": false,
     "FechaObtencion": "2026-11-26T00:22:50.7995676-06:00"
+  },
+  {
+    "Id": "INS-46",
+    "UsuarioId": "USR-45",
+    "Titulo": "Rey del sue\u00F1o",
+    "Descripcion": "Va solo a dormir al Gym",
+    "EsDeVerguenza": true,
+    "FechaObtencion": "2026-12-13T14:21:48.5585989-06:00"
   }
 ]

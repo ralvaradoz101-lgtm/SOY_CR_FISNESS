@@ -1,0 +1,89 @@
+﻿@page "/misnotificaciones"
+@rendermode InteractiveServer
+@using SoyCrFisness.Web.Controllers
+@using SoyCrFisness.Web.Models
+@inject GimnasioController Gimnasio
+@inject SoyCrFisness.Web.Services.SesionUsuario Sesion
+
+<PageTitle>Mis notificaciones - SoyCrFisness</PageTitle>
+
+<div style="background-color: black;
+    color: white;
+    min-height: 100vh;
+    padding: 40px;
+    font-family: Arial;">
+
+    <h1 style="color: darkorange;">Mis notificaciones</h1>
+
+    @if (Sesion.Rol == "Usuario")
+    {
+        <p>Consulta las notificaciones recibidas.</p>
+
+        @if (notificaciones.Count == 0)
+        {
+            <p>No tienes notificaciones registradas.</p>
+        }
+        else
+        {
+            <table class="table table-dark table-striped">
+                <thead>
+                    <tr>
+                        <th>Fecha</th>
+                        <th>Mensaje</th>
+                        <th>Tipo</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var notificacion in notificaciones)
+                    {
+                        <tr>
+                            <td>@notificacion.Fecha.ToString("dd/MM/yyyy")</td>
+                            <td>@notificacion.Mensaje</td>
+                            <td>
+                                @if (notificacion.EsAlertaNegativa)
+                                {
+                                    <span class="text-danger">
+                                        Alerta negativa
+                                    </span>
+                                }
+                                else
+                                {
+                                    <span class="text-success">
+                                        Notificación
+                                    </span>
+                                }
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        }
+
+        <a href="/panelusuario" class="btn btn-warning">
+            Volver al panel
+        </a>
+    }
+    else
+    {
+        <p>Acceso no permitido.</p>
+
+        <a href="/login" class="btn btn-warning">
+            Iniciar sesión
+        </a>
+    }
+
+</div>
+
+@code {
+    private List<Notificacion> notificaciones = new();
+
+    protected override void OnInitialized()
+    {
+        if (Sesion.Rol == "Usuario" &&
+            !string.IsNullOrEmpty(Sesion.UsuarioId))
+        {
+            notificaciones = Gimnasio.ObtenerNotificaciones(
+                Sesion.UsuarioId);
+        }
+    }
+}
