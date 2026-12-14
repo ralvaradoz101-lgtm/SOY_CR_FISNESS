@@ -583,5 +583,18 @@
     "Correo": "prueba4@gmail.com",
     "Edad": 50,
     "Password": "admin"
+  },
+  {
+    "NombreUsuario": "juan.alvarado",
+    "PesoKg": 160,
+    "AlturaMetros": 1.75,
+    "Meta": "",
+    "VisitasSemanales": 0,
+    "Activo": true,
+    "Id": "USR-46",
+    "Nombre": "Juan Alvarado",
+    "Correo": "juna@gmail.com",
+    "Edad": 50,
+    "Password": "Perrito10"
   }
 ]

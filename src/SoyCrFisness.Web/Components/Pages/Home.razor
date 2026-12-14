@@ -6,55 +6,62 @@
     background-size: cover;
     background-position: center;
     background-repeat: no-repeat;
-
-    color: white;
     min-height: 100vh;
-    text-align: center;
-    padding: 100px 20px;
+    padding: 80px 20px;
     font-family: Arial;">
 
-    <h1 style="color: darkorange; font-size: 48px;">
-        SoyCrFisness
-    </h1>
+    <!-- TARJETA DE BIENVENIDA -->
+    <div style="background-color: #1B1B1B;
+        max-width: 500px;
+        margin: auto;
+        padding: 35px;
+        border: 1px solid #383838;
+        border-radius: 15px;
+        text-align: center;
+        color: white;
+        box-shadow: 0 5px 20px #00000080;">
 
-    <h2>Bienvenido a tu gimnasio</h2>
+        <h1 style="color: darkorange; font-size: 42px;">
+            SoyCrFisness
+        </h1>
 
-    <p>
-        Tu espacio para consultar rutinas,
-        asistencias y progreso físico.
-    </p>
+        <h2>Bienvenido a tu gimnasio</h2>
 
-    
-    <button onclick="window.location.href='/login'"
-            style="background-color: darkorange;
-        color: black;
-        padding: 12px 30px;
-        border: none;
-        border-radius: 5px;">
+        <p style="margin-top: 15px; margin-bottom: 25px;">
+            Tu espacio para consultar rutinas,
+            asistencias y progreso físico.
+        </p>
 
-        Iniciar sesión
-    </button>
+        <div style="display: flex;
+            justify-content: center;
+            gap: 10px;
+            flex-wrap: wrap;">
 
-    
-    <button style="background-color: darkorange;
-        color: black;
-        padding: 12px 30px;
-        border: none;
-        border-radius: 5px;
-        margin-left: 10px;">
-        Registrarse
-    </button>
-    
-    
+            <a href="/login"
+               class="btn btn-warning"
+               style="padding: 12px 25px;">
+                Iniciar sesión
+            </a>
+
+            <a href="/registro"
+               class="btn btn-warning"
+               style="padding: 12px 25px;">
+                Registrarse
+            </a>
+
+        </div>
+    </div>
+
+    <!-- CRÉDITOS -->
     <p style="position: fixed;
-        bottom: 30px;
-        right: 40px;
+        bottom: 20px;
+        right: 30px;
         font-family: 'Courier New', monospace;
         font-size: 12px;
         color: darkorange;
-        letter-spacing: 1px;">
+        text-shadow: 1px 1px 3px black;">
+
         Desarrollado por Alexander Alvarado Zamora
+
     </p>
-
-
 </div>
