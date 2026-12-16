@@ -1,0 +1,98 @@
+﻿@page "/panelentrenador"
+@rendermode InteractiveServer
+@inject SoyCrFisness.Web.Services.SesionUsuario Sesion
+@inject NavigationManager Navegacion
+
+<PageTitle>Panel del entrenador - SoyCrFisness</PageTitle>
+
+<div style="background-color: black;
+    color: white;
+    min-height: 100vh;
+    text-align: center;
+    padding: 60px 20px;
+    font-family: Arial;">
+
+    <h1 style="color: darkorange;">
+        SoyCrFisness
+    </h1>
+
+    <h2>Panel del entrenador</h2>
+
+    <p>Bienvenido al sistema del gimnasio.</p>
+
+    <div style="max-width: 550px;
+        margin: 35px auto;
+        background-color: #1B1B1B;
+        padding: 35px;
+        border: 1px solid #383838;
+        border-radius: 15px;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.7);">
+
+        <h3 style="color: darkorange;">
+            Menú principal
+        </h3>
+
+        <div style="display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 15px;
+            margin-top: 30px;">
+
+            <button class="btn btn-warning"
+                    @onclick="AbrirRutinas">
+                Rutinas
+            </button>
+
+            <button class="btn btn-warning"
+                    @onclick="AbrirInsignias">
+                Insignias
+            </button>
+
+            <button class="btn btn-warning"
+                    @onclick="AbrirAsistencias">
+                Asistencias
+            </button>
+
+            <button class="btn btn-warning"
+                    @onclick="AbrirMediciones">
+                Mediciones físicas
+            </button>
+
+        </div>
+    </div>
+
+    <button class="btn btn-secondary"
+            @onclick="CerrarSesion">
+        Cerrar sesión
+    </button>
+
+</div>
+
+@code {
+    private void AbrirRutinas()
+    {
+        Navegacion.NavigateTo("/administrarrutinas");
+    }
+
+    private void AbrirInsignias()
+    {
+        Navegacion.NavigateTo("/administrarinsignias");
+    }
+
+    private void AbrirAsistencias()
+    {
+        Navegacion.NavigateTo("/administrarasistencias");
+    }
+
+    private void AbrirMediciones()
+    {
+        Navegacion.NavigateTo("/administrarmediciones");
+    }
+
+    private void CerrarSesion()
+    {
+        Sesion.Rol = "";
+        Sesion.UsuarioId = "";
+
+        Navegacion.NavigateTo("/");
+    }
+}

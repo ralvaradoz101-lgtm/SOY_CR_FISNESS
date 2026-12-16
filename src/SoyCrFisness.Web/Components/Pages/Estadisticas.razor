@@ -1,0 +1,315 @@
+﻿@page "/estadisticas"
+@rendermode InteractiveServer
+
+@using SoyCrFisness.Web.Controllers
+
+@inject GimnasioController Gimnasio
+@inject SoyCrFisness.Web.Services.SesionUsuario Sesion
+@inject NavigationManager Navegacion
+
+<PageTitle>Estadísticas - SoyCrFisness</PageTitle>
+
+<div style="background-color: black;
+    color: white;
+    min-height: 100vh;
+    padding: 40px 20px;
+    font-family: Arial;">
+
+    <h1 style="color: darkorange; text-align: center;">
+        Estadísticas del gimnasio
+    </h1>
+
+    @if (Sesion.EsAdministrador())
+    {
+        <!-- RESUMEN DE USUARIOS -->
+
+        <div style="max-width: 1100px; margin: 30px auto;
+            background-color: #1B1B1B; padding: 30px;
+            border: 1px solid #383838; border-radius: 15px;">
+
+            <h3 style="color: darkorange;">Resumen de usuarios</h3>
+
+            <p>Total de usuarios: @usuarios.Count</p>
+            <p>Usuarios activos: @usuarios.Count(u => u.Activo)</p>
+            <p>Usuarios inactivos: @usuarios.Count(u => !u.Activo)</p>
+        </div>
+
+        <!-- CONSULTAR ASISTENCIAS -->
+
+        <div style="max-width: 1100px; margin: 30px auto;
+            background-color: #1B1B1B; padding: 30px;
+            border: 1px solid #383838; border-radius: 15px;">
+
+            <h3 style="color: darkorange;">Consultar asistencias</h3>
+
+            <p>Fecha inicial</p>
+            <input type="date"
+                   class="form-control"
+                   @bind="fechaInicio"
+                   @bind:format="yyyy-MM-dd" />
+
+            <p style="margin-top: 15px;">Fecha final</p>
+            <input type="date"
+                   class="form-control"
+                   @bind="fechaFin"
+                   @bind:format="yyyy-MM-dd" />
+
+            <button class="btn btn-warning"
+                    style="margin-top: 20px;"
+                    @onclick="Consultar">
+                Consultar
+            </button>
+
+            @if (!string.IsNullOrEmpty(mensaje))
+            {
+                <p style="color: salmon; margin-top: 15px;">
+                    @mensaje
+                </p>
+            }
+
+            <p style="margin-top: 20px;">
+                Total de asistencias: @asistencias.Count
+            </p>
+        </div>
+
+        <!-- RANKING DE ASISTENCIAS -->
+
+        <div style="max-width: 1100px; margin: 30px auto;
+            background-color: #1B1B1B; padding: 30px;
+            border: 1px solid #383838; border-radius: 15px;">
+
+            <h3 style="color: darkorange;">Top 10 de asistencias</h3>
+
+            @if (ranking.Count == 0)
+            {
+                <p>No hay asistencias en las fechas seleccionadas.</p>
+            }
+            else
+            {
+                <div class="table-responsive">
+                    <table class="table table-dark table-striped">
+                        <thead>
+                            <tr>
+                                <th>Posición</th>
+                                <th>Usuario</th>
+                                <th>Asistencias</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @{
+                                int posicion = 1;
+                            }
+
+                            @foreach (var registro in ranking.Take(10))
+                            {
+                                <tr>
+                                    <td>@posicion</td>
+                                    <td>@ObtenerNombre(registro.Key)</td>
+                                    <td>@registro.Value</td>
+                                </tr>
+
+                                posicion++;
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            }
+        </div>
+
+        <!-- HISTORIAL DE ASISTENCIAS -->
+
+        <div style="max-width: 1100px; margin: 30px auto;
+            background-color: #1B1B1B; padding: 30px;
+            border: 1px solid #383838; border-radius: 15px;">
+
+            <h3 style="color: darkorange;">Historial de asistencias</h3>
+
+            @if (asistencias.Count == 0)
+            {
+                <p>No hay asistencias registradas en este período.</p>
+            }
+            else
+            {
+                <div class="table-responsive">
+                    <table class="table table-dark table-striped">
+                        <thead>
+                            <tr>
+                                <th>Usuario</th>
+                                <th>Clase</th>
+                                <th>Fecha</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var asistencia in asistencias)
+                            {
+                                <tr>
+                                    <td>@ObtenerNombre(asistencia.UsuarioId)</td>
+                                    <td>@asistencia.TipoClase</td>
+                                    <td>@asistencia.Fecha.ToString("dd/MM/yyyy HH:mm")</td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            }
+        </div>
+
+        <!-- PROGRESO FÍSICO -->
+
+        <div style="max-width: 1100px; margin: 30px auto;
+            background-color: #1B1B1B; padding: 30px;
+            border: 1px solid #383838; border-radius: 15px;">
+
+            <h3 style="color: darkorange;">Progreso físico de usuarios</h3>
+
+            <p>Seleccione un usuario</p>
+
+            <select class="form-select" @bind="usuarioSeleccionado">
+                <option value="">Seleccione un usuario</option>
+
+                @foreach (var usuario in usuarios)
+                {
+                    <option value="@usuario.Id">
+                        @usuario.Nombre (@usuario.Id)
+                    </option>
+                }
+            </select>
+
+            <button class="btn btn-warning"
+                    style="margin-top: 20px;"
+                    @onclick="ConsultarMediciones">
+                Consultar progreso
+            </button>
+
+            @if (mediciones.Count == 0)
+            {
+                <p style="margin-top: 20px;">
+                    No hay mediciones para mostrar.
+                </p>
+            }
+            else
+            {
+                <p style="margin-top: 20px;">
+                    Variación de peso:
+                    @variacionPeso.ToString("N2") kg
+                </p>
+
+                <div class="table-responsive">
+                    <table class="table table-dark table-striped">
+                        <thead>
+                            <tr>
+                                <th>Fecha</th>
+                                <th>Peso (kg)</th>
+                                <th>Grasa (%)</th>
+                                <th>Masa muscular (kg)</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var medicion in mediciones)
+                            {
+                                <tr>
+                                    <td>@medicion.FechaRegistro.ToString("dd/MM/yyyy")</td>
+                                    <td>@medicion.PesoKg</td>
+                                    <td>@medicion.PorcentajeGrasa</td>
+                                    <td>@medicion.MasaMuscularKg</td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            }
+        </div>
+
+        <div style="text-align: center;">
+            <button class="btn btn-secondary"
+                    @onclick="Volver">
+                Volver al administrador
+            </button>
+        </div>
+    }
+    else
+    {
+        <p style="text-align: center;">Acceso no permitido.</p>
+    }
+</div>
+
+@code {
+    private List<Usuario> usuarios = new();
+    private List<Asistencia> asistencias = new();
+    private List<Medicion> mediciones = new();
+
+    private Dictionary<string, int> ranking = new();
+
+    private DateTime fechaInicio = DateTime.Today.AddDays(-30);
+    private DateTime fechaFin = DateTime.Today;
+
+    private string usuarioSeleccionado = "";
+    private string mensaje = "";
+
+    private double variacionPeso = 0;
+
+    protected override void OnInitialized()
+    {
+        if (Sesion.EsAdministrador())
+        {
+            usuarios = Gimnasio.ObtenerUsuarios();
+            Consultar();
+        }
+    }
+
+    private void Consultar()
+    {
+        mensaje = "";
+
+        if (fechaInicio > fechaFin)
+        {
+            mensaje = "La fecha inicial no puede ser mayor que la final.";
+            return;
+        }
+
+        asistencias = Gimnasio.ObtenerAsistenciasPorFechas(
+            fechaInicio, fechaFin);
+
+        ranking = Gimnasio.ObtenerRankingAsistencias(
+            fechaInicio, fechaFin);
+    }
+
+    private string ObtenerNombre(string usuarioId)
+    {
+        var usuario = usuarios.Find(u => u.Id == usuarioId);
+
+        if (usuario == null)
+        {
+            return usuarioId;
+        }
+
+        return usuario.Nombre;
+    }
+
+    private void ConsultarMediciones()
+    {
+        mediciones.Clear();
+        variacionPeso = 0;
+
+        if (string.IsNullOrEmpty(usuarioSeleccionado))
+        {
+            return;
+        }
+
+        mediciones = Gimnasio.ObtenerMedicionesPorUsuario(
+            usuarioSeleccionado);
+
+        if (mediciones.Count >= 2)
+        {
+            double pesoReciente = mediciones[0].PesoKg;
+            double pesoAnterior = mediciones[^1].PesoKg;
+
+            variacionPeso = pesoReciente - pesoAnterior;
+        }
+    }
+
+    private void Volver()
+    {
+        Navegacion.NavigateTo("/administrador");
+    }
+}

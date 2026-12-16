@@ -1,0 +1,98 @@
+﻿
+@page "/login"
+@rendermode InteractiveServer
+
+@using SoyCrFisness.Web.Controllers
+@inject AuthController Auth
+@inject SoyCrFisness.Web.Services.SesionUsuario Sesion
+@inject NavigationManager Navegacion
+
+<PageTitle>Iniciar sesión - SoyCrFisness</PageTitle>
+
+<div style="background-color: black;
+            color: white;
+            min-height: 100vh;
+            padding: 40px 20px;
+            font-family: Arial;">
+
+    <h1 style="color: darkorange; text-align: center;">
+        SoyCrFisness
+    </h1>
+
+    <h2 style="text-align: center; margin-bottom: 30px;">
+        Iniciar sesión
+    </h2>
+
+    <div style="background-color: #1B1B1B;
+                max-width: 420px;
+                margin: auto;
+                padding: 30px;
+                border: 1px solid #383838;
+                border-radius: 15px;">
+
+        <div style="margin-bottom: 20px;">
+            <label>Identificador</label>
+            <input class="form-control"
+                   placeholder="Ingrese su identificador"
+                   @bind="identificador"
+                   @bind:event="oninput" />
+        </div>
+
+        <div style="margin-bottom: 25px;">
+            <label>Contraseña</label>
+            <input class="form-control"
+                   type="password"
+                   placeholder="Ingrese su contraseña"
+                   @bind="password"
+                   @bind:event="oninput" />
+        </div>
+
+        <button class="btn btn-warning w-100"
+                @onclick="Ingresar">
+            Ingresar
+        </button>
+
+        @if (!string.IsNullOrEmpty(mensaje))
+        {
+            <p style="color: orange; margin-top: 15px;">
+                @mensaje
+            </p>
+        }
+
+        <p style="text-align: center; margin-top: 25px;">
+            <a href="/" style="color: darkorange;">
+                Volver al inicio
+            </a>
+        </p>
+    </div>
+</div>
+
+@code {
+    private string identificador = "";
+    private string password = "";
+    private string mensaje = "";
+
+    private void Ingresar()
+    {
+        if (Auth.IniciarSesionAdministrador(identificador, password))
+        {
+            Sesion.Rol = "Administrador";
+            Navegacion.NavigateTo("/administrador");
+        }
+        else if (Auth.IniciarSesionUsuario(identificador, password) is var usuario && usuario != null)
+        {
+            Sesion.Rol = "Usuario";
+            Sesion.UsuarioId = usuario.Id;
+            Navegacion.NavigateTo("/panelusuario");
+        }
+        else if (Auth.IniciarSesionEntrenador(identificador, password) != null)
+        {
+            Sesion.Rol = "Entrenador";
+            Navegacion.NavigateTo("/panelentrenador");
+        }
+        else
+        {
+            mensaje = "Identificador o contraseña incorrectos.";
+        }
+    }
+}

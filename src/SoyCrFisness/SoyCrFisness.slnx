@@ -1,3 +1,7 @@
 <Solution>
+  <Folder Name="/Test/">
+    <Project Path="../../Test/SoyCrFisness.Tests/SoyCrFisness.Tests.csproj" Id="e63254f1-9ad3-407a-a802-7b6a1918c601" />
+  </Folder>
+  <Project Path="../SoyCrFisness.Web/SoyCrFisness.Web.csproj" Id="71051738-b1d6-4443-8ae4-b6dedeb1f411" />
   <Project Path="SoyCrFisness.csproj" />
 </Solution>

@@ -1,0 +1,75 @@
+﻿@page "/administrador"
+@rendermode InteractiveServer
+
+@inject SoyCrFisness.Web.Services.SesionUsuario Sesion
+@inject NavigationManager Navegacion
+
+<PageTitle>Administrador - SoyCrFisness</PageTitle>
+
+<div style="background-color: black;
+    color: white;
+    min-height: 100vh;
+    text-align: center;
+    padding: 60px 20px;
+    font-family: Arial;">
+
+    <h1 style="color: darkorange;">SoyCrFisness</h1>
+
+    <h2>Panel del administrador</h2>
+
+    <p>Bienvenido al sistema de administración del gimnasio.</p>
+
+    <h3 style="color: darkorange;">Menú principal</h3>
+
+    <div style="display: flex;
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 15px;
+        margin-top: 30px;">
+
+        <a href="/usuarios" class="btn btn-warning">
+            Administrar usuarios
+        </a>
+
+        <a href="/facturas" class="btn btn-warning">
+            Facturas y pagos
+        </a>
+
+        <a href="/notificaciones" class="btn btn-warning">
+            Notificaciones
+        </a>
+
+        <a href="/estadisticas" class="btn btn-warning">
+            Estadísticas y reportes
+        </a>
+
+    </div>
+
+    <hr style="margin-top: 40px;" />
+
+    <button @onclick="CerrarSesion"
+            style="background-color: darkorange;
+        color: black;
+        padding: 10px 30px;
+        border: none;
+        border-radius: 5px;">
+        Cerrar sesión
+    </button>
+
+</div>
+
+@code {
+    protected override void OnAfterRender(bool firstRender)
+    {
+        if (firstRender && !Sesion.EsAdministrador())
+        {
+            Navegacion.NavigateTo("/login");
+        }
+    }
+
+    private void CerrarSesion()
+    {
+        Sesion.Rol = "";
+        Navegacion.NavigateTo("/");
+    }
+}

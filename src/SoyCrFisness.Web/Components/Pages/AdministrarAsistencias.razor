@@ -1,0 +1,237 @@
+﻿@page "/administrarasistencias"
+@rendermode InteractiveServer
+@using SoyCrFisness.Web.Controllers
+@using SoyCrFisness.Web.Models
+@inject GimnasioController Gimnasio
+@inject SoyCrFisness.Web.Services.SesionUsuario Sesion
+
+<PageTitle>Administrar asistencias - SoyCrFisness</PageTitle>
+
+<div style="background-color: black;
+    color: white;
+    min-height: 100vh;
+    padding: 40px 20px;
+    font-family: Arial;">
+
+    <h1 style="color: darkorange; text-align: center;">
+        Administrar asistencias
+    </h1>
+
+    @if (Sesion.Rol == "Entrenador")
+    {
+        <!-- Tarjeta para registrar asistencias -->
+
+        <div style="max-width: 450px;
+            margin: 30px auto;
+            background-color: #1B1B1B;
+            padding: 30px;
+            border: 1px solid #383838;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.7);">
+
+            <h3 style="color: darkorange;">
+                Registrar asistencia
+            </h3>
+
+            <p>Usuario</p>
+
+            <select class="form-select" @bind="usuarioId">
+                <option value="">Seleccione un usuario</option>
+
+                @foreach (var usuario in usuarios)
+                {
+                    <option value="@usuario.Id">
+                        @usuario.NombreUsuario (@usuario.Id)
+                    </option>
+                }
+            </select>
+
+            <p style="margin-top: 15px;">
+                Clase o actividad
+            </p>
+
+            <input class="form-control"
+                   @bind="tipoClase"
+                   placeholder="Ejemplo: Entrenamiento funcional" />
+
+            <div style="margin-top: 25px;">
+
+                <button class="btn btn-warning"
+                        @onclick="Registrar">
+                    Registrar asistencia
+                </button>
+
+            </div>
+
+            @if (!string.IsNullOrEmpty(mensaje))
+            {
+                <p style="color: orange; margin-top: 20px;">
+                    @mensaje
+                </p>
+            }
+
+        </div>
+
+        <!-- Tarjeta para consultar asistencias -->
+
+        <div style="max-width: 850px;
+            margin: 30px auto;
+            background-color: #1B1B1B;
+            padding: 30px;
+            border: 1px solid #383838;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.7);">
+
+            <h3 style="color: darkorange;">
+                Consultar asistencias
+            </h3>
+
+            <p>
+                Selecciona un usuario para consultar su historial.
+            </p>
+
+            <div style="max-width: 390px;">
+
+                <select class="form-select"
+                        @bind="usuarioConsulta">
+
+                    <option value="">Seleccione un usuario</option>
+
+                    @foreach (var usuario in usuarios)
+                    {
+                        <option value="@usuario.Id">
+                            @usuario.NombreUsuario (@usuario.Id)
+                        </option>
+                    }
+                </select>
+
+                <div style="margin-top: 20px;">
+
+                    <button class="btn btn-warning"
+                            @onclick="Consultar">
+                        Consultar asistencias
+                    </button>
+
+                </div>
+
+            </div>
+
+            @if (asistencias.Count > 0)
+            {
+                <div class="table-responsive"
+                     style="margin-top: 25px;">
+
+                    <table class="table table-dark table-striped">
+                        <thead>
+                            <tr>
+                                <th>Identificador</th>
+                                <th>Clase o actividad</th>
+                                <th>Fecha</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+                            @foreach (var asistencia in asistencias)
+                            {
+                                <tr>
+                                    <td>@asistencia.Id</td>
+
+                                    <td>@asistencia.TipoClase</td>
+
+                                    <td>
+                                        @asistencia.Fecha.ToString("dd/MM/yyyy HH:mm")
+                                    </td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+
+                </div>
+            }
+            else if (consultaRealizada)
+            {
+                <p style="margin-top: 20px;">
+                    Este usuario no tiene asistencias registradas.
+                </p>
+            }
+
+        </div>
+
+        <div style="text-align: center; margin-top: 30px;">
+
+            <a href="/panelentrenador"
+               class="btn btn-secondary">
+                Volver al panel
+            </a>
+
+        </div>
+    }
+    else
+    {
+        <p style="text-align: center;">
+            Acceso no permitido.
+        </p>
+    }
+
+</div>
+
+@code {
+    private List<Usuario> usuarios = new();
+    private List<Asistencia> asistencias = new();
+
+    private string usuarioId = "";
+    private string tipoClase = "";
+    private string usuarioConsulta = "";
+    private string mensaje = "";
+    private bool consultaRealizada = false;
+
+    protected override void OnInitialized()
+    {
+        if (Sesion.Rol == "Entrenador")
+        {
+            usuarios = Gimnasio.ObtenerUsuarios();
+        }
+    }
+
+    private void Registrar()
+    {
+        if (Sesion.Rol != "Entrenador")
+        {
+            return;
+        }
+
+        if (string.IsNullOrWhiteSpace(usuarioId) ||
+            string.IsNullOrWhiteSpace(tipoClase))
+        {
+            mensaje = "Seleccione un usuario e indique la actividad.";
+            return;
+        }
+
+        Gimnasio.RegistrarAsistencia(usuarioId, tipoClase);
+
+        mensaje = "Asistencia registrada correctamente.";
+
+        if (usuarioConsulta == usuarioId)
+        {
+            asistencias = Gimnasio.ObtenerAsistenciasPorUsuario(usuarioId);
+            consultaRealizada = true;
+        }
+
+        usuarioId = "";
+        tipoClase = "";
+    }
+
+    private void Consultar()
+    {
+        if (Sesion.Rol != "Entrenador" ||
+            string.IsNullOrEmpty(usuarioConsulta))
+        {
+            asistencias.Clear();
+            consultaRealizada = false;
+            return;
+        }
+
+        asistencias = Gimnasio.ObtenerAsistenciasPorUsuario(usuarioConsulta);
+        consultaRealizada = true;
+    }
+}

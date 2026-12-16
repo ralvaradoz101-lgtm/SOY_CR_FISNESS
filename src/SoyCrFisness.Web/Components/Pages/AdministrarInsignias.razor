@@ -1,0 +1,245 @@
+﻿@page "/administrarinsignias"
+@rendermode InteractiveServer
+@using SoyCrFisness.Web.Controllers
+@using SoyCrFisness.Web.Models
+@inject GimnasioController Gimnasio
+@inject SoyCrFisness.Web.Services.SesionUsuario Sesion
+
+<PageTitle>Administrar insignias - SoyCrFisness</PageTitle>
+
+<div style="background-color: black;
+    color: white;
+    min-height: 100vh;
+    padding: 40px 20px;
+    font-family: Arial;">
+
+    <h1 style="color: darkorange; text-align: center;">
+        Administrar insignias
+    </h1>
+
+    @if (Sesion.Rol == "Entrenador")
+    {
+        <div style="max-width: 450px;
+            margin: 30px auto;
+            background-color: #1B1B1B;
+            padding: 30px;
+            border: 1px solid #383838;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.7);">
+
+            <h3 style="color: darkorange;">
+                Otorgar insignia
+            </h3>
+
+            <p>Usuario</p>
+
+            <select class="form-select" @bind="usuarioId">
+                <option value="">Seleccione un usuario</option>
+
+                @foreach (var usuario in usuarios)
+                {
+                    <option value="@usuario.Id">
+                        @usuario.NombreUsuario (@usuario.Id)
+                    </option>
+                }
+            </select>
+
+            <p style="margin-top: 15px;">
+                Tipo de insignia
+            </p>
+
+            <select class="form-select" @bind="tipoInsignia">
+                <option value="Positiva">Positiva</option>
+                <option value="Negativa">Negativa</option>
+            </select>
+
+            <p style="margin-top: 15px;">Título</p>
+
+            <input class="form-control" @bind="titulo" />
+
+            <p style="margin-top: 15px;">Descripción</p>
+
+            <textarea class="form-control"
+                      rows="3"
+                      @bind="descripcion"></textarea>
+
+            <br />
+
+            <button class="btn btn-warning"
+                    @onclick="Otorgar">
+                Otorgar insignia
+            </button>
+
+            @if (!string.IsNullOrEmpty(mensaje))
+            {
+                <p style="color: orange; margin-top: 20px;">
+                    @mensaje
+                </p>
+            }
+
+        </div>
+
+        <div style="max-width: 450px;
+            margin: 30px auto;
+            background-color: #1B1B1B;
+            padding: 30px;
+            border: 1px solid #383838;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.7);">
+
+            <h3 style="color: darkorange;">
+                Consultar insignias
+            </h3>
+
+            <p>Selecciona un usuario para consultar sus insignias.</p>
+
+            <select class="form-select" @bind="usuarioConsulta">
+                <option value="">Seleccione un usuario</option>
+
+                @foreach (var usuario in usuarios)
+                {
+                    <option value="@usuario.Id">
+                        @usuario.NombreUsuario (@usuario.Id)
+                    </option>
+                }
+            </select>
+
+            <br />
+
+            <button class="btn btn-warning"
+                    @onclick="Consultar">
+                Consultar
+            </button>
+
+            @if (insignias.Count > 0)
+            {
+                <div class="table-responsive"
+                     style="margin-top: 20px;">
+
+                    <table class="table table-dark table-striped">
+                        <thead>
+                            <tr>
+                                <th>Título</th>
+                                <th>Descripción</th>
+                                <th>Tipo</th>
+                                <th>Fecha</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+                            @foreach (var insignia in insignias)
+                            {
+                                <tr>
+                                    <td>@insignia.Titulo</td>
+                                    <td>@insignia.Descripcion</td>
+                                    <td>
+                                        @(insignia.EsDeVerguenza
+                                            ? "Negativa"
+                                            : "Positiva")
+                                    </td>
+                                    <td>
+                                        @insignia.FechaObtencion.ToString("dd/MM/yyyy")
+                                    </td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+
+                </div>
+            }
+            else if (consultaRealizada)
+            {
+                <p style="margin-top: 20px;">
+                    Este usuario no tiene insignias registradas.
+                </p>
+            }
+
+        </div>
+
+        <div style="text-align: center; margin-top: 30px;">
+            <a href="/panelentrenador"
+               class="btn btn-secondary">
+                Volver al panel
+            </a>
+        </div>
+    }
+    else
+    {
+        <p style="text-align: center;">
+            Acceso no permitido.
+        </p>
+    }
+
+</div>
+
+@code {
+    private List<Usuario> usuarios = new();
+    private List<Insignia> insignias = new();
+
+    private string usuarioId = "";
+    private string titulo = "";
+    private string descripcion = "";
+    private string tipoInsignia = "Positiva";
+
+    private string usuarioConsulta = "";
+    private string mensaje = "";
+    private bool consultaRealizada = false;
+
+    protected override void OnInitialized()
+    {
+        if (Sesion.Rol == "Entrenador")
+        {
+            usuarios = Gimnasio.ObtenerUsuarios();
+        }
+    }
+
+    private void Otorgar()
+    {
+        if (Sesion.Rol != "Entrenador")
+        {
+            return;
+        }
+
+        if (string.IsNullOrWhiteSpace(usuarioId) ||
+            string.IsNullOrWhiteSpace(titulo) ||
+            string.IsNullOrWhiteSpace(descripcion))
+        {
+            mensaje = "Complete todos los campos.";
+            return;
+        }
+
+        bool esNegativa = tipoInsignia == "Negativa";
+
+        Gimnasio.OtorgarInsignia(
+            usuarioId,
+            titulo,
+            descripcion,
+            esNegativa);
+
+        mensaje = "Insignia " + tipoInsignia.ToLower()
+                + " otorgada correctamente.";
+
+        if (usuarioConsulta == usuarioId)
+        {
+            insignias = Gimnasio.ObtenerInsigniasPorUsuario(usuarioId);
+            consultaRealizada = true;
+        }
+
+        titulo = "";
+        descripcion = "";
+    }
+
+    private void Consultar()
+    {
+        if (Sesion.Rol != "Entrenador" ||
+            string.IsNullOrEmpty(usuarioConsulta))
+        {
+            insignias.Clear();
+            consultaRealizada = false;
+            return;
+        }
+
+        insignias = Gimnasio.ObtenerInsigniasPorUsuario(usuarioConsulta);
+        consultaRealizada = true;
+    }
+}

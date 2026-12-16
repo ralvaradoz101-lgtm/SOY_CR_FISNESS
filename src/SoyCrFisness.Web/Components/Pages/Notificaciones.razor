@@ -1,0 +1,84 @@
+﻿
+@page "/notificaciones"
+@using SoyCrFisness.Web.Models
+@using SoyCrFisness.Repositories
+@inject IRepository<Notificacion> RepositorioNotificaciones
+
+<PageTitle>Notificaciones - SoyCrFisness</PageTitle>
+
+<h1>Notificaciones del gimnasio</h1>
+
+<div class="row g-3 mb-4">
+    <div class="col-md-4">
+        <div class="card shadow-sm">
+            <div class="card-body">
+                <h6 class="text-muted">Total de notificaciones</h6>
+                <h2>@notificaciones.Count</h2>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <div class="card shadow-sm border-success">
+            <div class="card-body">
+                <h6 class="text-success">Informativas</h6>
+                <h2 class="text-success">
+                    @notificaciones.Count(n => !n.EsAlertaNegativa)
+                </h2>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <div class="card shadow-sm border-danger">
+            <div class="card-body">
+                <h6 class="text-danger">Alertas negativas</h6>
+                <h2 class="text-danger">
+                    @notificaciones.Count(n => n.EsAlertaNegativa)
+                </h2>
+            </div>
+        </div>
+    </div>
+</div>
+
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>Destinatario</th>
+            <th>Mensaje</th>
+            <th>Fecha</th>
+            <th>Tipo</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var notificacion in notificaciones)
+        {
+            <tr>
+                <td>@notificacion.Id</td>
+                <td>@notificacion.DestinatarioId</td>
+                <td>@notificacion.Mensaje</td>
+                <td>@notificacion.Fecha.ToString("dd/MM/yyyy")</td>
+                <td>
+                    @if (notificacion.EsAlertaNegativa)
+                    {
+                        <span class="badge bg-danger">Alerta</span>
+                    }
+                    else
+                    {
+                        <span class="badge bg-success">Informativa</span>
+                    }
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+@code {
+    private List<Notificacion> notificaciones = new();
+
+    protected override void OnInitialized()
+    {
+        notificaciones = RepositorioNotificaciones.ObtenerTodos();
+    }
+}

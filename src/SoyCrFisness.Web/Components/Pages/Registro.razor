@@ -1,0 +1,170 @@
+﻿
+@page "/registro"
+@rendermode InteractiveServer
+
+@using SoyCrFisness.Web.Models
+@using SoyCrFisness.Web.Controllers
+
+@inject AuthController Auth
+@inject NavigationManager Navegacion
+
+<PageTitle>Registrarse - SoyCrFisness</PageTitle>
+
+<div style="background-color: black;
+            color: white;
+            min-height: 100vh;
+            padding: 40px 20px;
+            font-family: Arial;">
+
+    <h1 style="color: darkorange; text-align: center;">
+        SoyCrFisness
+    </h1>
+
+    <h2 style="text-align: center; margin-bottom: 30px;">
+        Registro de usuario
+    </h2>
+
+    <!-- TARJETA DEL FORMULARIO -->
+    <div style="background-color: #1B1B1B;
+                max-width: 420px;
+                margin: auto;
+                padding: 30px;
+                border: 1px solid #383838;
+                border-radius: 15px;">
+
+        <div style="margin-bottom: 15px;">
+            <label>Nombre completo</label>
+            <input class="form-control"
+                   placeholder="Ejemplo: Juan Alvarado"
+                   @bind="nombre" />
+        </div>
+
+        <div style="margin-bottom: 15px;">
+            <label>Nombre de usuario</label>
+            <input class="form-control"
+                   placeholder="Ejemplo: juan.alvarado"
+                   @bind="nombreUsuario" />
+        </div>
+
+        <div style="margin-bottom: 15px;">
+            <label>Correo electrónico</label>
+            <input class="form-control"
+                   type="email"
+                   placeholder="Ejemplo: juan@gmail.com"
+                   @bind="correo" />
+        </div>
+
+        <div style="margin-bottom: 15px;">
+            <label>Edad (años)</label>
+            <InputNumber class="form-control"
+                         @bind-Value="edad" />
+        </div>
+
+        <div style="margin-bottom: 15px;">
+            <label>Peso (kg)</label>
+            <InputNumber class="form-control"
+                         @bind-Value="peso" />
+        </div>
+
+        <div style="margin-bottom: 15px;">
+            <label>Altura (centímetros)</label>
+            <InputNumber class="form-control"
+                         @bind-Value="alturaCm" />
+
+            <small style="color: #bbbbbb;">
+                Ejemplo: 175 equivale a 1,75 metros.
+            </small>
+        </div>
+
+        <div style="margin-bottom: 20px;">
+            <label>Contraseña</label>
+            <input class="form-control"
+                   type="password"
+                   placeholder="Mínimo 6 caracteres"
+                   @bind="password" />
+        </div>
+
+        <button class="btn btn-warning w-100"
+                @onclick="Registrar">
+            Crear cuenta
+        </button>
+
+        @if (!string.IsNullOrEmpty(mensaje))
+        {
+            <p style="color: orange; margin-top: 15px;">
+                @mensaje
+            </p>
+        }
+
+        <p style="text-align: center; margin-top: 25px;">
+            <a href="/" style="color: darkorange;">
+                Volver al inicio
+            </a>
+        </p>
+    </div>
+</div>
+
+@code {
+    private string nombre = "";
+    private string nombreUsuario = "";
+    private string correo = "";
+    private string password = "";
+    private string mensaje = "";
+
+    private int edad;
+    private double peso;
+    private double alturaCm;
+
+    private void Registrar()
+    {
+        // Verificar que los campos estén completos.
+        if (string.IsNullOrWhiteSpace(nombre) ||
+            string.IsNullOrWhiteSpace(nombreUsuario) ||
+            string.IsNullOrWhiteSpace(correo) ||
+            string.IsNullOrWhiteSpace(password))
+        {
+            mensaje = "Complete todos los campos.";
+            return;
+        }
+
+        // Validar edad, peso y altura.
+        if (edad <= 0 || peso <= 0 ||
+            alturaCm < 50 || alturaCm > 250)
+        {
+            mensaje = "Revise la edad, el peso y la altura.";
+            return;
+        }
+
+        // Validar contraseña.
+        if (password.Length < 6)
+        {
+            mensaje = "La contraseña debe tener al menos 6 caracteres.";
+            return;
+        }
+
+        // Crear el usuario.
+        Usuario nuevo = new Usuario
+        {
+            Nombre = nombre.Trim(),
+            NombreUsuario = nombreUsuario.Trim(),
+            Correo = correo.Trim(),
+            Edad = edad,
+            PesoKg = peso,
+            AlturaMetros = alturaCm / 100,
+            Password = password,
+            Activo = true
+        };
+
+        // Guardar el usuario.
+        bool registrado = Auth.RegistrarUsuario(nuevo);
+
+        if (registrado)
+        {
+            Navegacion.NavigateTo("/login");
+        }
+        else
+        {
+            mensaje = "No se pudo registrar. Revise si el usuario ya existe.";
+        }
+    }
+}

@@ -7,6 +7,14 @@ namespace SoyCrFisness.Views
 {
     public class UsuarioDashboardForm : Form
     {
+        private readonly Button _btnCambiarPassword = new()
+        {
+            Left = 580,
+            Top = 75,
+            Width = 180,
+            Height = 30,
+            Text = "Cambiar contraseña"
+        };
         private readonly Usuario _usuario;
         private readonly GimnasioController _gimnasioController;
 
@@ -171,7 +179,7 @@ namespace SoyCrFisness.Views
                 Top = 45,
                 Width = 740,
                 Height = 22,
-                Text = $"Peso: {_usuario.PesoKg:F1} kg | Altura: {_usuario.AlturaMetros:F2} m | IMC Actual: {_usuario.CalcularImc():F2}"
+                Text = $"Peso: {_usuario.PesoKg:F1} kg | Altura: {(_usuario.AlturaMetros > 3 ? _usuario.AlturaMetros / 100 : _usuario.AlturaMetros):F2} m | IMC Actual: {_usuario.CalcularImc():F2}"
             };
 
             var lblClase = new Label
@@ -193,7 +201,51 @@ namespace SoyCrFisness.Views
             _cmbClase.SelectedIndex = 0;
 
             _btnRegistrarAsistencia.Click += AlHacerClicRegistrarAsistencia;
+            _btnCambiarPassword.Click += AlHacerClicCambiarPassword;
             _btnRegistrarMedicion.Click += AlHacerClicRegistrarMedicion;
+
+            var btnFacturas = new Button
+            {
+                Left = 580,
+                Top = 110,
+                Width = 180,
+                Height = 30,
+                Text = "Mis facturas"
+            };
+
+            Controls.Add(btnFacturas);
+            btnFacturas.Click += (sender, e) =>
+            {
+                var facturas = _gimnasioController.ObtenerFacturas(_usuario.Id);
+
+                if (facturas.Count == 0)
+                {
+                    MessageBox.Show("Todavía no tiene facturas.");
+                    return;
+                }
+
+                string mensaje = "";
+
+                foreach (var factura in facturas)
+                {
+                    string estado = factura.Pagada ? "Pagada" : "Pendiente";
+
+                    mensaje +=
+                        $"SOYCRFISNESS - FACTURA\n\n" +
+                        $"Factura N.º: {factura.Id}\n" +
+                        $"Cliente: {_usuario.Nombre}\n" +
+                        $"Usuario: {_usuario.Id}\n" +
+                        $"Periodo: {factura.FechaVencimiento:MMMM yyyy}\n" +
+                        $"Fecha de emisión: {factura.FechaEmision:dd/MM/yyyy}\n" +
+                        $"Vencimiento: {factura.FechaVencimiento:dd/MM/yyyy}\n" +
+                        $"------------------------------\n" +
+                        $"Mensualidad: ₡{factura.Monto:N0}\n" +
+                        $"Estado: {estado}\n\n";
+                }
+
+                MessageBox.Show(mensaje, "Factura SoyCrFisness");
+            };
+
 
             var lblRutinas = new Label
             {
@@ -278,6 +330,8 @@ namespace SoyCrFisness.Views
 
 
             Controls.AddRange(
+               
+                _btnCambiarPassword,
                 lblTitulo,
                 lblMetricas,
 
@@ -569,5 +623,25 @@ namespace SoyCrFisness.Views
                 out resultado
             );
         }
+        private void AlHacerClicCambiarPassword(object? sender, EventArgs e)
+        {
+            string actual = Microsoft.VisualBasic.Interaction.InputBox(
+                "Contraseña actual:", "Cambiar contraseña");
+
+            string nueva = Microsoft.VisualBasic.Interaction.InputBox(
+                "Nueva contraseña:", "Cambiar contraseña");
+
+            if (_gimnasioController.CambiarPassword(_usuario.Id, actual, nueva))
+            {
+                MessageBox.Show("Contraseña cambiada correctamente.");
+            }
+            else
+            {
+                MessageBox.Show("Contraseña actual incorrecta o nueva contraseña vacía.");
+            }
+        }
+
+
+
     }
 }

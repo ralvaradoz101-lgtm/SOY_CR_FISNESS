@@ -3,12 +3,60 @@ using SoyCrFisness.Repositories;
 
 namespace SoyCrFisness.Utils
 {
+    /// <summary>
+    /// Genera los datos iniciales de prueba del gimnasio.
+    /// </summary>
     public static class SeedDataGenerator
     {
+
+        /// <summary>
+        /// Inicializa los archivos JSON con datos de prueba cuando es necesario.
+        /// </summary>
+        /// <param name="carpetaDatos">
+        /// Ruta de la carpeta donde se almacenan los archivos JSON.
+        /// </param>
         public static void InicializarDatosSiNoExisten(string carpetaDatos)
         {
+
             var repoUsuarios = new JsonRepository<Usuario>(Path.Combine(carpetaDatos, "usuarios.json"));
+
             if (repoUsuarios.ObtenerTodos().Count > 0)
+            {
+                var usuariosExistentes = repoUsuarios.ObtenerTodos();
+
+                foreach (var usuario in usuariosExistentes)
+                {
+                    if (string.IsNullOrEmpty(usuario.Password))
+                    {
+                        usuario.Password = "Gym2026!";
+                    }
+                }
+
+                repoUsuarios.GuardarTodos(usuariosExistentes);
+
+                var repoEntrenadores = new JsonRepository<Entrenador>(
+                    Path.Combine(carpetaDatos, "entrenadores.json"));
+
+                var entrenadoresExistentes = repoEntrenadores.ObtenerTodos();
+
+                foreach (var entrenador in entrenadoresExistentes)
+                {
+                    if (string.IsNullOrEmpty(entrenador.Password))
+                    {
+                        entrenador.Password = "Gym2026!";
+                    }
+                }
+
+                repoEntrenadores.GuardarTodos(entrenadoresExistentes);
+
+                return;
+            }
+
+
+
+
+
+
             {
                 return;
             }
