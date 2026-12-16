@@ -69,7 +69,9 @@ namespace SoyCrFisness.Web.Controllers
                     Id = $"FAC-{facturas.Count + 1:0000}",
                     UsuarioId = usuario.Id,
                     FechaEmision = hoy,
-                    FechaVencimiento = new DateTime(hoy.Year, hoy.Month, 28),
+                    FechaVencimiento = new DateTime(
+                        hoy.Year, hoy.Month, 28, 0, 0, 0,
+                        DateTimeKind.Local),
                     Monto = 20000,
                     Pagada = false
                 });
@@ -170,7 +172,9 @@ namespace SoyCrFisness.Web.Controllers
                 .ToList();
         }
 
-        // Obtiene todas las rutinas registradas.
+        /// <summary>
+        /// Obtiene todas las rutinas registradas.
+        /// </summary>
         public List<Rutina> ObtenerTodasLasRutinas()
         {
             return _repoRutinas.ObtenerTodos();

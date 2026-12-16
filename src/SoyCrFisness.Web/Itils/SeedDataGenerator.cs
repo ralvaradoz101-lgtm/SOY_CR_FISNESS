@@ -1,4 +1,5 @@
-﻿using SoyCrFisness.Repositories;
+﻿
+using SoyCrFisness.Repositories;
 using SoyCrFisness.Web.Models;
 
 namespace SoyCrFisness.Web.Itils
@@ -8,59 +9,33 @@ namespace SoyCrFisness.Web.Itils
     /// </summary>
     public static class SeedDataGenerator
     {
-
         /// <summary>
         /// Inicializa los archivos JSON con datos de prueba cuando es necesario.
         /// </summary>
-        /// <param name="carpetaDatos">
-        /// Ruta de la carpeta donde se almacenan los archivos JSON.
-        /// </param>
         public static void InicializarDatosSiNoExisten(string carpetaDatos)
         {
+            var repoUsuarios = new JsonRepository<Usuario>(
+                Path.Combine(carpetaDatos, "usuarios.json"));
 
-            var repoUsuarios = new JsonRepository<Usuario>(Path.Combine(carpetaDatos, "usuarios.json"));
+            var usuariosExistentes = repoUsuarios.ObtenerTodos();
 
-            if (repoUsuarios.ObtenerTodos().Count > 0)
+            // Si ya existen usuarios, solamente se revisan las contraseñas.
+            if (usuariosExistentes.Count > 0)
             {
-                var usuariosExistentes = repoUsuarios.ObtenerTodos();
-
-                foreach (var usuario in usuariosExistentes)
-                {
-                    if (string.IsNullOrEmpty(usuario.Password))
-                    {
-                        usuario.Password = "Gym2026!";
-                    }
-                }
-
-                repoUsuarios.GuardarTodos(usuariosExistentes);
+                ActualizarContrasenas(usuariosExistentes, repoUsuarios);
 
                 var repoEntrenadores = new JsonRepository<Entrenador>(
                     Path.Combine(carpetaDatos, "entrenadores.json"));
 
                 var entrenadoresExistentes = repoEntrenadores.ObtenerTodos();
 
-                foreach (var entrenador in entrenadoresExistentes)
-                {
-                    if (string.IsNullOrEmpty(entrenador.Password))
-                    {
-                        entrenador.Password = "Gym2026!";
-                    }
-                }
-
-                repoEntrenadores.GuardarTodos(entrenadoresExistentes);
+                ActualizarContrasenasEntrenadores(
+                    entrenadoresExistentes, repoEntrenadores);
 
                 return;
             }
 
-
-
-
-
-
-            {
-                return;
-            }
-
+            // Si no existen usuarios, se generan los datos iniciales.
             var entrenadores = CrearEntrenadores();
             var usuarios = CrearUsuarios();
             var rutinas = CrearRutinas();
@@ -68,18 +43,54 @@ namespace SoyCrFisness.Web.Itils
             var insignias = CrearInsignias();
             var notificaciones = CrearNotificaciones();
 
+            new JsonRepository<Entrenador>(
+                Path.Combine(carpetaDatos, "entrenadores.json"))
+                .GuardarTodos(entrenadores);
 
-
-            new JsonRepository<Entrenador>(Path.Combine(carpetaDatos, "entrenadores.json")).GuardarTodos(entrenadores);
             repoUsuarios.GuardarTodos(usuarios);
-            new JsonRepository<Rutina>(Path.Combine(carpetaDatos, "rutinas.json")).GuardarTodos(rutinas);
-            new JsonRepository<Asistencia>(Path.Combine(carpetaDatos, "asistencias.json")).GuardarTodos(asistencias);
-            new JsonRepository<Insignia>(Path.Combine(carpetaDatos, "insignias.json")).GuardarTodos(insignias);
-            new JsonRepository<Notificacion>(Path.Combine(carpetaDatos, "notificaciones.json")).GuardarTodos(notificaciones);
+
+            new JsonRepository<Rutina>(
+                Path.Combine(carpetaDatos, "rutinas.json"))
+                .GuardarTodos(rutinas);
+
+            new JsonRepository<Asistencia>(
+                Path.Combine(carpetaDatos, "asistencias.json"))
+                .GuardarTodos(asistencias);
+
+            new JsonRepository<Insignia>(
+                Path.Combine(carpetaDatos, "insignias.json"))
+                .GuardarTodos(insignias);
+
+            new JsonRepository<Notificacion>(
+                Path.Combine(carpetaDatos, "notificaciones.json"))
+                .GuardarTodos(notificaciones);
         }
 
+        private static void ActualizarContrasenas(
+            List<Usuario> usuarios,
+            JsonRepository<Usuario> repositorio)
+        {
+            foreach (var usuario in usuarios.Where(
+                u => string.IsNullOrEmpty(u.Password)))
+            {
+                usuario.Password = "Gym2026!";
+            }
 
+            repositorio.GuardarTodos(usuarios);
+        }
 
+        private static void ActualizarContrasenasEntrenadores(
+            List<Entrenador> entrenadores,
+            JsonRepository<Entrenador> repositorio)
+        {
+            foreach (var entrenador in entrenadores.Where(
+                e => string.IsNullOrEmpty(e.Password)))
+            {
+                entrenador.Password = "Gym2026!";
+            }
+
+            repositorio.GuardarTodos(entrenadores);
+        }
 
         private static List<Entrenador> CrearEntrenadores()
         {
@@ -93,7 +104,6 @@ namespace SoyCrFisness.Web.Itils
             ];
         }
 
-
         private static List<Usuario> CrearUsuarios()
         {
             string[] hombres =
@@ -104,11 +114,6 @@ namespace SoyCrFisness.Web.Itils
                 "Creichel Pérez", "Juanpi Añor", "Anthony Hernández", "Luis Díaz", "Ronaldo Cisneros"
             ];
 
-
-
-
-
-
             string[] mujeres =
             [
                 "Noelia Bermúdez", "Dayanna Pérez", "Melissa Vargas", "Lixy Rodríguez", "Fabiola Villalobos",
@@ -117,11 +122,14 @@ namespace SoyCrFisness.Web.Itils
                 "Mariela Campos", "Viviana Chinchilla", "Sofía Varela", "Natalia Mills", "Ányela Mesén"
             ];
 
+            string[] metas =
+            [
+                "Ganar masa muscular",
+                "Resistencia",
+                "Potencia física",
+                "Salud general"
+            ];
 
-
-
-
-            string[] metas = ["Ganar masa muscular", "Resistencia", "Potencia física", "Salud general"];
             var lista = new List<Usuario>();
 
             for (int i = 0; i < hombres.Length; i++)
@@ -143,6 +151,7 @@ namespace SoyCrFisness.Web.Itils
             for (int i = 0; i < mujeres.Length; i++)
             {
                 int numero = i + 21;
+
                 lista.Add(new Usuario
                 {
                     Id = $"USR-{numero:00}",
@@ -167,19 +176,19 @@ namespace SoyCrFisness.Web.Itils
             string[] nombres =
             [
                 "Piernas",
-        "Pecho",
-        "Espalda",
-        "Cardio",
-        "Cuerpo completo"
+                "Pecho",
+                "Espalda",
+                "Cardio",
+                "Cuerpo completo"
             ];
 
             string[] ejercicios =
             [
                 "Sentadillas 4x12, Prensa 3x12",
-        "Press banca 4x10, Flexiones 3x12",
-        "Remo 4x12, Jalones 3x10",
-        "Caminadora 20 minutos, Bicicleta 15 minutos",
-        "Sentadillas 3x12, Flexiones 3x10, Plancha 3x30s"
+                "Press banca 4x10, Flexiones 3x12",
+                "Remo 4x12, Jalones 3x10",
+                "Caminadora 20 minutos, Bicicleta 15 minutos",
+                "Sentadillas 3x12, Flexiones 3x10, Plancha 3x30s"
             ];
 
             int numeroId = 1;
@@ -214,10 +223,10 @@ namespace SoyCrFisness.Web.Itils
             string[] clases =
             [
                 "Yoga",
-        "Crossfit",
-        "Zumba",
-        "Spinning",
-        "Hora abierta"
+                "Crossfit",
+                "Zumba",
+                "Spinning",
+                "Hora abierta"
             ];
 
             int numeroId = 1;
@@ -240,6 +249,7 @@ namespace SoyCrFisness.Web.Itils
 
             return lista;
         }
+
         private static List<Insignia> CrearInsignias()
         {
             var lista = new List<Insignia>();
@@ -265,10 +275,6 @@ namespace SoyCrFisness.Web.Itils
 
             return lista;
         }
-
-
-
-
 
         private static List<Notificacion> CrearNotificaciones()
         {
